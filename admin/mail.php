@@ -158,7 +158,7 @@ $POSTS = ['he' => array_values(site_posts('he')), 'en' => array_values(site_post
 $sentPosts = [];
 foreach ($history as $c) if (($c['type'] ?? '') === 'post' && !empty($c['done'])) $sentPosts[($c['lang'] ?? 'he') . ':' . $c['post']] = (int) $c['created'];
 ob_start(); ?>
-<?= adm_nav() ?>
+<?= adm_nav(-1, 'mail') ?>
 <main class="wrap">
 <p><a class="muted" href="/admin/#users">חזרה לדף הניהול</a></p>
 <h1>עדכון לרשימת התפוצה</h1>

@@ -231,18 +231,46 @@ $maxP = max(1, ...array_values($pages ?: [0]));
 ob_start(); ?>
 <?= adm_nav($new) ?>
 <main class="wrap">
-<h1>שלום יהודה</h1>
-<p class="muted">עודכן <?= $e((new DateTime('now', $tz))->format('d/m/Y H:i')) ?>. נספרים רק אנשים אמיתיים, בלי רובוטים ובלי עוגיות.</p>
 <?php if (isset($_GET['saved'])): ?><p class="flash">נשמר.</p><?php endif; ?>
 <?php if (isset($_GET['deleted'])): ?><p class="flash">נמחק.</p><?php endif; ?>
+<section class="view" data-view="home" id="home">
+<h1>שלום יהודה</h1>
+<p class="muted">עודכן <?= $e((new DateTime('now', $tz))->format('d/m/Y H:i')) ?>. נספרים רק אנשים אמיתיים, בלי רובוטים ובלי עוגיות.</p>
 
 <div class="kpis">
  <a class="card" href="#leads"><h3>פניות חדשות</h3><div class="big"><?= $new ?></div><small>מחכות לטיפול</small></a>
  <div class="card"><h3>פניות ב־30 יום</h3><div class="big"><?= count(array_filter($leads, static fn($r) => $dayOf((int) $r['t']) >= $since(30))) ?></div><small>מכל הטפסים</small></div>
  <a class="card" href="#stats"><h3>מבקרים היום</h3><div class="big"><?= (int) $periods['היום']['visitors'] ?></div><small><?= (int) $periods['7 ימים']['visitors'] ?> ב־7 ימים</small></a>
+ <?php $unreadMail = inbox_unread(); ?><a class="card" href="/admin/inbox.php"><h3>מיילים שלא נקראו</h3><div class="big"><?= $unreadMail === null ? '–' : (int) $unreadMail ?></div><small>בתיבה yehuda@yygweb.com</small></a>
  <a class="card" href="#stats"><h3>השתמשו במחשבון</h3><div class="big"><?= (int) $periods['30 יום']['planner'] ?></div><small>ב־30 יום</small></a>
 </div>
 
+<?php
+/* מה חדש: הפניות והמיילים האחרונים, כדי לראות מיד מי כתב */
+$recentLeads = array_slice(array_reverse($leads, true), 0, 5, true);   // הקובץ מהישן לחדש
+$recentMail = mail_api('GET', '/folders/INBOX/messages?perPage=5&page=1&sort=-uid');
+$mailWho = static function ($x): string { if (is_array($x) && isset($x[0])) $x = $x[0]; return is_array($x) ? (string) (($x['name'] ?? '') !== '' ? $x['name'] : ($x['address'] ?? '')) : (string) $x; };
+?>
+<div class="recent">
+ <section class="card"><h3>פניות אחרונות</h3>
+  <?php if (!$recentLeads): ?><p class="muted">אין עדיין פניות.</p><?php endif; ?>
+  <?php foreach ($recentLeads as $id => $r): $st = $stOf((string) $id); ?>
+  <a class="ritem<?= $st === 'new' ? ' is-new' : '' ?>" href="#lead-<?= $e($id) ?>"><b><?= $e($r['name'] ?? '') ?></b><span class="tag"><?= $e(STATUSES[$st]) ?></span><small><?= $e($fmt((int) $r['t'], 'd/m H:i')) ?></small></a>
+  <?php endforeach; ?>
+  <a class="more" href="#leads">לכל הפניות ←</a>
+ </section>
+ <section class="card"><h3>מיילים אחרונים</h3>
+  <?php if ($recentMail === null): ?><p class="muted">לא הצלחתי להתחבר לתיבת המייל כרגע.</p>
+  <?php elseif (empty($recentMail['data'])): ?><p class="muted">אין עדיין מיילים בתיבה.</p><?php endif; ?>
+  <?php foreach (($recentMail['data'] ?? []) as $m): ?>
+  <a class="ritem<?= !empty($m['unseen']) ? ' is-new' : '' ?>" href="/admin/inbox.php?uid=<?= (int) $m['uid'] ?>"><b><bdi><?= $e($mailWho($m['from'] ?? '')) ?></bdi></b><span class="sub"><?= $e(($m['subject'] ?? '') !== '' ? $m['subject'] : '(בלי נושא)') ?></span><small><?= $e(fmt_time(strtotime((string) ($m['date'] ?? 'now')) ?: time(), 'd/m H:i')) ?></small></a>
+  <?php endforeach; ?>
+  <a class="more" href="/admin/inbox.php">לכל המיילים ←</a>
+ </section>
+</div>
+
+</section>
+<section class="view" data-view="leads">
 <h2 id="leads">פניות</h2>
 <div class="chips">
  <a href="?s=all#leads" class="<?= $filter === 'all' ? 'on' : '' ?>">הכול <b><?= count($leads) ?></b></a>
@@ -276,6 +304,8 @@ ob_start(); ?>
  </article>
 <?php endforeach; ?>
 
+</section>
+<section class="view" data-view="forms">
 <h2 id="forms">שאלונים</h2>
 <div class="acts" style="margin:0 0 12px"><a class="btn" href="https://yygweb.com/questionnaire/" target="_blank" rel="noopener">שאלון האפיון באתר</a><a class="btn" href="https://yygweb.com/feedback/" target="_blank" rel="noopener">שאלון המשוב באתר</a></div>
 <?php if (!$forms): ?><p class="muted">עוד לא מולאו שאלונים. כל שאלון שלקוח שולח מגיע אליך במייל ומופיע כאן.</p><?php else: ?>
@@ -284,6 +314,8 @@ ob_start(); ?>
 </tbody></table></div>
 <?php endif; ?>
 
+</section>
+<section class="view" data-view="quotes">
 <h2 id="quotes">הצעות מחיר</h2>
 <div class="acts" style="margin:0 0 12px"><a class="btn gold" href="/admin/quote.php">הצעה חדשה</a></div>
 <?php if (!$quotes): ?><p class="muted">עוד אין הצעות. אפשר להתחיל מהכפתור "הצעת מחיר" ליד כל פנייה, או מהצעה חדשה.</p><?php else: ?>
@@ -295,6 +327,8 @@ ob_start(); ?>
 </tbody></table></div>
 <?php endif; ?>
 
+</section>
+<section class="view" data-view="users">
 <h2 id="users">משתמשים ורשימת תפוצה</h2>
 <?php $subCount = ['active' => 0, 'pending' => 0, 'unsubscribed' => 0]; foreach ($subs as $sb) { $k = (string) ($sb['status'] ?? 'pending'); if (isset($subCount[$k])) $subCount[$k]++; }
       $verified = count(array_filter($users, static fn($u) => !empty($u['verified']))); ?>
@@ -313,6 +347,8 @@ ob_start(); ?>
 <td><?php if ($sst !== 'unsubscribed'): ?><form method="post" onsubmit="return confirm('להסיר את הכתובת מהרשימה?')"><input type="hidden" name="do" value="sub_off"><input type="hidden" name="csrf" value="<?= $e($csrf) ?>"><input type="hidden" name="email" value="<?= $e($sb['email']) ?>"><button class="btn" type="submit">הסרה</button></form><?php endif; ?></td></tr><?php endforeach; ?>
 </tbody></table></div></details><?php endif; ?>
 
+</section>
+<section class="view" data-view="stats">
 <h2 id="stats">כניסות</h2>
 <div class="grid" style="margin-bottom:12px">
 <?php foreach ($periods as $name => $p): ?>
@@ -336,10 +372,14 @@ ob_start(); ?>
  <div class="card"><h3>מכשירים (30 יום)</h3><div class="row"><span>טלפון</span><b><?= count($dev['m']) ?></b></div><div class="row"><span>מחשב</span><b><?= count($dev['d']) ?></b></div></div>
 </div>
 
+</section>
+<section class="view" data-view="spam">
 <h2 id="spam">ספאם שנחסם</h2>
 <div class="card spam"><?php if (!$spam): ?><small>לא נחסם כלום. מצוין.</small><?php endif; ?>
  <?php foreach ($spam as $l): ?><div><?= $e(mb_substr($l, 0, 400, 'UTF-8')) ?></div><?php endforeach; ?></div>
 
+</section>
+<section class="view" data-view="google">
 <h2 id="google">כניסה לניהול וכניסה עם Google</h2>
 <div class="card">
  <p style="margin:0 0 8px"><b>מיילים עם גישה לניהול.</b> מי שנכנס לאזור האישי עם אחד מהם דרך Google (או עם סיסמה שבחר מתוך קישור איפוס במייל) נכנס גם לניהול, ורואה למעלה באתר את הקישור "ניהול". סיסמה מטופס ההרשמה לא מספיקה, כי כל אחד יכול להירשם מראש עם מייל של מישהו אחר.</p>
@@ -371,6 +411,8 @@ ob_start(); ?>
  </ol></details>
 </div>
 
+</section>
+<section class="view" data-view="links">
 <h2 id="links">קישורים מהירים</h2>
 <div class="links">
  <a href="https://yygweb.com/" target="_blank" rel="noopener">האתר<small>yygweb.com</small></a>
@@ -382,6 +424,7 @@ ob_start(); ?>
  <a href="https://xn--cebeaqd7a2ak.com/manage/" target="_blank" rel="noopener">ניהול פרחי שמיים<small>פניות, מנויים ומשתמשים</small></a>
  <a href="https://hakef.com/wp-admin/" target="_blank" rel="noopener">ניהול הכיף שבאפיה<small>מתכונים ורשימת תפוצה</small></a>
 </div>
+</section>
 </main>
 <script>document.querySelectorAll('[data-copy-link]').forEach((b) => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copyLink); b.textContent = 'הועתק'; } catch (e) { prompt('העתיקו את הקישור:', b.dataset.copyLink); } }));</script>
 <?php adm_page('ניהול | YYG Web Design', (string) ob_get_clean());

@@ -165,7 +165,7 @@ $prefill = $formRec ? ['name' => $formRec['contact']['name'], 'phone' => $formRe
 $totals = $q ? quote_totals($q) : null;
 
 ob_start(); ?>
-<?= adm_nav() ?>
+<?= adm_nav(-1, 'quotes') ?>
 <main class="wrap qb">
 <p><a class="muted" href="/admin/#quotes">חזרה לרשימה</a></p>
 <h1><?= $q && $num ? 'הצעת מחיר ' . h($num) : 'הצעת מחיר חדשה' ?></h1>

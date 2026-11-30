@@ -263,6 +263,35 @@ function data_update(string $name, callable $fn) {
     return $result;
 }
 
+/* ---------- תיבת המייל העסקית דרך Hostinger Mail API (קריאה, סימון ותשובה מדף הניהול) ---------- */
+function mail_api(string $method, string $path, ?array $body = null, bool $raw = false) {
+    $api = private_config()['mail_api'] ?? null;
+    if (!$api || empty($api['token']) || empty($api['mailbox']) || !function_exists('curl_init')) return null;
+    $base = (string) ($api['base'] ?? 'https://api.mail.hostinger.com/api/v1');   // base: רק לסביבת בדיקה מקומית
+    $ch = curl_init($base . '/mailboxes/' . rawurlencode((string) $api['mailbox']) . $path);
+    $hdr = ['Authorization: Bearer ' . $api['token'], 'Accept: ' . ($raw ? '*/*' : 'application/json')];
+    $opt = [CURLOPT_CUSTOMREQUEST => $method, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_CONNECTTIMEOUT => 6];
+    if ($body !== null) { $opt[CURLOPT_POSTFIELDS] = json_encode($body, JSON_UNESCAPED_UNICODE); $hdr[] = 'Content-Type: application/json'; }
+    $opt[CURLOPT_HTTPHEADER] = $hdr;
+    curl_setopt_array($ch, $opt);
+    $out = curl_exec($ch);
+    $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($out === false || $code < 200 || $code >= 300) { $GLOBALS['MAIL_API_ERR'] = $code; return null; }
+    return $raw ? $out : (json_decode((string) $out, true) ?: []);
+}
+/* כמה מיילים לא נקראו בתיבת הדואר הנכנס. נשמר לשתי דקות, כדי שכל דף בניהול לא יחכה לשרת המייל */
+function inbox_unread(bool $fresh = false): ?int {
+    $b = adm_badges();
+    if (!$fresh && isset($b['mail'], $b['mail_t']) && time() - (int) $b['mail_t'] < 120) return (int) $b['mail'];
+    $r = mail_api('GET', '/folders?perPage=50');
+    if (!is_array($r)) return isset($b['mail']) ? (int) $b['mail'] : null;
+    $n = 0;
+    foreach ($r['data'] ?? [] as $fo) if (strtoupper((string) ($fo['path'] ?? '')) === 'INBOX') $n = (int) ($fo['unreadCount'] ?? 0);
+    adm_badges(['mail' => $n, 'mail_t' => time()]);
+    return $n;
+}
+
 /* ---------- עיצוב משותף לדפי הניהול ---------- */
 const ADMIN_CSS = ':root{--bg:#151920;--bg2:#1B212B;--panel:#262D3A;--line:#343C4B;--text:#E9EDF3;--muted:#A3ADBD;--gold:#E3B341;--cyan:#3FD8E6;--ok:#7BD88F;--warn:#F2C95A;--bad:#F08A8A}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,"Segoe UI",Arial,sans-serif}
@@ -273,7 +302,7 @@ a{color:#fff}.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 64px}
 .login-back{text-align:center;margin:-8vh 0 0}.login-back a{color:#fff;border:1.5px solid var(--gold);border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600}.top a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;padding:6px 2px}.top a:hover{color:#fff}
 h1{font-size:1.5rem;margin:8px 0 2px}h2{font-size:1.2rem;margin:36px 0 12px}.muted{color:var(--muted)}small{color:var(--muted)}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.kpis{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}.kpis .card{text-decoration:none;padding:12px 14px}.kpis .big{font-size:1.8rem}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:16px}.kpis .card{text-decoration:none;padding:12px 14px}.kpis .big{font-size:1.8rem}
 @media (max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.card h3{font-size:.95rem;margin:0 0 8px;color:var(--muted)}
 .big{font-size:2.1rem;font-weight:800;line-height:1.1}.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
@@ -302,7 +331,31 @@ textarea{min-height:40px;resize:vertical}
 .flash{padding:10px 14px;border-radius:10px;background:#1f3a2a;border:1px solid #2f6b45;margin:12px 0}
 table.list{width:100%;border-collapse:collapse;font-size:.95rem}table.list th,table.list td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}table.list th{color:var(--muted);font-weight:600;font-size:.85rem}
 .tscroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 10px}
-@media (max-width:640px){form.st{grid-template-columns:1fr}.pages .bar{grid-template-columns:minmax(0,1fr) 70px 34px}}';
+@media (max-width:640px){form.st{grid-template-columns:1fr}.pages .bar{grid-template-columns:minmax(0,1fr) 70px 34px}}
+body:has(.side){padding-right:248px}
+.side{position:fixed;top:0;right:0;bottom:0;width:248px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:16px 12px;background:#10141A;border-left:1px solid var(--line);overflow-y:auto}
+.side .brand{display:flex;align-items:center;gap:10px;padding:2px 8px 14px;margin-bottom:6px;border-bottom:1px solid var(--line);color:#fff;text-decoration:none;font-weight:800;line-height:1.2}.side .brand small{font-weight:600}
+.side .brand img{border-radius:10px}
+.side .grp{padding:14px 12px 4px;font-size:.76rem;font-weight:700;color:var(--muted)}
+.side a.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:10px;color:var(--text);text-decoration:none;font-weight:600;font-size:.95rem}
+.side a.nav:hover{background:var(--bg2)}.side a.nav.on{background:var(--panel);box-shadow:inset -3px 0 0 var(--gold)}
+.side .badge{min-width:22px;padding:1px 7px;border-radius:99px;background:var(--cyan);color:#06222A;font-size:.78rem;font-weight:800;text-align:center}
+.side-foot{margin-top:auto;display:grid;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
+.side-foot .site-back{color:#fff;text-align:center;border:1.5px solid var(--gold);border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:700}.side-foot .site-back:hover{background:rgba(227,179,65,.12)}
+.mbar{display:none}.side-dim{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.55)}
+.view h2:first-child{margin-top:8px}
+.recent{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:16px}
+.recent .ritem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 10px;margin:0 -6px;border-radius:10px;color:var(--text);text-decoration:none}
+.recent .ritem:hover{background:var(--bg2)}.recent .ritem b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent .ritem .sub{grid-column:1/-1;color:var(--muted);font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent .ritem small{grid-column:1/-1}.recent .ritem .tag{justify-self:end}
+.recent .ritem.is-new{box-shadow:inset -3px 0 0 var(--cyan)}.recent .ritem.is-new b{color:#fff}
+.recent .more{display:inline-block;margin-top:8px;color:var(--muted);text-decoration:none;font-weight:600}.recent .more:hover{color:#fff}
+@media (max-width:900px){body:has(.side){padding-right:0;padding-top:58px}
+ .mbar{display:flex;align-items:center;gap:12px;position:fixed;top:0;left:0;right:0;z-index:20;height:58px;padding:0 14px;background:rgba(16,20,26,.96);border-bottom:1px solid var(--line)}
+ .side-open{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:#fff;font:700 .95rem system-ui,Arial,sans-serif;cursor:pointer}
+ .side{transform:translateX(100%);transition:transform .25s ease;box-shadow:-12px 0 40px rgba(0,0,0,.45)}.side.open{transform:none}}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}';
 
 function adm_page(string $title, string $body, string $extraCss = ''): void {
     header('Content-Type: text/html; charset=utf-8');
@@ -311,6 +364,66 @@ function adm_page(string $title, string $body, string $extraCss = ''): void {
     echo '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="/assets/img/yyg-icon-96.png" type="image/png"><title>' . h($title) . '</title><style>' . ADMIN_CSS . $extraCss . '</style></head><body>' . $body . '</body></html>';
     exit;
 }
-function adm_nav(int $newLeads = 0): string {
-    return '<header class="top"><div class="wrap"><a class="site-back" href="/">חזרה לאתר</a><b>ניהול YYG Web Design</b><a href="/admin/#leads">פניות' . ($newLeads ? ($newLeads === 1 ? ' (חדשה אחת)' : " ($newLeads חדשות)") : '') . '</a><a href="/admin/#forms">שאלונים</a><a href="/admin/#quotes">הצעות מחיר</a><a href="/admin/#users">משתמשים ורשימה</a><a href="/admin/#stats">כניסות</a><a href="/admin/#spam">ספאם</a><a href="/admin/#links">קישורים</a><a href="/admin/?logout=1">יציאה</a></div></header>';
+/* ---------- תפריט הניהול: עמודה קבועה בצד ימין (בטלפון: מגירה שנפתחת מכפתור "תפריט") ----------
+ * $cur: הדף הנוכחי (inbox, mail, quotes, forms). בדף הראשי הסקריפט מסמן לפי האזור שבכתובת (#leads וכו') */
+function adm_badges(array $set = []): array {
+    $f = data_dir() . '/admin-badges.json';
+    $b = is_file($f) ? (json_decode((string) @file_get_contents($f), true) ?: []) : [];
+    if ($set) { $b = $set + $b; @file_put_contents($f, json_encode($b), LOCK_EX); }
+    return $b;
+}
+function adm_nav(int $newLeads = -1, string $cur = ''): string {
+    $b = adm_badges();
+    if ($newLeads >= 0) adm_badges(['leads' => $newLeads]); else $newLeads = (int) ($b['leads'] ?? 0);
+    $unread = inbox_unread();
+    $badge = static fn(int $n): string => $n > 0 ? '<span class="badge">' . $n . '</span>' : '';
+    $item = static fn(string $k, string $href, string $label, string $extra = '') => '<a class="nav' . ($k === $cur ? ' on' : '') . '" data-k="' . $k . '" href="' . $href . '"><span>' . $label . '</span>' . $extra . '</a>';
+    return '<div class="mbar"><button class="side-open" type="button" aria-controls="side" aria-expanded="false">☰ תפריט</button><b>ניהול YYG Web Design</b></div>'
+        . '<div class="side-dim" hidden></div>'
+        . '<aside class="side" id="side" aria-label="תפריט הניהול">'
+        . '<a class="brand" href="/admin/#home"><img src="/assets/img/yyg-icon-96.png" width="36" height="36" alt=""><span>ניהול<br><small>YYG Web Design</small></span></a>'
+        . '<nav>'
+        . $item('home', '/admin/#home', 'סקירה')
+        . '<div class="grp">לקוחות</div>'
+        . $item('leads', '/admin/#leads', 'פניות', $badge($newLeads))
+        . $item('inbox', '/admin/inbox.php', 'מיילים שהתקבלו', $badge((int) $unread))
+        . $item('forms', '/admin/#forms', 'שאלונים')
+        . $item('quotes', '/admin/#quotes', 'הצעות מחיר')
+        . '<div class="grp">קהל</div>'
+        . $item('users', '/admin/#users', 'משתמשים ורשימת תפוצה')
+        . $item('mail', '/admin/mail.php', 'שליחה לרשימת התפוצה')
+        . $item('stats', '/admin/#stats', 'כניסות לאתר')
+        . '<div class="grp">הגדרות</div>'
+        . $item('google', '/admin/#google', 'כניסה לניהול ו־Google')
+        . $item('spam', '/admin/#spam', 'ספאם שנחסם')
+        . $item('links', '/admin/#links', 'קישורים מהירים')
+        . '</nav>'
+        . '<div class="side-foot"><a class="site-back" href="/">חזרה לאתר</a><a class="nav" href="/admin/?logout=1"><span>יציאה</span></a></div>'
+        . '</aside>'
+        . '<script>(() => {
+  const side = document.getElementById("side"), dim = document.querySelector(".side-dim"), btn = document.querySelector(".side-open");
+  const open = (on) => { side.classList.toggle("open", on); dim.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); };
+  btn.addEventListener("click", () => open(!side.classList.contains("open")));
+  dim.addEventListener("click", () => open(false));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") open(false); });
+  side.addEventListener("click", (e) => { if (e.target.closest("a")) open(false); });
+  /* בדף הראשי: כל אזור מוצג לבד, לפי מה שבחרו בתפריט (אחרי שכל הדף נטען, כי התפריט נמצא בראש הדף) */
+  const init = () => {
+  const views = [...document.querySelectorAll(".view")];
+  if (!views.length) return;
+  const mark = (k) => side.querySelectorAll("a.nav[data-k]").forEach((a) => a.classList.toggle("on", a.dataset.k === k));
+  const pick = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const el = h ? document.getElementById(h) : null;
+    const sec = el ? el.closest(".view") : null;
+    const v = sec ? sec.dataset.view : "home";
+    views.forEach((s) => { s.hidden = s.dataset.view !== v; });
+    mark(v);
+    if (el && el !== sec.querySelector("h2") && el.id !== v) el.scrollIntoView(); else scrollTo(0, 0);
+  };
+  addEventListener("hashchange", pick);
+  pick();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();</script>';
 }
