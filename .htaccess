@@ -36,6 +36,8 @@ RewriteRule ^mcp/?$ mcp.php [L,QSA]
 # 3. עמוד הבית מפנה בכותרת Link למשאבים לסוכנים
 SetEnvIf Request_URI "^/(index\.html)?$" YYG_HOME_HE
 SetEnvIf Request_URI "^/en/(index\.html)?$" YYG_HOME_EN
+SetEnvIf Request_URI "^/(admin|account|q|forms|_private)/" YYG_PRIVATE
+SetEnvIf Request_URI "^/(stats|hit|send|mcp)\.php" YYG_PRIVATE
 
 <IfModule mod_headers.c>
   <FilesMatch "\.(woff2|webp|png|jpg|svg)$">
@@ -57,6 +59,10 @@ SetEnvIf Request_URI "^/en/(index\.html)?$" YYG_HOME_EN
   Header always set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json", </pricing/>; rel="service-doc"' env=YYG_HOME_HE
   Header always set Link '</llms.txt>; rel="describedby"; type="text/plain", </en/index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json", </en/pricing/>; rel="service-doc"' env=YYG_HOME_EN
   Header always set X-Content-Type-Options "nosniff"
+  # הגנת XSS ישנה של דפדפנים (דפדפנים חדשים מסתמכים על ה־CSP למטה, אבל סורקי אבטחה בודקים גם אותה)
+  Header always set X-XSS-Protection "1; mode=block"
+  # דפים פרטיים לא נכנסים לחיפוש בגוגל. זה מחליף את הרשימה שהייתה ב־robots.txt, שחשפה לכל אחד איפה הניהול
+  Header always set X-Robots-Tag "noindex, nofollow" env=YYG_PRIVATE
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   # גלישה מאובטחת תמיד: הדפדפן זוכר לשנה שהאתר עובד רק ב־HTTPS (בלי תתי־דומיינים, כדי לא לפגוע במייל)
   Header always set Strict-Transport-Security "max-age=31536000"
