@@ -1,6 +1,6 @@
 <?php
 /*
- * YYG Web Design: קבלת שאלונים (אפיון ומשוב על עיצובים) מ־/assets/forms.js.
+ * YYG Web Design: קבלת שאלונים (אפיון, משוב על העיצוב והאתר, ובקשה מלקוח קיים) מ־/assets/forms.js.
  * POST מסוג multipart: שדה payload (JSON) וקבצים מצורפים (files[] + fileq[] לשאלה של כל קובץ).
  * כל שאלון נשמר מחוץ לתיקיית האתר (forms.jsonl, והקבצים ב־uploads/<מזהה>/), נשלח אליי במייל, ומופיע בדף הניהול.
  * אף שאלון של אדם לא נזרק בשקט: מה שנראה חשוד נשמר ונשלח עם סימון "לבדיקה". רק שדה נסתר שמולא נרשם כספאם.
@@ -30,7 +30,7 @@ if (!empty($in['hp']) || !empty($in['website'])) {
 }
 if (!rate_ok('forms-' . client_ip(), 8, 3600) || !rate_ok('forms-all', 40, 86400)) $out(false, 'rate', 429);   // גם תקרה יומית כללית
 
-$form = in_array($in['form'] ?? '', ['intake', 'feedback'], true) ? $in['form'] : '';
+$form = in_array($in['form'] ?? '', ['intake', 'feedback', 'request'], true) ? $in['form'] : '';
 if ($form === '') $out(false, 'form', 400);
 if (mb_strlen($contact['name'], 'UTF-8') < 2) $out(false, 'name', 422);
 $mailOk = (bool) filter_var($contact['email'], FILTER_VALIDATE_EMAIL);
@@ -90,7 +90,9 @@ $est = null;
 if ($form === 'intake') { try { $est = intake_estimate($rec, $lang); } catch (Throwable $e) { $est = null; } }
 
 /* ---------- מייל אליי, מסודר לפי חלקים ---------- */
-$title = $form === 'intake' ? 'שאלון אפיון' : 'משוב על העיצובים';
+$title = form_title($rec);
+/* בקשה דחופה מלקוח קיים: מסומנת בנושא המייל */
+$urgent = $form === 'request' && preg_match('/דחוף|Urgent/u', (string) ($raw['urgency'] ?? ''));
 $link = 'https://yygweb.com/admin/form.php?id=' . $id;
 $tel = preg_replace('/[^\d+]/', '', $contact['phone']);
 $html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#111">'
@@ -120,5 +122,5 @@ foreach ($items as $it) {
     $text .= "{$it['q']}\n{$it['a']}\n";
 }
 $html .= '</div>';
-notify_me(($flags ? '[לבדיקה] ' : '') . $title . ' מולא: ' . $contact['name'], $html, $text);
+notify_me(($urgent ? '[דחוף] ' : '') . ($flags ? '[לבדיקה] ' : '') . $title . ($form === 'request' ? ': ' : ' מולא: ') . $contact['name'], $html, $text);
 $out(true, $skipped ? 'skipped' : '', 200, ['id' => $id, 'up' => sign('up' . $id)] + ($est ? ['estimate' => $est] : []));

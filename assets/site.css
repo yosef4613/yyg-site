@@ -1241,3 +1241,135 @@ html[dir="ltr"] .pkg-row b{flex:1 1 auto}
 /* מה עוד אפשר להוסיף: ארבעה חלקים (בכל מסלול, יכולות, תוספות, לא כלול) בשתי עמודות */
 @media (min-width:861px){.pkgs-more{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .price-note{margin-top:10px;color:var(--muted);font-size:.9rem}
+
+/* קיפול בטלפון: אזורים ארוכים (מותג, השוואה, פירוט המסלולים, רשימת ההכנה) נפתחים בלחיצה. במחשב הכול פתוח כרגיל */
+.mfold-btn{display:none}
+@media (max-width:700px){
+ .mfold{margin-top:14px}
+ .mfold-btn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:14px 16px;border:1px solid var(--line-2);border-radius:14px;background:rgba(255,255,255,.03);color:#fff;font:inherit;font-weight:700;text-align:start;cursor:pointer}
+ .mfold-btn small{flex:none;display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-weight:600}
+ .mfold-btn small::after{content:"";width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+ .mfold.is-open .mfold-btn small::after{transform:rotate(-135deg) translateY(-2px)}
+ .mfold.mfold-ready:not(.is-open)>.mfold-body{display:none}
+ .mfold.is-open>.mfold-body{margin-top:14px}
+ /* סיפור העבודה: פחות רווח ריק בין השלבים. הציור עדיין מתקדם עם הגלילה */
+ .story-steps li{min-height:40vh;padding:2vh 0}
+ .story-steps li:first-child{min-height:34vh}
+}
+@media (prefers-reduced-motion:reduce){.mfold-btn small::after{transition:none}}
+
+/* ===== פתיחה: חפיסת העיצובים האמיתיים (גרסה 12) =====
+   השכבות האחוריות עולות למעלה ופנימה (לא החוצה מהמסך), והאור מאחורי החפיסה מקבל את הצבע של העיצוב שבחזית */
+.hero .deck-wrap{position:relative;padding:15% 0 0 12%}
+html[dir="rtl"] .hero .deck-wrap{padding:15% 12% 0 0}
+.hero .card{transform:translate3d(calc(var(--d)*-3%),calc(var(--d)*-5.5%),calc(var(--d)*-80px))}
+html[dir="rtl"] .hero .card{transform:translate3d(calc(var(--d)*3%),calc(var(--d)*-5.5%),calc(var(--d)*-80px))}
+html[dir="rtl"] .hero .deck{transform:rotateX(var(--rx,7deg)) rotateY(var(--ry,-14deg))}
+.hero .deck.is-stacked .card{transform:translate3d(0,0,calc(var(--i)*-2px))}
+.hero .deck-wrap::before{content:"";position:absolute;inset:6% 4% -8% 4%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,var(--deck-glow,rgba(201,165,92,.38)),transparent 72%);filter:blur(28px);opacity:.9;transition:background .8s ease}
+.hero-proof[data-front="hk-site"]{--deck-glow:rgba(233,150,180,.42)}
+.hero-proof[data-front="hk-noir"]{--deck-glow:rgba(214,170,90,.45)}
+.hero-proof[data-front="hk-royal"]{--deck-glow:rgba(120,150,255,.38)}
+.hero-proof[data-front="hk-ivory"]{--deck-glow:rgba(250,236,210,.34)}
+.hero-proof[data-front="hk-rose"]{--deck-glow:rgba(255,120,160,.45)}
+.hero .card .chrome-url{font-weight:600}
+.hero .card[data-depth="0"] .chrome-url{color:#fff;background:rgba(0,0,0,.35)}
+@media (max-width:1180px){
+ .hero .deck-wrap{padding:10% 0 0 8%}
+ html[dir="rtl"] .hero .deck-wrap{padding:10% 8% 0 0}
+ .hero .card{transform:translate3d(calc(var(--d)*-2%),calc(var(--d)*-4%),calc(var(--d)*-50px))}
+ html[dir="rtl"] .hero .card{transform:translate3d(calc(var(--d)*2%),calc(var(--d)*-4%),calc(var(--d)*-50px))}
+ html[dir="rtl"] .hero .deck{--rx:5deg;--ry:-9deg}
+}
+@media (prefers-reduced-motion:reduce){.hero .deck-wrap::before{transition:none}}
+
+/* ===== גרסה 13: יותר צבע ויותר תנועה (בעדינות, ורק בתנועה עם תפקיד) =====
+   פלטה משנית לקישוט בלבד. הזהב נשאר רק לפעולה הראשית */
+:root{--c-sky:#60A5FA;--c-violet:#A78BFA;--c-pink:#F472B6;--c-mint:#34D399;--c-amber:#FBBF24}
+
+/* 1. מד התקדמות צבעוני בראש העמוד */
+.scroll-meter{position:fixed;top:0;inset-inline:0;z-index:80;height:3px;pointer-events:none;transform:scaleX(var(--sp,0));transform-origin:right;background:linear-gradient(270deg,var(--c-sky),var(--c-violet) 35%,var(--c-pink) 70%,var(--c-amber))}
+html[dir="ltr"] .scroll-meter{transform-origin:left;background:linear-gradient(90deg,var(--c-sky),var(--c-violet) 35%,var(--c-pink) 70%,var(--c-amber))}
+
+/* 2. אור צבעוני שונה מאחורי כל אזור */
+.process,.work,.plan,.pkgs-sec,.examples-sec,.about,.faq,.prep,.results,.contact{position:relative;isolation:isolate;overflow-x:clip}
+.process{--aura:var(--c-sky)}.work{--aura:var(--c-pink)}.plan{--aura:var(--c-violet)}.pkgs-sec{--aura:var(--c-amber)}.examples-sec{--aura:var(--c-mint)}
+.about{--aura:var(--c-sky)}.faq{--aura:var(--c-violet)}.prep{--aura:var(--c-mint)}.results{--aura:var(--c-pink)}.contact{--aura:var(--c-violet)}
+:is(.process,.work,.plan,.pkgs-sec,.examples-sec,.about,.faq,.prep,.results,.contact)::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-120px;inset-inline-end:-220px;width:min(760px,95vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--aura) 55%,transparent),transparent 72%);opacity:.2;animation:aurora 24s ease-in-out infinite alternate}
+:is(.work,.pkgs-sec,.about,.prep,.contact)::before{inset-inline-end:auto;inset-inline-start:-240px;top:30%}
+@keyframes aurora{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-7%,9%,0) scale(1.18)}}
+/* קו הכותרת בצבע של האזור */
+:is(.process,.work,.plan,.pkgs-sec,.examples-sec,.about,.faq,.prep,.results,.contact) .sec-title::after{opacity:1;background:radial-gradient(circle at calc(100% - 4px) 50%,var(--aura) 0 3.5px,transparent 4px),linear-gradient(270deg,var(--aura),rgba(0,0,0,0)) 0 50%/calc(100% - 8px) 2px no-repeat}
+html[dir="ltr"] :is(.process,.work,.plan,.pkgs-sec,.examples-sec,.about,.faq,.prep,.results,.contact) .sec-title::after{background:radial-gradient(circle at 4px 50%,var(--aura) 0 3.5px,transparent 4px),linear-gradient(90deg,var(--aura),rgba(0,0,0,0)) 8px 50%/calc(100% - 8px) 2px no-repeat}
+
+/* 3. לכל מסלול צבע משלו */
+.pkg[data-track="landing"]{--pc:var(--c-sky)}.pkg[data-track="site"]{--pc:var(--c-violet)}.pkg[data-track="club"]{--pc:var(--c-pink)}.pkg[data-track="store"]{--pc:var(--c-amber)}
+.pkg::after{content:"";position:absolute;top:-1px;inset-inline:22px;height:3px;border-radius:0 0 4px 4px;background:var(--pc,var(--c-sky));box-shadow:0 0 16px var(--pc,var(--c-sky));pointer-events:none}
+.pkg:hover{box-shadow:0 30px 50px -30px rgba(0,0,0,.9),0 0 0 1px color-mix(in srgb,var(--pc,#fff) 40%,transparent),0 22px 60px -24px color-mix(in srgb,var(--pc,#fff) 55%,transparent)}
+
+/* 4. סרט השירותים: רשימה צבעונית שזזה לאט */
+.ribbon{position:relative;overflow:hidden;padding:16px 0;border-block:1px solid var(--line);background:#0E1219;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ribbon-track{display:flex;width:max-content;animation:ribbon 46s linear infinite}
+html[dir="ltr"] .ribbon-track{animation-name:ribbon-ltr}
+.ribbon:hover .ribbon-track{animation-play-state:paused}
+.ribbon-set{display:flex;gap:34px;padding-inline-end:34px}
+.ribbon-set span{display:inline-flex;align-items:center;gap:34px;white-space:nowrap;font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,1.1rem + 1.2vw,2.2rem);line-height:1;color:var(--rc)}
+.ribbon-set span::after{content:"✦";font-size:.6em;color:var(--muted);opacity:.6}
+.ribbon-set span:nth-child(5n+1){--rc:var(--c-sky)}.ribbon-set span:nth-child(5n+2){--rc:var(--c-violet)}.ribbon-set span:nth-child(5n+3){--rc:var(--c-pink)}.ribbon-set span:nth-child(5n+4){--rc:var(--c-mint)}.ribbon-set span:nth-child(5n){--rc:var(--c-amber)}
+@keyframes ribbon{to{transform:translate3d(50%,0,0)}}
+@keyframes ribbon-ltr{to{transform:translate3d(-50%,0,0)}}
+
+/* 5. ברק שעובר על הכפתור הראשי כל כמה שניות */
+.btn-gold::after{animation:sheen 6s ease-in-out 2.5s infinite}
+@keyframes sheen{0%,72%{right:-60%}86%,100%{right:120%}}
+.btn-gold:hover::after{animation:none;right:120%}
+
+/* 6. כניסה עדינה של תוכן כשמגיעים אליו */
+.rv{opacity:0;transform:translate3d(0,28px,0) scale(.985);transition:opacity .7s ease calc(var(--rv-i,0) * 90ms),transform .85s cubic-bezier(.2,.75,.2,1) calc(var(--rv-i,0) * 90ms)}
+.rv.in{opacity:1;transform:none}
+
+/* 7. דוגמאות: התמונה מתקרבת בריחוף */
+.ex-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.ex-card .ex-img img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.ex-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px color-mix(in srgb,var(--c-mint) 35%,transparent)}.ex-card:hover .ex-img img{transform:scale(1.045)}}
+
+/* 8. אור נוסף בפתיחה: סגול וורוד, מאחורי הכותרת והחפיסה */
+.hero{isolation:isolate}
+.hero::after{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-10% 40% 20% -10%;background:radial-gradient(40% 50% at 30% 40%,color-mix(in srgb,var(--c-violet) 30%,transparent),transparent 70%),radial-gradient(35% 40% at 70% 80%,color-mix(in srgb,var(--c-pink) 22%,transparent),transparent 70%);animation:aurora 26s ease-in-out infinite alternate}
+html[dir="ltr"] .hero::after{inset:-10% -10% 20% 40%}
+
+/* בטלפון: האורות לא זזים (חוסך סוללה), והכול כבוי כשמכבים אנימציות */
+@media (max-width:700px){:is(.process,.work,.plan,.pkgs-sec,.examples-sec,.about,.faq,.prep,.results,.contact)::before,.hero::after{animation:none}}
+html.motion-off :is(.process,.work,.plan,.pkgs-sec,.examples-sec,.about,.faq,.prep,.results,.contact)::before,html.motion-off .hero::after,html.motion-off .ribbon-track,html.motion-off .btn-gold::after{animation:none}
+html.motion-off .rv{opacity:1;transform:none;transition:none}
+html.motion-off .scroll-meter{display:none}
+
+/* ===== גרסה 13ב: עוד צבע ועוד חיים ===== */
+/* האורות חזקים יותר */
+:is(.process,.work,.plan,.pkgs-sec,.examples-sec,.about,.faq,.prep,.results,.contact)::before{opacity:.34;width:min(900px,110vw)}
+/* השורה בכתב יד בצבע של האזור */
+:is(.process,.work,.plan,.pkgs-sec,.examples-sec,.about,.faq,.prep,.results,.contact) .hand-note{color:color-mix(in srgb,var(--aura) 62%,#fff)}
+/* הקו מתחת ל"לקוחות" מצייר את עצמו */
+.hero h1 .h1-key::after{transform-origin:right center;animation:ink 1.1s cubic-bezier(.6,.05,.2,1) .45s both}
+html[dir="ltr"] .hero h1 .h1-key::after{transform-origin:left center}
+@keyframes ink{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* אור שעוקב אחרי העכבר על הכרטיסים, בצבע של הכרטיס */
+@media (hover:hover) and (pointer:fine){
+ .pkg,.ex-card,.res-item,.quote{--mx:50%;--my:0%}
+ .pkg,.ex-card,.res-item,.quote{isolation:isolate}
+ .pkg::before,.ex-card::before,.res-item::before,.quote::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--pc,var(--aura,var(--c-violet))) 22%,transparent),transparent 60%)}
+ .pkg:hover::before,.ex-card:hover::before,.res-item:hover::before,.quote:hover::before{opacity:1}
+ .ex-card,.res-item,.quote{position:relative}
+}
+/* שאלות נפוצות: נפתחות בתנועה רכה (בדפדפנים שתומכים) */
+@supports (interpolate-size:allow-keywords){
+ :root{interpolate-size:allow-keywords}
+ .faq-list details::details-content{block-size:0;overflow:hidden;transition:block-size .35s ease,content-visibility .35s allow-discrete}
+ .faq-list details[open]::details-content{block-size:auto}
+}
+html.motion-off .hero h1 .h1-key::after{animation:none}
+html.motion-off .faq-list details::details-content{transition:none}
+/* שלושת הדברים שאתר עושה: מספר וקו בצבע משלו */
+.res-item:nth-child(1){--pc:var(--c-sky)}.res-item:nth-child(2){--pc:var(--c-violet)}.res-item:nth-child(3){--pc:var(--c-pink)}
+.res-item .res-n{color:transparent;-webkit-text-stroke:1.5px var(--pc,#C9D1DD)}
+.res-item{border-top:2px solid color-mix(in srgb,var(--pc,#fff) 70%,transparent)}

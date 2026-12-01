@@ -67,7 +67,7 @@ Yours. The site, the domain and the content belong to you. Even when I manage yo
 
 ### Can we meet?
 
-Yes, on Zoom. I'm available Sunday to Wednesday, 10:00 to 13:30 (Israel time), or at another time by appointment.
+Yes, on Zoom, by appointment. Write through the form on the site or call, and we'll set a time that suits you.
 
 ### Can I update the site myself?
 
@@ -97,7 +97,7 @@ My phone is for calls only. To write, leave your details in the form below or se
 
 ## Contact
 
-- Phone, calls only: 054-854-0700 (Sunday to Wednesday, 10:00 to 13:30 (Israel time), or by appointment)
+- Phone, calls only: 054-854-0700
 - Contact form: https://yygweb.com/en/contact/
 - Discovery questionnaire: https://yygweb.com/en/questionnaire/
 

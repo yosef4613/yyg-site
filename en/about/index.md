@@ -21,7 +21,7 @@ Nice to meet you, I'm Yehuda Gordon. I design and build websites for small busin
 - Pirchei Shomayim: a website for a boys' choir and voice classes, with a class search by age and city, sign-ups, accounts and updates.
 - Complete example projects: a carpentry website, an eyewear shop landing page with self-updated hours, and an online spice and tea store.
 
-Availability: Sunday to Wednesday, 10:00 to 13:30 (Israel time), or by appointment. Phone, for calls: 054-854-0700
+Availability: Through the contact form on the site and by phone (calls). Zoom meetings by appointment. Phone, for calls: 054-854-0700
 
 - [Example projects](https://yygweb.com/en/demo/)
 - [Pricing](https://yygweb.com/en/pricing/)

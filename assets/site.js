@@ -136,72 +136,115 @@ if ('IntersectionObserver' in window) {
   ['process', 'results', 'work', 'plan', 'packages', 'examples', 'contact'].forEach((id) => { const el = document.getElementById(id); if (el) seen.observe(el); });
 }
 
-/* ===== פתיחה: אתר אמיתי שמתעצב מחדש בלחיצה (תפקיד: להראות את המוצר ומה השתנה) =====
-   קו אור עובר על האתר מימין לשמאל, ומאחוריו כבר מופיע העיצוב החדש. הכול בתוך המסגרת. */
+/* ===== פתיחה: חפיסת העיצובים האמיתיים של הכיף שבאפיה (תפקיד: להראות את המוצר) =====
+   האתר שבאוויר וארבעה כיוונים שהוצגו ללקוחה, כצילומים אמיתיים בשכבות. לוחצים על כיוון והוא עולה קדימה.
+   מיד אחרי הטעינה החפיסה מדפדפת לבד בין כמה עיצובים, כדי שיראו שזה חי, ונעצרת ברגע שנוגעים בה או גוללים הלאה. */
 (() => {
-  const lab = $('lab');
-  const mini = $('mini');
+  const deck = $('deck');
   const note = $('proof-note');
-  const url = $('lab-url');
-  const img = $('m-img');
-  const inset = $('m-inset');
-  const scan = lab && lab.querySelector('.lab-scan');
-  const sw = document.querySelector('.switch');
   const buttons = [...document.querySelectorAll('.switch button')];
-  if (!lab || !buttons.length) return;
-  const src = (name) => `assets/img/hk/${name}-480.webp`;
-  /* את התמונות של שאר העיצובים טוענים רק כשמתקרבים לכפתורים */
-  let warmed = false;
-  const warm = () => {
-    if (warmed) return; warmed = true;
-    buttons.forEach((b) => [b.dataset.img, b.dataset.inset].forEach((n) => { const i = new Image(); i.src = src(n); }));
-  };
-  ['pointerenter', 'focusin', 'touchstart'].forEach((ev) => sw.addEventListener(ev, warm, { passive: true, once: true }));
+  if (!deck || !buttons.length) return;
+  const cards = [...deck.querySelectorAll('.card')];
+  const fig = deck.closest('.hero-proof');
+  let order = cards.map((c) => c.dataset.shot);
 
-  const apply = (btn) => {
-    mini.dataset.theme = btn.dataset.theme;
-    img.src = src(btn.dataset.img);
-    inset.src = src(btn.dataset.inset);
-    url.textContent = btn.dataset.theme === 'live' ? T('hakef.com, האתר שבאוויר', 'hakef.com, the live site') : T(`הכיף שבאפיה, ${btn.dataset.name}`, `HaKef SheBaAfiya, ${btn.dataset.name}`);
-    mini.setAttribute('aria-label', T(`דף הבית של הכיף שבאפיה, ${btn.dataset.name}`, `HaKef SheBaAfiya home page, ${btn.dataset.name}`));
-    note.textContent = btn.dataset.note;
+  /* הקלפים האחוריים נטענים רק אחרי שהעמוד מוכן, כדי לא להאט את הפתיחה */
+  const loadCard = (card) => {
+    const img = card.querySelector('img[data-src]');
+    if (!img) return;
+    img.srcset = img.dataset.srcset; img.src = img.dataset.src;
+    img.removeAttribute('data-src'); img.removeAttribute('data-srcset');
+  };
+  const loadAll = () => cards.forEach(loadCard);
+  if (document.readyState === 'complete') setTimeout(loadAll, 200);
+  else window.addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(loadAll, { timeout: 1500 }) : setTimeout(loadAll, 300)), { once: true });
+
+  const layout = () => {
+    order.forEach((shot, d) => {
+      const card = cards.find((c) => c.dataset.shot === shot);
+      card.style.setProperty('--d', d);
+      card.dataset.depth = d;
+      const img = card.querySelector('img');
+      const btn = buttons.find((b) => b.dataset.shot === shot);
+      if (d === 0) { card.removeAttribute('aria-hidden'); img.alt = btn.dataset.alt; }
+      else { card.setAttribute('aria-hidden', 'true'); img.alt = ''; }
+    });
+  };
+
+  const show = (shot) => {
+    order = [shot, ...order.filter((s) => s !== shot)];
+    const btn = buttons.find((b) => b.dataset.shot === shot);
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    note.textContent = btn.dataset.note;
+    fig.dataset.front = shot;   // צבע האור מאחורי החפיסה
+    const front = cards.find((c) => c.dataset.shot === shot);
+    loadCard(front);
+    layout();
+    if (motionOn()) {     // קו אור אחד עובר על הקלף שעלה: מראה מה השתנה
+      front.classList.remove('is-scan'); void front.offsetWidth; front.classList.add('is-scan');
+      setTimeout(() => front.classList.remove('is-scan'), 900);
+    }
   };
-  let busy = false;
-  const show = async (btn) => {
-    if (btn.getAttribute('aria-pressed') === 'true' || busy) return;
-    if (!motionOn() || !mini.animate) { apply(btn); return; }
-    busy = true;
-    /* עותק של המצב הנוכחי נשאר מעל, והאתר האמיתי מתחלף מתחתיו */
-    const clone = mini.cloneNode(true);
-    clone.removeAttribute('id');
-    clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-    clone.classList.add('mini-clone');
-    clone.setAttribute('aria-hidden', 'true');
-    lab.appendChild(clone);
-    apply(btn);
-    await Promise.all([img, inset].map((i) => (i.decode ? i.decode().catch(() => {}) : null)));
-    const dur = 650, ease = 'cubic-bezier(.55,0,.25,1)';
-    /* בעברית הקו עובר מימין לשמאל, ובאנגלית משמאל לימין */
-    const a = clone.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: EN ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }], { duration: dur, easing: ease, fill: 'forwards' });
-    scan.animate(EN ? [{ right: '100%', opacity: 1 }, { right: '0%', opacity: 1 }] : [{ right: '0%', opacity: 1 }, { right: '100%', opacity: 1 }], { duration: dur, easing: ease });
-    await a.finished.catch(() => {});
-    clone.remove();
-    busy = false;
+
+  /* דפדוף אוטומטי קצר: עד סיבוב אחד, רק כשהפתיחה על המסך ורק עד שנוגעים */
+  let auto = 0, autoStep = 0, touched = false, inView = true;
+  const stopAuto = () => { touched = true; clearTimeout(auto); };
+  const tour = ['hk-noir', 'hk-ivory', 'hk-rose', 'hk-site'];
+  const nextAuto = () => {
+    clearTimeout(auto);
+    if (touched || !motionOn() || autoStep >= tour.length) return;
+    auto = setTimeout(() => {
+      if (touched || !motionOn()) return;
+      if (inView && !document.hidden) { show(tour[autoStep]); autoStep++; }
+      nextAuto();
+    }, autoStep === 0 ? 2600 : 2300);
   };
-  buttons.forEach((b) => b.addEventListener('click', () => show(b)));
-  sw.addEventListener('keydown', (e) => {
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.4 }).observe(deck);
+
+  buttons.forEach((b) => b.addEventListener('click', () => { stopAuto(); show(b.dataset.shot); }));
+  cards.forEach((c) => c.addEventListener('click', () => { stopAuto(); if (c.dataset.depth !== '0') show(c.dataset.shot); }));
+  ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => fig.addEventListener(ev, stopAuto, { passive: true }));
+  document.querySelector('.switch').addEventListener('keydown', (e) => {
     const i = buttons.indexOf(document.activeElement);
     if (i < 0) return;
     let n = null;
-    if (e.key === (EN ? 'ArrowRight' : 'ArrowLeft')) n = (i + 1) % buttons.length;   // הבא: שמאלה בעברית, ימינה באנגלית
-    if (e.key === (EN ? 'ArrowLeft' : 'ArrowRight')) n = (i - 1 + buttons.length) % buttons.length;
-    if (e.key === 'Home') n = 0;
-    if (e.key === 'End') n = buttons.length - 1;
+    if (e.key === 'ArrowLeft') n = (i + 1) % buttons.length;   // מימין לשמאל: שמאלה = הבא
+    if (e.key === 'ArrowRight') n = (i - 1 + buttons.length) % buttons.length;
     if (n === null) return;
     e.preventDefault();
     buttons[n].focus();
-    show(buttons[n]);
+    show(buttons[n].dataset.shot);
+  });
+
+  /* החלוקה: הקלפים נפרסים פעם אחת לשכבות, ואז מתחיל הדפדוף */
+  layout();
+  fig.dataset.front = order[0];
+  let dealt = false;
+  const deal = () => {
+    if (dealt) return; dealt = true;
+    if (!motionOn()) { deck.classList.remove('is-stacked', 'is-dealing'); return; }
+    deck.classList.add('is-dealing');
+    requestAnimationFrame(() => requestAnimationFrame(() => deck.classList.remove('is-stacked')));
+    setTimeout(() => { deck.classList.remove('is-dealing'); nextAuto(); }, 1400);
+  };
+  const frontImg = cards[0].querySelector('img');
+  if (frontImg.complete) deal(); else { frontImg.addEventListener('load', deal, { once: true }); setTimeout(deal, 1200); }
+
+  /* במחשב החפיסה נוטה עם העכבר */
+  const hero = document.querySelector('.hero');
+  if (finePointer) {
+    hero.addEventListener('pointermove', (e) => {
+      if (!motionOn()) return;
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      deck.style.setProperty('--ry', `${(document.documentElement.dir === 'rtl' ? -14 : 14) + x * 10}deg`);
+      deck.style.setProperty('--rx', `${7 - y * 8}deg`);
+    });
+    hero.addEventListener('pointerleave', () => ['--ry', '--rx'].forEach((v) => deck.style.removeProperty(v)));
+  }
+  motionListeners.push((on) => {
+    if (!on) { clearTimeout(auto); deck.classList.remove('is-stacked', 'is-dealing'); ['--ry', '--rx'].forEach((v) => deck.style.removeProperty(v)); }
   });
 })();
 
@@ -763,7 +806,7 @@ const sentMsg = (status, d) => {
       const picked = $('lead-plan') ? $('lead-plan').value : '';
       const data = {
         name, email, phone,
-        when: T('בימים א׳ עד ד׳, בין 10:00 ל־13:30', 'Sun to Wed, 10:00 to 13:30'),
+        when: T('בכל זמן', 'Any time'),
         plan: form.elements.plan.value + '\n' + (picked || T('לא נבחר מסלול', 'No package chosen')) + (EN ? '\n(Sent from the English site)' : ''),
         _token: token
       };
@@ -906,3 +949,78 @@ const sentMsg = (status, d) => {
     acc.after(a);
   }
 })();
+
+/* ===== קיפול בטלפון: לחיצה פותחת וסוגרת. קישור לתוכן שבתוך קיפול פותח אותו ===== */
+(() => {
+  const folds = [...document.querySelectorAll('.mfold')];
+  if (!folds.length) return;
+  const set = (f, on) => { f.classList.toggle('is-open', on); f.querySelector('.mfold-btn').setAttribute('aria-expanded', String(on)); };
+  folds.forEach((f) => {
+    f.classList.add('mfold-ready');
+    f.querySelector('.mfold-btn').addEventListener('click', () => set(f, !f.classList.contains('is-open')));
+  });
+  const openFor = (id) => {
+    const el = id ? document.getElementById(id) : null;
+    const f = el ? el.closest('.mfold') : null;
+    if (f && !f.classList.contains('is-open')) set(f, true);
+  };
+  const fromHash = () => { try { openFor(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* כתובת לא תקינה */ } };
+  fromHash();
+  addEventListener('hashchange', fromHash);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href*="#"]');
+    if (a && a.pathname === location.pathname && a.hash) { try { openFor(decodeURIComponent(a.hash.slice(1))); } catch (err) { /* כתובת לא תקינה */ } }
+  }, true);
+})();
+
+/* ===== מד התקדמות צבעוני בראש העמוד (תפקיד: להראות כמה נשאר) ===== */
+(() => {
+  const bar = document.createElement('div');
+  bar.className = 'scroll-meter'; bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  let ticking2 = false;
+  const upd = () => {
+    ticking2 = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--sp', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : '0');
+  };
+  addEventListener('scroll', () => { if (!ticking2) { ticking2 = true; requestAnimationFrame(upd); } }, { passive: true });
+  addEventListener('resize', upd);
+  upd();
+})();
+
+/* ===== כניסה עדינה של תוכן כשמגיעים אליו (תפקיד: להוביל את העין לפי הסדר) =====
+   רק אחרי שהסקריפט רץ (בלעדיו הכול גלוי), לא בפתיחה, ובסוף התנועה המחלקה יורדת כדי לא להפריע לריחוף */
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const sel = ['.process .sec-title', '.process .sec-lead', '.work .sec-title', '.plan-intro', '.pkgs-sec .sec-title', '.pkgs-sec .sec-lead', '.promises li', '.pkg',
+    '.examples-sec .sec-title', '.ex-card', '.about-copy', '.about-mark', '.faq .sec-title', '.faq-list details', '.prep .sec-title', '.results .sec-title', '.res-item', '.quote', '.contact-copy', '.case'];   // לא טופס: בטופס יש שדה בשם style שמסתיר את el.style
+  const els = [...document.querySelectorAll(sel.join(','))].filter((el) => !el.closest('.hero'));
+  if (!els.length) return;
+  const done = (el) => { el.classList.add('in'); setTimeout(() => el.classList.remove('rv', 'in'), 1300 + (Number(el.style.getPropertyValue('--rv-i')) || 0) * 90); };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); done(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  const arm = () => {
+    if (!motionOn()) return;
+    els.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 0.92) return;          // מה שכבר על המסך לא נעלם ולא קופץ
+      const sib = el.parentElement ? [...el.parentElement.children].filter((c) => c.matches(sel.join(','))) : [];
+      el.style.setProperty('--rv-i', String(Math.min(5, Math.max(0, sib.indexOf(el)))));
+      el.classList.add('rv');
+      io.observe(el);
+    });
+  };
+  arm();
+  motionListeners.push((on) => { if (!on) els.forEach((el) => { io.unobserve(el); el.classList.remove('rv', 'in'); }); });
+})();
+
+/* ===== אור שעוקב אחרי העכבר על כרטיסים (רק במחשב) ===== */
+if (finePointer) {
+  document.addEventListener('pointermove', (e) => {
+    const card = e.target.closest && e.target.closest('.pkg,.ex-card,.res-item,.quote');
+    if (!card || !motionOn()) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, { passive: true });
+}

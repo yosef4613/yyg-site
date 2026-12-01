@@ -3,7 +3,7 @@
  * YYG Web Design: העלאת קבצים לשאלון שכבר נשלח. כל קובץ בבקשה נפרדת, כדי שכמות הקבצים וגודלם לא יחסמו את השליחה
  * (השרת מקבל עד 20 קבצים בבקשה אחת, ובקשה ענקית מטלפון בסלולרי נתקעת).
  * forms/submit.php מחזיר id ואסימון (up). אחר כך:
- *   POST multipart: id, up, q (logo_file|photo_files|docs), file   → שומר קובץ אחד ב־uploads/<id>/, ורושם אותו ב־manifest.jsonl
+ *   POST multipart: id, up, q (מזהה שאלת הקובץ, מ־FORM_FILE_TYPES), file   → שומר קובץ אחד ב־uploads/<id>/, ורושם אותו ב־manifest.jsonl
  *   POST: id, up, done=1, failed (JSON של שמות קבצים שלא עלו)     → שולח לי מייל מסכם אחד
  * המגבלות: FORM_FILE_* ב־admin/_lib.php.
  */
@@ -43,17 +43,16 @@ if (!empty($_POST['done'])) {
     @file_put_contents($dir . '/done', (string) time());
     $c = (array) $rec['contact'];
     $link = 'https://yygweb.com/admin/form.php?id=' . $id;
-    $names = ['logo_file' => 'לוגו', 'photo_files' => 'תמונות', 'docs' => 'מסמכים'];
     $byQ = [];
-    foreach ($have as $f) $byQ[$names[$f['q']] ?? 'קבצים'][] = $f['name'];
+    foreach ($have as $f) $byQ[FORM_FILE_NAMES[$f['q']] ?? 'קבצים'][] = $f['name'];
     $html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#111">'
-        . '<h2 style="margin:0 0 8px">הקבצים לשאלון של ' . h((string) ($c['name'] ?? '')) . (!empty($c['business']) ? ' · ' . h((string) $c['business']) : '') . '</h2>'
+        . '<h2 style="margin:0 0 8px">הקבצים ל' . h(form_title($rec)) . ' של ' . h((string) ($c['name'] ?? '')) . (!empty($c['business']) ? ' · ' . h((string) $c['business']) : '') . '</h2>'
         . '<p style="margin:0 0 10px">הגיעו <b>' . count($have) . ' קבצים</b> (' . h((string) round($total / 1048576, 1)) . ' MB). ' . mail_button($link, 'לצפייה ולהורדה') . '</p>';
     foreach ($byQ as $k => $list) $html .= '<p style="margin:0 0 6px"><b>' . h($k) . ' (' . count($list) . '):</b> ' . h(implode(', ', $list)) . '</p>';
     if ($failed) $html .= '<p style="margin:12px 0 0;padding:8px 12px;background:#FBF0DE;border-radius:8px"><b>לא הגיעו (' . count($failed) . '):</b> ' . h(implode(', ', $failed)) . '. הלקוח קיבל הנחיה לשלוח אותם במייל או בקישור לדרייב.</p>';
     $html .= '</div>';
-    $text = 'הקבצים לשאלון של ' . ($c['name'] ?? '') . ': הגיעו ' . count($have) . ' קבצים' . ($failed ? '. לא הגיעו: ' . implode(', ', $failed) : '') . "\n$link";
-    notify_me(($failed ? '[חסרים קבצים] ' : '') . 'קבצים לשאלון: ' . ($c['name'] ?? '') . ' (' . count($have) . ')', $html, $text);
+    $text = 'הקבצים ל' . form_title($rec) . ' של ' . ($c['name'] ?? '') . ': הגיעו ' . count($have) . ' קבצים' . ($failed ? '. לא הגיעו: ' . implode(', ', $failed) : '') . "\n$link";
+    notify_me(($failed ? '[חסרים קבצים] ' : '') . 'קבצים ל' . form_title($rec) . ': ' . ($c['name'] ?? '') . ' (' . count($have) . ')', $html, $text);
     $out(true);
 }
 

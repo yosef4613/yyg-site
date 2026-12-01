@@ -72,12 +72,12 @@
     },
     {
       name: 'yyg_contact_info',
-      description: 'How to reach YYG Web Design: phone (calls only), hours, the contact page and the discovery questionnaire.',
+      description: 'How to reach YYG Web Design: phone (calls only), availability, the contact page and the discovery questionnaire.',
       inputSchema: { type: 'object', properties: {} },
       annotations: { readOnlyHint: true },
       async execute() {
         const b = (await getOffer()).business;
-        return text([`Phone (calls only): ${b.phone}`, `Hours: ${b.hours[lang]}`, `Contact page: ${b.contact_page[lang]}`, `Questionnaire: ${b.questionnaire[lang]}`].join('\n'));
+        return text([`Phone (calls only): ${b.phone}`, `Availability: ${b.hours[lang]}`, `Contact page: ${b.contact_page[lang]}`, `Questionnaire: ${b.questionnaire[lang]}`].join('\n'));
       },
     },
   ];

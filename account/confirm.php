@@ -25,7 +25,7 @@ if (!$valid) {
 $name = (string) ($lead['name'] ?? '');
 $qLink = 'https://yygweb.com/' . ($EN ? 'en/' : '') . 'questionnaire/?' . http_build_query(['name' => $name, 'email' => $lead['email'] ?? '', 'phone' => $lead['phone'] ?? '', 'business' => $lead['business'] ?? '']);
 $phone = '054-854-0700';
-$hours = T('בימים א׳ עד ד׳, בין 10:00 ל־13:30', 'Sunday to Wednesday, 10:00 to 13:30');
+$hours = T('שיחות בלבד', 'calls only');   // בלי שעות קבועות: זמין בטופס באתר ובטלפון
 
 /* קישור לשאלון מהמייל: הלחיצה עצמה מאשרת שהמייל אמיתי, ומשם ישר לשאלון עם הפרטים שכבר יש */
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && ($in['go'] ?? '') === 'q') {
@@ -60,10 +60,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($in['do'] ?? '') === 'conf
             "$name אישר/ה את המייל. טלפון: " . ($lead['phone'] ?? '') . "\n$admin");
         $body = $EN
             ? '<p>Thank you for confirming. I\'ll get back to you within one business day.</p>'
-              . '<p><b>Want to talk sooner?</b> Call me at <a href="tel:0548540700" style="color:#1a56db;font-weight:700">' . $phone . '</a>, ' . h($hours) . '.</p>'
+              . '<p><b>Want to talk sooner?</b> Call me at <a href="tel:0548540700" style="color:#1a56db;font-weight:700">' . $phone . '</a> (' . h($hours) . ').</p>'
               . '<p><b>The next step:</b> a short discovery questionnaire, about 10 minutes. With it I come to our call prepared, with a formal quote.</p>' . mail_button($qLink, 'To the questionnaire')
             : '<p>תודה שאישרתם. אחזור אליכם תוך יום עבודה.</p>'
-              . '<p><b>רוצים לדבר כבר עכשיו?</b> אפשר להתקשר אליי: <a href="tel:0548540700" style="color:#1a56db;font-weight:700">' . $phone . '</a>, ' . h($hours) . '.</p>'
+              . '<p><b>רוצים לדבר כבר עכשיו?</b> אפשר להתקשר אליי: <a href="tel:0548540700" style="color:#1a56db;font-weight:700">' . $phone . '</a> (' . h($hours) . ').</p>'
               . '<p><b>הצעד הבא:</b> שאלון אפיון קצר, כ־10 דקות. איתו אני מגיע לשיחה מוכן, עם הצעת מחיר מסודרת.</p>' . mail_button($qLink, 'לשאלון האפיון');
         mail_send((string) $lead['email'], $EN ? 'My details, and the next step | YYG Web Design' : 'הפרטים שלי, והצעד הבא | YYG Web Design',
             mail_wrap($EN ? "Thank you, $name" : "תודה, $name", $body, '', $EN),
@@ -77,7 +77,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($in['do'] ?? '') === 'conf
 if (isset(json_load('lead-confirm.json')[$id])) {
     acc_page(T('הפנייה אושרה', 'Inquiry confirmed'), '<h1>' . h(T("תודה, $name. הפנייה אושרה", "Thank you, $name. You're confirmed")) . '</h1>'
         . '<p class="lead">' . T('אחזור אליכם תוך יום עבודה. שלחתי לכם גם מייל עם הפרטים האלה.', 'I\'ll get back to you within one business day. I also emailed you these details.') . '</p>'
-        . '<div class="box"><h2 style="margin-top:0">' . T('רוצים לדבר כבר עכשיו?', 'Want to talk sooner?') . '</h2><p>' . T('אפשר להתקשר אליי ', 'You can call me ') . h($hours) . '.</p>'
+        . '<div class="box"><h2 style="margin-top:0">' . T('רוצים לדבר כבר עכשיו?', 'Want to talk sooner?') . '</h2><p>' . T('אפשר להתקשר אליי (', 'You can call me (') . h($hours) . ').</p>'
         . '<p><a class="btn btn-line" href="tel:0548540700" dir="ltr">' . $phone . '</a></p></div>'
         . '<div class="box"><h2 style="margin-top:0">' . T('הצעד הבא: שאלון האפיון', 'The next step: the discovery questionnaire') . '</h2><p>' . T('כ־10 דקות, והתשובות נשמרות תוך כדי. איתו אני מגיע לשיחה מוכן, עם הצעת מחיר מסודרת.', 'About 10 minutes, and your answers are saved as you go. With it I come to our call prepared, with a formal quote.') . '</p>'
         . '<p><a class="btn btn-gold" href="' . h($qLink) . '">' . T('לשאלון האפיון', 'To the questionnaire') . '</a></p></div>'

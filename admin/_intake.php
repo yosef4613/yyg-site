@@ -32,7 +32,8 @@ function intake_to_quote(array $rec): array {
     $arr = static fn(string $k): array => is_array($r[$k] ?? null) ? $r[$k] : [];
     $any = static function (array $list, string $re): bool { foreach ($list as $x) if (preg_match($re, (string) $x)) return true; return false; };
     $pages = $arr('pages'); $feats = $arr('features'); $langs = $arr('languages');
-    $needStore = $any($feats, '/^(תשלום באשראי|Card payments)$/u') || $any($pages, '/^(חנות|Store)$/u') || preg_match('/לקנות ולשלם|Buy and pay/u', $val('goal_action'));
+    /* store_count נשאל (ונשלח) רק כשהשאלון זיהה חנות, ולכן גם הוא סימן לחנות */
+    $needStore = $any($feats, '/^(תשלום באשראי|Card payments)$/u') || $any($pages, '/^(חנות|Store)$/u') || preg_match('/לקנות ולשלם|Buy and pay/u', $val('goal_action')) || $val('store_count') !== '';
     /* יכולות שמתומחרות לבד (מודולים), לפי המחירון: הרשמה 700, רשימת תפוצה 900, חשבונות 2,000, תרומות 1,200, לוח זמנים 700 */
     $mods = [];
     if ($any($feats, '/הרשמה עם אישור|Sign-up with/u') || $any($pages, '/^(הרשמה|Sign-up)$/u')) $mods['reg'] = ['טופס הרשמה מתקדם', 700];
@@ -85,6 +86,11 @@ function intake_to_quote(array $rec): array {
     /* תוכן ותמונות */
     if ($core === 'landing_basic' && preg_match('/שתכתוב|write it/u', $val('texts'))) $todo('כתיבת טקסטים (לא כלולה בבסיסי)');
     if (preg_match('/אין, צריך|None, I need/u', $val('photos'))) $todo('תמונות מתאימות מהמאגר');
+    /* חנות: עד 30 מוצרים כלולים. יותר מזה מתומחר בהצעה (10 מוצרים נוספים 250 ₪, ומעל 100 זו כבר חנות גדולה) */
+    if ($core === 'store' || $needStore) {
+        if (preg_match('/^(30 עד 100|30 to 100)$/u', $val('store_count'))) $todo('מוצרים נוספים מעבר ל־30');
+        elseif (preg_match('/^(יותר מ־100|More than 100)$/u', $val('store_count'))) $todo('חנות גדולה, יותר מ־100 מוצרים');
+    }
     /* יכולות מיוחדות */
     if ($any($feats, '/זימון תורים|Appointment/u')) $todo('זימון תורים ביומן');
     if ($any($feats, '/נגן|player/u')) $todo('נגן מוזיקה או וידאו');
@@ -100,6 +106,9 @@ function intake_to_quote(array $rec): array {
     if ($val('deadline') !== '' && !preg_match('/אין לחץ|No rush/u', $val('deadline'))) $note('לוח זמנים: ' . $val('deadline') . ($val('deadline_date') ? ', ' . $val('deadline_date') : '') . ($val('deadline_why') ? ' (' . $val('deadline_why') . ')' : '') . '.');
     if ($val('budget') !== '') $note('התקציב שהלקוח ציין: ' . $val('budget') . '.');
     if (preg_match('/צריך לרשום|needs registering/u', $val('domain'))) $note('צריך לרשום דומיין' . ($val('domain_wish') ? ': ' . rtrim($val('domain_wish'), '. ') : '') . '. כלול בשנה הראשונה.');
+    elseif (preg_match('/מישהו אחר|someone else/u', $val('domain'))) $note('הדומיין' . ($val('domain_name') ? ' ' . $val('domain_name') : '') . ' רשום אצל מישהו אחר: לבקש גישה או העברה לפני העלייה לאוויר.');
+    elseif ($val('domain_name') !== '') $note('יש דומיין: ' . $val('domain_name') . '.');
+    if (preg_match('/^(אין|Not yet)$/u', $val('pay_provider'))) $note('אין חשבון סליקה: לעזור לפתוח לפני שמחברים תשלומים.');
     $who = $val('site_name') ?: ($rec['contact']['business'] ?? '') ?: ($rec['contact']['name'] ?? '');
     return ['base' => $base, 'addons' => $addons, 'custom' => $custom, 'recurring' => $recurring, 'hints' => $hints, 'who' => $who];
 }
@@ -135,6 +144,8 @@ const EST_TODO_EN = [
     'זימון תורים ביומן' => 'Appointment booking',
     'נגן מוזיקה או וידאו' => 'A music or video player',
     'מחשבון או שאלון באתר' => 'A calculator or quiz on the site',
+    'מוצרים נוספים מעבר ל־30' => 'Products beyond the first 30',
+    'חנות גדולה, יותר מ־100 מוצרים' => 'A large store, over 100 products',
 ];
 function intake_estimate(array $rec, string $lang = 'he'): array {
     $he = $lang !== 'en';

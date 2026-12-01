@@ -50,7 +50,7 @@ def block(he):
         case = ('/' if he else '/en/') + pfx
         price = f'{c["price"]:,} ₪' if he else f'₪{c["price"]:,}'
         out.append(f'''    <article class="ex-card">
-     <a class="ex-img" href="{case}" tabindex="-1" aria-hidden="true"><img src="/{pfx}shots/final-d.webp" width="960" height="660" alt="" loading="lazy"><span class="ex-flag">{E(T['flag'])}</span></a>
+     <a class="ex-img" href="{case}" tabindex="-1" aria-hidden="true"><img src="/{pfx}shots/final-d-480.webp" srcset="/{pfx}shots/final-d-480.webp 480w, /{pfx}shots/final-d-720.webp 720w, /{pfx}shots/final-d.webp 960w" sizes="(min-width: 1000px) 33vw, (min-width: 700px) 50vw, 92vw" width="960" height="660" alt="" loading="lazy"><span class="ex-flag">{E(T['flag'])}</span></a>
      <div class="ex-body"><p class="ex-kind">{E(t['kind'])} · {E(T['price'])} {price}</p><h3 class="ex-name"><a href="{case}">{E(t['name'])}</a></h3><p class="ex-text">{E(t['text'])}</p>
       <p class="ex-links"><a class="btn btn-line" href="{case}">{E(T['all'])}</a> <a class="text-link" href="/{pfx}final/">{E(T['final'])}</a> {f' <a class="text-link" href="/{pfx}admin/">{E(t["admin"])}</a>' if c.get('admin', True) else ''}</p></div>
     </article>''')

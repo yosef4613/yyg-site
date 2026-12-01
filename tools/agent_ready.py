@@ -218,7 +218,7 @@ def about(lang):
 def contact(lang):
     he = lang == 'he'; B = O['business']; base = '/' if he else '/en/'
     cards = [(('טלפון, לשיחות בלבד' if he else 'Phone, calls only'), f'<a class="text-link" href="tel:0548540700" dir="ltr">{B["phone"]}</a>'),
-             (('מתי' if he else 'When'), E(B['hours'][lang])),
+             (('זמינות' if he else 'Availability'), E(B['hours'][lang])),
              (('מייל' if he else 'Email'), '<a class="text-link" data-mail href="#">' + ('המייל יופיע כאן' if he else 'The email appears here') + '</a>'),
              (('הדרך המהירה להצעת מחיר' if he else 'The fastest way to a quote'), f'<a class="text-link" href="{base}questionnaire/">' + ('שאלון אפיון, כ־10 דקות' if he else 'The discovery questionnaire, about 10 minutes') + '</a>')]
     cg = ''.join(f'<div class="c-card"><small>{k}</small><p>{v}</p></div>' for k, v in cards)
@@ -242,9 +242,8 @@ def contact(lang):
     t = 'יצירת קשר | YYG Web Design, עיצוב ובניית אתרים' if he else 'Contact | YYG Web Design web design and development'
     lead = lbl('משאירים שם ומייל, ומקבלים מיד מייל אישי עם הצעד הבא. אפשר גם למלא ישר את שאלון האפיון, או להתקשר. תשובה אישית תוך יום עבודה.', 'Leave your name and email, and get a personal email with the next step right away. You can also go straight to the discovery questionnaire, or call. A personal reply within one business day.')
     ld = [{'@context': 'https://schema.org', '@type': 'ContactPage', 'name': h, 'url': f'{SITE}{base}contact/', 'inLanguage': lang,
-           'about': dict(ORG, contactPoint={'@type': 'ContactPoint', 'telephone': '+972-54-854-0700', 'contactType': 'customer service', 'areaServed': 'IL', 'availableLanguage': ['he', 'en'],
-                                           'hoursAvailable': {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Sunday', 'Monday', 'Tuesday', 'Wednesday'], 'opens': '10:00', 'closes': '13:30'}})}, crumbs(lang, 'contact', h)]
-    md = '\n'.join([f'# {h}: YYG Web Design', '', lead, '', f'- {"טלפון, לשיחות בלבד" if he else "Phone, calls only"}: {B["phone"]}', f'- {"מתי" if he else "When"}: {B["hours"][lang]}',
+           'about': dict(ORG, contactPoint={'@type': 'ContactPoint', 'telephone': '+972-54-854-0700', 'contactType': 'customer service', 'areaServed': 'IL', 'availableLanguage': ['he', 'en']})}, crumbs(lang, 'contact', h)]
+    md = '\n'.join([f'# {h}: YYG Web Design', '', lead, '', f'- {"טלפון, לשיחות בלבד" if he else "Phone, calls only"}: {B["phone"]}', f'- {"זמינות" if he else "Availability"}: {B["hours"][lang]}',
                     f'- {"טופס פנייה" if he else "Contact form"}: {B["contact_page"][lang]}', f'- {"שאלון אפיון" if he else "Discovery questionnaire"}: {B["questionnaire"][lang]}', ''])
     return page(lang, 'contact', t, lead, h, lead, body, ld, h), md
 
@@ -266,7 +265,7 @@ def md_home(lang):
     L += ['', f'## {"איך משלמים" if he else "How payment works"}', '', O['payment'][lang], '', O['launch_offer'][lang], '']
     if faq: L += [f'## {"שאלות נפוצות" if he else "FAQ"}', ''] + sum([[f'### {q}', '', a, ''] for q, a in faq], [])
     L += [f'## {"דוגמאות" if he else "Examples"}', ''] + [f'- [{x["name"][lang]}]({x["url"] if he else x["url"].replace(SITE + "/", SITE + "/en/")})' for x in O['examples']]
-    L += ['', f'## {"יצירת קשר" if he else "Contact"}', '', f'- {"טלפון, לשיחות בלבד" if he else "Phone, calls only"}: {B["phone"]} ({B["hours"][lang]})',
+    L += ['', f'## {"יצירת קשר" if he else "Contact"}', '', f'- {"טלפון, לשיחות בלבד" if he else "Phone, calls only"}: {B["phone"]}',
           f'- {"טופס פנייה" if he else "Contact form"}: {B["contact_page"][lang]}', f'- {"שאלון אפיון" if he else "Discovery questionnaire"}: {B["questionnaire"][lang]}', '',
           f'## {"עוד" if he else "More"}', '', f'- {"אודות" if he else "About"}: {SITE}{base}about/', f'- {"שירותים" if he else "Services"}: {SITE}{base}services/',
           f'- {"מדריכים" if he else "Guides"}: {SITE}{base}guides/', f'- llms.txt: {SITE}/llms.txt', f'- {"שרת MCP (לסוכנים)" if he else "MCP server (for agents)"}: {SITE}/mcp', '']
@@ -278,7 +277,7 @@ TOOLS = [
  ('get_process_and_payment', 'How a project works step by step, and how payment works (30% / 40% / 30%).'),
  ('estimate_price', 'A rough starting estimate for a website by type, page count, English version and logo.'),
  ('list_examples', 'Live client sites and complete example projects, with links.'),
- ('get_contact', 'How to reach YYG Web Design: phone, hours, the contact form and the discovery questionnaire.'),
+ ('get_contact', 'How to reach YYG Web Design: phone, availability, the contact form and the discovery questionnaire.'),
 ]
 def server_card():
     return {

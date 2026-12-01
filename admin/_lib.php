@@ -117,11 +117,27 @@ function jsonl_remove(string $name, string $id): bool {
 }
 /* מוחק את הקבצים שצורפו לשאלון */
 /* קבצים של שאלון: מה שהגיע יחד עם השאלון (שאלונים ישנים), ועוד מה שהועלה אחריו קובץ־קובץ (forms/upload.php → uploads/<id>/manifest.jsonl) */
+/* לכל שאלת קובץ ב־assets/q-defs.js (לפי המזהה שלה, בכל השאלונים): הסיומות המותרות. חייב להתאים ל־accept שם */
 const FORM_FILE_TYPES = [
-    'logo_file'   => ['svg', 'ai', 'eps', 'pdf', 'png', 'jpg', 'jpeg', 'webp', 'gif'],
-    'photo_files' => ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif', 'gif'],
-    'docs'        => ['pdf', 'doc', 'docx', 'txt', 'rtf', 'odt', 'xls', 'xlsx', 'ppt', 'pptx'],
+    'logo_file'     => ['svg', 'ai', 'eps', 'pdf', 'png', 'jpg', 'jpeg', 'webp', 'gif'],
+    'photo_files'   => ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif', 'gif'],
+    'docs'          => ['pdf', 'doc', 'docx', 'txt', 'rtf', 'odt', 'xls', 'xlsx', 'ppt', 'pptx'],
+    'reviews_files' => ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif', 'pdf'],
+    'shots'         => ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif', 'gif', 'pdf'],
+    'more_files'    => ['pdf', 'doc', 'docx', 'txt', 'rtf', 'odt', 'xls', 'xlsx', 'ppt', 'pptx', 'jpg', 'jpeg', 'png', 'webp', 'svg', 'ai', 'eps'],
 ];
+/* שם קצר לכל שאלת קובץ, למיילים ולדף הניהול */
+const FORM_FILE_NAMES = ['logo_file' => 'לוגו', 'photo_files' => 'תמונות', 'docs' => 'מסמכים', 'reviews_files' => 'המלצות', 'shots' => 'צילומי מסך', 'more_files' => 'קבצים'];
+/* שם השאלון בעברית, לפי הסוג (ובמשוב: לפי השלב שהלקוח סימן). short: לרשימה בדף הניהול */
+function form_title(array $rec, bool $short = false): string {
+    $form = (string) ($rec['form'] ?? '');
+    if ($form === 'intake') return $short ? 'אפיון' : 'שאלון אפיון';
+    if ($form === 'request') return 'בקשה מלקוח';
+    $stage = (string) ($rec['raw']['stage'] ?? '');
+    if (preg_match('/לפני העלייה|before launch/u', $stage)) return $short ? 'בדיקה לפני עלייה' : 'משוב: בדיקה לפני העלייה לאוויר';
+    if (preg_match('/סבב תיקונים|revision round/u', $stage)) return 'משוב על סבב תיקונים';
+    return $short ? 'משוב על עיצובים' : 'משוב על העיצובים';
+}
 const FORM_FILE_MAX_MB = 60;      // לקובץ אחד (השרת מקבל עד 256MB, אבל טלפון בסלולרי נתקע בקבצים ענקיים)
 const FORM_FILES_TOTAL_MB = 400;  // לכל השאלון
 const FORM_FILES_MAX = 80;        // מספר קבצים לשאלון
