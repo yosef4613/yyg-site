@@ -37,7 +37,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && ($in['go'] ?? '') === 'q') {
     if ($first) {
         $admin = 'https://yygweb.com/admin/#lead-' . $id;
         notify_me('✓ פתח/ה את השאלון מהמייל: ' . $name,
-            '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6"><p><b>' . h($name) . '</b>' . (!empty($lead['business']) ? ' (' . h($lead['business']) . ')' : '') . ' לחץ/ה על הקישור לשאלון האפיון במייל. המייל <bdi>' . h($lead['email'] ?? '') . '</bdi> אמיתי.</p>'
+            '<div dir="rtl" style="direction:rtl;text-align:right;font-family:Arial,sans-serif;font-size:16px;line-height:1.6"><p><b>' . h($name) . '</b>' . (!empty($lead['business']) ? ' (' . h($lead['business']) . ')' : '') . ' לחץ/ה על הקישור לשאלון האפיון במייל. המייל <bdi>' . h($lead['email'] ?? '') . '</bdi> אמיתי.</p>'
             . '<p>כשהשאלון יישלח, תקבל אותו במייל נפרד.</p><p><a href="' . h($admin) . '">לפנייה בדף הניהול</a></p></div>',
             "$name פתח/ה את השאלון מהמייל.\n$admin");
     }
@@ -55,7 +55,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($in['do'] ?? '') === 'conf
     if ($first) {
         $admin = 'https://yygweb.com/admin/#lead-' . $id;
         notify_me('✓ אישר/ה את המייל: ' . $name,
-            '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6"><p><b>' . h($name) . '</b>' . (!empty($lead['business']) ? ' (' . h($lead['business']) . ')' : '') . ' אישר/ה את כתובת המייל <bdi>' . h($lead['email'] ?? '') . '</bdi>. זו פנייה אמיתית.</p>'
+            '<div dir="rtl" style="direction:rtl;text-align:right;font-family:Arial,sans-serif;font-size:16px;line-height:1.6"><p><b>' . h($name) . '</b>' . (!empty($lead['business']) ? ' (' . h($lead['business']) . ')' : '') . ' אישר/ה את כתובת המייל <bdi>' . h($lead['email'] ?? '') . '</bdi>. זו פנייה אמיתית.</p>'
             . '<p>טלפון: <a href="tel:' . h(preg_replace('/[^\d+]/', '', (string) ($lead['phone'] ?? ''))) . '">' . h($lead['phone'] ?? '') . '</a></p><p><a href="' . h($admin) . '">לפנייה בדף הניהול</a></p></div>',
             "$name אישר/ה את המייל. טלפון: " . ($lead['phone'] ?? '') . "\n$admin");
         $body = $EN

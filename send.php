@@ -167,13 +167,13 @@ foreach ($labels as $k => $label) {
            . '<td style="padding:10px 12px;border-bottom:1px solid #e5e7eb">' . $val . '</td></tr>';
     $text .= $label . ": " . $v . "\n";
 }
-$html = '<!doctype html><html lang="he" dir="rtl"><body style="margin:0;padding:24px;background:#f9fafb;font-family:Arial,sans-serif;color:#111827">'
-      . '<div style="max-width:640px;margin:0 auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden">'
-      . '<div style="padding:12px 20px;background:#151920;color:#fff;font-size:18px;font-weight:700"><img src="https://yygweb.com/assets/img/yyg-logo-mail.png" width="62" height="48" alt="YYG Web Design" style="display:inline-block;vertical-align:middle;border:0;margin:0 0 0 12px"><span style="vertical-align:middle">פנייה חדשה מהאתר yygweb.com</span></div>'
-      . '<div style="padding:14px 20px;background:#FBF0DE;font-size:15px;line-height:1.5">הלקוח קיבל מייל אישי עם קישור לשאלון האפיון. כשיפתח אותו (וזה גם מאשר שהמייל אמיתי), תקבל מייל קצר. הטלפון שלך נשלח אליו רק אם יבקש לדבר.</div>'
-      . '<div style="padding:14px 20px"><a href="mailto:' . htmlspecialchars($f['email'], ENT_QUOTES) . '?subject=' . rawurlencode('הפנייה שלך ל־YYG Web Design') . '" style="display:inline-block;background:#E3B341;color:#1A1404;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:10px">השבה ללקוח במייל</a></div>'
+$html = '<!doctype html><html lang="he" dir="rtl"><body dir="rtl" style="direction:rtl;text-align:right;margin:0;padding:24px;background:#f9fafb;font-family:Arial,sans-serif;color:#111827">'
+      . '<div dir="rtl" style="direction:rtl;text-align:right;max-width:640px;margin:0 auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden">'
+      . '<div dir="rtl" style="direction:rtl;text-align:right;padding:12px 20px;background:#151920;color:#fff;font-size:18px;font-weight:700"><img src="https://yygweb.com/assets/img/yyg-logo-mail.png" width="62" height="48" alt="YYG Web Design" style="display:inline-block;vertical-align:middle;border:0;margin:0 0 0 12px"><span style="vertical-align:middle">פנייה חדשה מהאתר yygweb.com</span></div>'
+      . '<div dir="rtl" style="direction:rtl;text-align:right;padding:14px 20px;background:#FBF0DE;font-size:15px;line-height:1.5">הלקוח קיבל מייל אישי עם קישור לשאלון האפיון. כשיפתח אותו (וזה גם מאשר שהמייל אמיתי), תקבל מייל קצר. הטלפון שלך נשלח אליו רק אם יבקש לדבר.</div>'
+      . '<div dir="rtl" style="direction:rtl;text-align:right;padding:14px 20px"><a href="mailto:' . htmlspecialchars($f['email'], ENT_QUOTES) . '?subject=' . rawurlencode('הפנייה שלך ל־YYG Web Design') . '" style="display:inline-block;background:#E3B341;color:#1A1404;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:10px">השבה ללקוח במייל</a></div>'
       . '<table dir="rtl" style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.5">' . $rows . '</table>'
-      . '<div style="padding:14px 20px;color:#6b7280;font-size:13px">נשלח מהטופס באתר, ' . date('d/m/Y H:i') . '. כל הפניות, עם סטטוס לכל אחת: <a href="https://yygweb.com/admin/#leads" style="color:#1a56db">דף הניהול</a></div></div></body></html>';
+      . '<div dir="rtl" style="direction:rtl;text-align:right;padding:14px 20px;color:#6b7280;font-size:13px">נשלח מהטופס באתר, ' . date('d/m/Y H:i') . '. כל הפניות, עם סטטוס לכל אחת: <a href="https://yygweb.com/admin/#leads" style="color:#1a56db">דף הניהול</a></div></div></body></html>';
 $subject = ($score > 0 ? '[לבדיקה: ' . implode(', ', $why) . '] ' : '') . 'פנייה חדשה מהאתר: ' . preg_replace('/[\r\n]+/', ' ', $f['name']);
 
 $sent = send_mail($cfg, $subject, $html, $text);

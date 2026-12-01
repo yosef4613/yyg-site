@@ -45,7 +45,7 @@ if (!empty($_POST['done'])) {
     $link = 'https://yygweb.com/admin/form.php?id=' . $id;
     $byQ = [];
     foreach ($have as $f) $byQ[FORM_FILE_NAMES[$f['q']] ?? 'קבצים'][] = $f['name'];
-    $html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#111">'
+    $html = '<div dir="rtl" style="direction:rtl;text-align:right;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#111">'
         . '<h2 style="margin:0 0 8px">הקבצים ל' . h(form_title($rec)) . ' של ' . h((string) ($c['name'] ?? '')) . (!empty($c['business']) ? ' · ' . h((string) $c['business']) : '') . '</h2>'
         . '<p style="margin:0 0 10px">הגיעו <b>' . count($have) . ' קבצים</b> (' . h((string) round($total / 1048576, 1)) . ' MB). ' . mail_button($link, 'לצפייה ולהורדה') . '</p>';
     foreach ($byQ as $k => $list) $html .= '<p style="margin:0 0 6px"><b>' . h($k) . ' (' . count($list) . '):</b> ' . h(implode(', ', $list)) . '</p>';

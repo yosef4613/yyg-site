@@ -223,11 +223,16 @@ function notify_me(string $subject, string $html, string $text): bool {
 function mail_from(bool $en): string { return $en ? 'YYG Web Design · Yehuda Gordon' : 'YYG Web Design · יהודה גורדון'; }
 /* מסגרת אחידה למיילים שיוצאים ללקוחות ולמנויים */
 function mail_wrap(string $title, string $body, string $footer = '', bool $en = false, bool $phone = true): string {
-    return '<!doctype html><html lang="' . ($en ? 'en' : 'he') . '" dir="' . ($en ? 'ltr' : 'rtl') . '"><body style="margin:0;padding:24px 12px;background:#F4F5F7;font-family:Arial,sans-serif;color:#151920">'
-        . '<div style="max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #DCE0E6">'
-        . '<div style="padding:12px 22px;background:#151920;color:#fff;font-size:17px;font-weight:700">' . ($en ? '<img src="https://yygweb.com/assets/img/yyg-logo-mail.png" width="62" height="48" alt="YYG Web Design" style="display:inline-block;vertical-align:middle;border:0;margin:0 12px 0 0">' : '<img src="https://yygweb.com/assets/img/yyg-logo-mail.png" width="62" height="48" alt="YYG Web Design" style="display:inline-block;vertical-align:middle;border:0;margin:0 0 0 12px">') . '<span style="vertical-align:middle">YYG Web Design · ' . ($en ? 'Web design &amp; development' : 'עיצוב ובניית אתרים') . '</span></div>'
-        . '<div style="padding:22px;font-size:16px;line-height:1.65"><h1 style="font-size:21px;margin:0 0 12px">' . h($title) . '</h1>' . $body . '</div>'
-        . '<div style="padding:14px 22px;background:#F4F5F7;color:#5A6472;font-size:13px;line-height:1.6">' . ($footer !== '' ? $footer . '<br>' : '')
+    // הכיוון והיישור כתובים על כל חלק במייל עצמו: ג'ימייל ותוכנות מייל אחרות זורקות את ה־dir של <html>
+    $d = $en ? 'ltr' : 'rtl';
+    $al = $en ? 'left' : 'right';
+    $dir = ' dir="' . $d . '"';
+    $ds = 'direction:' . $d . ';text-align:' . $al . ';';
+    return '<!doctype html><html lang="' . ($en ? 'en' : 'he') . '" dir="' . ($en ? 'ltr' : 'rtl') . '"><body' . $dir . ' style="margin:0;padding:24px 12px;background:#F4F5F7;font-family:Arial,sans-serif;color:#151920;' . $ds . '">'
+        . '<div' . $dir . ' style="max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #DCE0E6;' . $ds . '">'
+        . '<div' . $dir . ' style="padding:12px 22px;background:#151920;color:#fff;font-size:17px;font-weight:700;' . $ds . '">' . ($en ? '<img src="https://yygweb.com/assets/img/yyg-logo-mail.png" width="62" height="48" alt="YYG Web Design" style="display:inline-block;vertical-align:middle;border:0;margin:0 12px 0 0">' : '<img src="https://yygweb.com/assets/img/yyg-logo-mail.png" width="62" height="48" alt="YYG Web Design" style="display:inline-block;vertical-align:middle;border:0;margin:0 0 0 12px">') . '<span style="vertical-align:middle">YYG Web Design · ' . ($en ? 'Web design &amp; development' : 'עיצוב ובניית אתרים') . '</span></div>'
+        . '<div' . $dir . ' style="padding:22px;font-size:16px;line-height:1.65;' . $ds . '"><h1' . $dir . ' style="font-size:21px;margin:0 0 12px;' . $ds . '">' . h($title) . '</h1>' . $body . '</div>'
+        . '<div' . $dir . ' style="padding:14px 22px;background:#F4F5F7;color:#5A6472;font-size:13px;line-height:1.6;' . $ds . '">' . ($footer !== '' ? $footer . '<br>' : '')
         . ($en ? 'YYG Web Design, Yehuda Gordon · ' : 'YYG Web Design, יהודה גורדון · ') . ($phone ? '054-854-0700 · ' : '') . 'yehuda@yygweb.com · yygweb.com</div></div></body></html>';
 }
 function mail_button(string $url, string $label): string {

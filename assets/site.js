@@ -1014,8 +1014,9 @@ const sentMsg = (status, d, kind) => {
    רק אחרי שהסקריפט רץ (בלעדיו הכול גלוי), לא בפתיחה, ובסוף התנועה המחלקה יורדת כדי לא להפריע לריחוף */
 (() => {
   if (!('IntersectionObserver' in window)) return;
-  const sel = ['.process .sec-title', '.process .sec-lead', '.work .sec-title', '.plan-intro', '.pkgs-sec .sec-title', '.pkgs-sec .sec-lead', '.promises li', '.pkg',
-    '.examples-sec .sec-title', '.ex-card', '.about-copy', '.about-mark', '.faq .sec-title', '.faq-list details', '.prep .sec-title', '.results .sec-title', '.res-item', '.quote', '.contact-copy', '.case'];   // לא טופס: בטופס יש שדה בשם style שמסתיר את el.style
+  // כותרות האזורים נכנסות מילה אחרי מילה (ראו v16 בסוף הקובץ), לכן הן לא כאן
+  const sel = ['.process .sec-lead', '.plan-intro', '.pkgs-sec .sec-lead', '.promises li', '.pkg',
+    '.ex-card', '.about-copy', '.about-mark', '.faq-list details', '.res-item', '.quote', '.contact-copy', '.case'];   // לא טופס: בטופס יש שדה בשם style שמסתיר את el.style
   const els = [...document.querySelectorAll(sel.join(','))].filter((el) => !el.closest('.hero'));
   if (!els.length) return;
   const done = (el) => { el.classList.add('in'); setTimeout(() => el.classList.remove('rv', 'in'), 1300 + (Number(el.style.getPropertyValue('--rv-i')) || 0) * 90); };
@@ -1045,3 +1046,83 @@ if (finePointer) {
     card.style.setProperty('--my', `${e.clientY - r.top}px`);
   }, { passive: true });
 }
+
+/* ===== v16: עוד תנועה, כל אחת עם תפקיד. הכול נכבה במתג האנימציות ובהגדרת "פחות תנועה" במכשיר ===== */
+/* כותרות האזורים נכנסות מילה אחרי מילה (תפקיד: קצב קריאה). הטקסט לא משתנה, רק נעטף במילים */
+const splitWords = (el) => {
+  if (el.dataset.split) return;
+  el.dataset.split = '1';
+  let i = 0;
+  [...el.childNodes].forEach((n) => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((t) => {
+        if (!t) return;
+        if (/^\s+$/.test(t)) { frag.append(t); return; }
+        const s = document.createElement('span');
+        s.className = 'wd';
+        s.style.setProperty('--wi', String(i++));
+        s.textContent = t;
+        frag.append(s);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1) {
+      n.classList.add('wd');
+      n.style.setProperty('--wi', String(i++));
+    }
+  });
+  el.style.setProperty('--words', String(i));
+};
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const titles = [...document.querySelectorAll('.sec-title')].filter((el) => !el.closest('.hero'));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    e.target.classList.add('in');
+    setTimeout(() => e.target.classList.remove('rvw', 'in'), 1400 + (Number(e.target.style.getPropertyValue('--words')) || 0) * 70);
+  }), { rootMargin: '0px 0px -10% 0px', threshold: 0.2 });
+  const arm = () => {
+    if (!motionOn()) return;
+    titles.forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight * 0.92) return;
+      splitWords(el);
+      el.classList.remove('rv');
+      el.classList.add('rvw');
+      io.observe(el);
+    });
+  };
+  arm();
+  motionListeners.push((on) => { if (!on) titles.forEach((el) => { io.unobserve(el); el.classList.remove('rvw', 'in'); }); });
+})();
+
+/* כפתורים נמשכים קצת אחרי העכבר (תפקיד: להזמין לחיצה). רק במחשב */
+if (finePointer) {
+  document.querySelectorAll('.btn:not(.top-q)').forEach((b) => {
+    b.classList.add('mag');
+    b.addEventListener('pointermove', (e) => {
+      if (!motionOn()) return;
+      const r = b.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      const y = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      b.style.setProperty('--mgx', `${(x * 6).toFixed(1)}px`);
+      b.style.setProperty('--mgy', `${(y * 4).toFixed(1)}px`);
+    });
+    b.addEventListener('pointerleave', () => { b.style.removeProperty('--mgx'); b.style.removeProperty('--mgy'); });
+  });
+}
+
+/* גל קטן מנקודת הלחיצה (תפקיד: לאשר שהלחיצה נקלטה) */
+document.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest && e.target.closest('.btn:not(.top-q)');
+  if (!b || !motionOn()) return;
+  const r = b.getBoundingClientRect();
+  const d = Math.max(r.width, r.height) * 2.2;
+  const s = document.createElement('span');
+  s.className = 'ripple';
+  s.setAttribute('aria-hidden', 'true');
+  s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  b.classList.add('has-ripple');
+  b.append(s);
+  setTimeout(() => s.remove(), 700);
+}, { passive: true });

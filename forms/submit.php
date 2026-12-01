@@ -95,7 +95,7 @@ $title = form_title($rec);
 $urgent = $form === 'request' && preg_match('/דחוף|Urgent/u', (string) ($raw['urgency'] ?? ''));
 $link = 'https://yygweb.com/admin/form.php?id=' . $id;
 $tel = preg_replace('/[^\d+]/', '', $contact['phone']);
-$html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#111">'
+$html = '<div dir="rtl" style="direction:rtl;text-align:right;font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#111">'
     . ($flags ? '<p style="background:#FBF0DE;padding:8px 12px;border-radius:8px">לבדיקה: ' . h(implode(' · ', $flags)) . '</p>' : '')
     . '<h2 style="margin:0 0 8px">' . h($title) . ': ' . h($contact['name']) . ($contact['business'] ? ' · ' . h($contact['business']) : '') . '</h2>'
     . '<p style="margin:0 0 14px">' . ($contact['phone'] ? '<a href="tel:' . h($tel) . '">' . h($contact['phone']) . '</a> · ' : '') . ($contact['email'] ? h($contact['email']) . ' · ' : '') . ($contact['quote'] ? 'הצעה ' . h($contact['quote']) . ' · ' : '') . ($lang === 'en' ? 'מהאתר באנגלית · ' : '') . '<a href="' . h($link) . '">לשאלון ולקבצים בדף הניהול</a></p>';

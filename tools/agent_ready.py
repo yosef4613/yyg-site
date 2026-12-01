@@ -116,6 +116,7 @@ def page(lang, slug, title, desc, h1, lead, body, ld, crumb):
   <p>{foot}</p>
  </div>
 </footer>
+<script src="/assets/fx.js?v=1" defer></script>
 <script>if(location.hostname==="yygweb.com"&&navigator.sendBeacon){{try{{var q=new URLSearchParams(location.search);navigator.sendBeacon("/hit.php",new Blob([JSON.stringify({{e:"view",p:location.pathname,r:document.referrer,s:q.get("src")||""}})],{{type:"application/json"}}))}}catch(e){{}}}}</script>
 </body>
 </html>

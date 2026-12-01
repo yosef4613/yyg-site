@@ -866,7 +866,8 @@ p{text-wrap:pretty}
 /* שאלות: כותרת בצד, רשימה רחבה */
 @media (min-width:960px){
  .faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px);align-items:start}
- .faq .sec-title{position:sticky;top:110px}
+ /* הכותרת וההערה שמתחתיה הן יחידה אחת בצד, שנשארת במקום בגלילה. השאלות בעמודה משלהן */
+ .faq-head{position:sticky;top:110px}
  .faq-list{max-width:none}
 }
 
@@ -1413,3 +1414,51 @@ html.motion-off .ql-hero{animation:none}
 html.motion-off .hl-sites a{transition:none}
 
 /* ===== v15: מהירות. הברק בכפתור זז ב־transform, בלי חישוב פריסה בכל פריים ===== */
+
+/* ===== v16: עוד תנועה, כל אחת עם תפקיד (לפי מה שעובד אצל המתחרים העשירים בתנועה) ===== */
+/* כותרות האזורים: מילה אחרי מילה, והקו הצבעוני מתחתיהן נמתח בסוף */
+.wd{display:inline-block}
+.rvw .wd{opacity:0;transform:translate3d(0,.5em,0) rotate(4deg);transition:opacity .45s ease calc(var(--wi,0) * 70ms),transform .7s cubic-bezier(.2,.9,.25,1.15) calc(var(--wi,0) * 70ms)}
+html[dir="ltr"] .rvw .wd{transform:translate3d(0,.5em,0) rotate(-4deg)}
+.rvw.in .wd{opacity:1;transform:none}
+.sec-title.rvw::after{transform:scaleX(0);transform-origin:right center}
+html[dir="ltr"] .sec-title.rvw::after{transform-origin:left center}
+.sec-title.rvw.in::after{transform:none;transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--words,3) * 70ms + 150ms)}
+/* כפתורים שנמשכים אחרי העכבר (במחשב) */
+.btn.mag{translate:var(--mgx,0) var(--mgy,0);transition:background-color .15s,border-color .15s,color .15s,transform .15s,box-shadow .2s,translate .35s cubic-bezier(.2,.8,.2,1)}
+/* גל קטן מנקודת הלחיצה */
+.btn.has-ripple{position:relative;overflow:hidden;isolation:isolate}
+.ripple{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.42),rgba(255,255,255,0));transform:scale(0);animation:ripple .65s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+/* "מומלץ" קופץ כשכרטיס המסלול נכנס */
+.pkg.rv .pkg-badge{opacity:0;transform:scale(.4) translateY(8px)}
+.pkg.rv.in .pkg-badge{opacity:1;transform:none;transition:opacity .3s ease .45s,transform .6s cubic-bezier(.3,1.6,.4,1) .45s}
+/* דוגמאות: צילום האתר זז לאט בתוך המסגרת בזמן הגלילה (תפקיד: עומק, ולראות עוד מהאתר) */
+@supports (animation-timeline: view()){
+ /* הציר הוא האזור כולו שעובר במסך, כי המסגרת של כל צילום (ובטלפון גם הפס הנגלל לצדדים) היא מיכל גלילה בעצמה */
+ .examples-sec{view-timeline:--exsec block}
+ .ex-img img{transform-origin:top center;scale:1.1;animation:ex-drift linear both;animation-timeline:--exsec;animation-range:cover 0% cover 100%}
+ @keyframes ex-drift{from{translate:0 0}to{translate:0 -9%}}
+}
+/* סרט שני, עם היתרונות, בכיוון ההפוך */
+.ribbon-rev .ribbon-track{animation-direction:reverse;animation-duration:54s}
+.ribbon-rev .ribbon-set span{font-size:clamp(1.2rem,.95rem + .9vw,1.75rem)}
+/* הודעת הצלחה בטפסים: וי שקופץ (תפקיד: אישור ברור שהפנייה נשלחה) */
+:is(.ql-status,.lead-status,.news-status).is-ok::before{content:"";display:inline-block;width:1.3em;height:1.3em;margin-inline-end:.45em;vertical-align:-.3em;border-radius:50%;background:var(--c-mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0d11' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/68% no-repeat;animation:ok-pop .55s cubic-bezier(.3,1.6,.4,1) both}
+@keyframes ok-pop{from{transform:scale(0) rotate(-40deg)}}
+/* מעבר רך בין עמודי האתר */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .2s ease both}
+::view-transition-new(root){animation:vt-in .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+/* כבוי: במתג האנימציות או בהגדרת "פחות תנועה" */
+html.motion-off .wd{opacity:1;transform:none;transition:none}
+html.motion-off .sec-title::after{transform:none;transition:none}
+html.motion-off .btn.mag{translate:none}
+html.motion-off .ripple{display:none}
+html.motion-off .ex-img img{animation:none;scale:none;translate:none}
+html.motion-off .pkg .pkg-badge{opacity:1;transform:none;transition:none}
+html.motion-off :is(.ql-status,.lead-status,.news-status).is-ok::before{animation:none}
+html.motion-off::view-transition-old(root),html.motion-off::view-transition-new(root){animation:none}

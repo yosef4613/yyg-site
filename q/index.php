@@ -85,7 +85,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['do'] ?? '') === 'a
         });
         $t = quote_totals($quotes[$num]);
         notify_me('ההצעה ' . $num . ' אושרה: ' . $name,
-            '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6"><h2 style="margin:0 0 8px">ההצעה אושרה</h2><p><b>' . h($name) . '</b> אישר/ה את הצעת המחיר ' . h($num) . ' (' . h($q['client']['name'] ?? '') . ') על סך ' . h(nis($t['total'])) . '.</p><p><a href="' . h($adminLink) . '">להצעה בדף הניהול</a></p><p>הצעד הבא: לתאם את התשלום הראשון ואת תחילת העבודה.</p></div>',
+            '<div dir="rtl" style="direction:rtl;text-align:right;font-family:Arial,sans-serif;font-size:16px;line-height:1.6"><h2 style="margin:0 0 8px">ההצעה אושרה</h2><p><b>' . h($name) . '</b> אישר/ה את הצעת המחיר ' . h($num) . ' (' . h($q['client']['name'] ?? '') . ') על סך ' . h(nis($t['total'])) . '.</p><p><a href="' . h($adminLink) . '">להצעה בדף הניהול</a></p><p>הצעד הבא: לתאם את התשלום הראשון ואת תחילת העבודה.</p></div>',
             "ההצעה $num אושרה על ידי $name, על סך " . nis($t['total']) . ".\n$adminLink");
         header('Location: /q/?t=' . $token . '&ok=1#approve', true, 303); exit;
     }
@@ -101,7 +101,7 @@ if (!$isAdmin && !isset($_GET['ok']) && ($_SERVER['REQUEST_METHOD'] ?? '') === '
         $all[$num]['last_view'] = time();
     });
     if ($first) notify_me('נפתחה הצעת המחיר ' . $num . ': ' . ($q['client']['name'] ?? ''),
-        '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6"><p>' . h($q['client']['name'] ?? '') . ' פתח/ה עכשיו את הצעת המחיר ' . h($num) . '. זה זמן טוב להתקשר.</p><p><a href="' . h($adminLink) . '">להצעה בדף הניהול</a></p></div>',
+        '<div dir="rtl" style="direction:rtl;text-align:right;font-family:Arial,sans-serif;font-size:16px;line-height:1.6"><p>' . h($q['client']['name'] ?? '') . ' פתח/ה עכשיו את הצעת המחיר ' . h($num) . '. זה זמן טוב להתקשר.</p><p><a href="' . h($adminLink) . '">להצעה בדף הניהול</a></p></div>',
         ($q['client']['name'] ?? '') . " פתח/ה עכשיו את הצעת המחיר $num.\n$adminLink");
 }
 

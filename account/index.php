@@ -62,7 +62,7 @@ if ($POST && $do === 'register' && $err === '') {
                 '<p>' . T('עוד לחיצה אחת, ואתם בפנים. הקישור בתוקף ל־48 שעות.', 'One more click and you\'re in. The link is valid for 48 hours.') . '</p>' . mail_button($link, T('אישור המייל וכניסה', 'Confirm and log in'))
                 . ($news ? '<p style="color:#5A6472;font-size:14px">' . T('האישור יצרף אתכם גם לרשימת התפוצה, כמו שביקשתם.', 'This also adds you to the mailing list, as you asked.') . '</p>' : ''),
                 $link);
-            notify_me('משתמש חדש נרשם לאתר: ' . $name, '<div dir="rtl" style="font-family:Arial,sans-serif">' . h($name) . ' (' . h($email) . ') נרשם/ה לאתר' . ($news ? ' והצטרף/ה לרשימת התפוצה' : '') . '. <a href="https://yygweb.com/admin/#users">לדף הניהול</a></div>', "$name ($email) נרשם/ה לאתר.");
+            notify_me('משתמש חדש נרשם לאתר: ' . $name, '<div dir="rtl" style="direction:rtl;text-align:right;font-family:Arial,sans-serif">' . h($name) . ' (' . h($email) . ') נרשם/ה לאתר' . ($news ? ' והצטרף/ה לרשימת התפוצה' : '') . '. <a href="https://yygweb.com/admin/#users">לדף הניהול</a></div>', "$name ($email) נרשם/ה לאתר.");
         }
         $msgPage(T('בדקו את המייל', 'Check your email'), T('שלחנו מייל ל־', 'We sent an email to ') . '<bdi>' . h($email) . '</bdi>' . T('. לחצו על הקישור שבו כדי לסיים. לא הגיע? כדאי לבדוק גם בספאם.', '. Click the link in it to finish. Didn\'t get it? Check your spam folder too.'));
     }
