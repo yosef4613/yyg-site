@@ -203,14 +203,18 @@ def md_pricing(lang):
 
 # ---------- אודות ----------
 ABOUT = {
- 'he': dict(lead='נעים מאוד, יהודה גורדון. אני מעצב ובונה אתרים לעסקים קטנים ולמוסדות. את כל העבודה, מהשרטוט ועד העלייה לאוויר, אני עושה בעצמי, כך שאתם מדברים כל הזמן עם אותו אדם. אני גר בעפולה, ועובד עם לקוחות בכל הארץ.',
-   parts=[('איך אני עובד', ['מתחילים בשאלון קצר או בשיחה, ומקבלים הצעת מחיר מסודרת וסגורה.', 'משלמים 30% ומקבלים 3 עיצובים מלאים של עמוד הבית שלכם, עם התוכן שלכם. בוחרים בעיניים, לא מתוך דמיון.', 'בוחרים עיצוב, משלמים עוד 40%, ואני בונה. את 30% האחרונים משלמים רק אחרי שאישרתם שהכול טוב.', 'לא מוסיפים מע״מ על המחירים.']),
+ 'he': dict(lead='אני מעצב ובונה אתרים. את כל העבודה, מהשרטוט ועד העלייה לאוויר, אני עושה בעצמי, כך שאתם מדברים כל הזמן עם אותו אדם. אני גר בעפולה, ועובד עם לקוחות בכל הארץ ובחו״ל. נפגשים בזום, ואת השאר מסדרים בטלפון או במייל. לכל פנייה אני חוזר תוך יום עבודה.',
+   parts=[('למה זה משנה לכם', ['למדתי פיתוח Full Stack ב־HackerU בחיפה ב־2020, ולכן אני לא מוגבל לתבניות. כשאתר צריך משהו מיוחד, כמו טופס הזמנה חכם, חיפוש, הרשמה או מסך ניהול, אני בונה אותו בעצמי.', 'בהכיף שבאפיה בניתי מתכנן בר ששולח לבעלת העסק בקשה מסודרת. בפרחי שמיים הורים מוצאים חוג לפי גיל ועיר ונרשמים ישר מהאתר.']),
+          ('מה שמגן עליכם', ['האתר והדומיין רשומים על שמכם, ואתם מקבלים את כל הקבצים.', 'האתר בנוי בטכנולוגיה סטנדרטית, כך שכל מפתח יכול להמשיך לעבוד עליו.']),
+          ('איך אני עובד', ['מתחילים בשאלון קצר או בשיחה, ומקבלים הצעת מחיר מסודרת וסגורה.', 'משלמים 30% ומקבלים 3 עיצובים מלאים של עמוד הבית שלכם, עם התוכן שלכם. בוחרים בעיניים, לא מתוך דמיון.', 'בוחרים עיצוב, משלמים עוד 40%, ואני בונה. את 30% האחרונים משלמים רק אחרי שאישרתם שהכול טוב.', 'לא מוסיפים מע״מ על המחירים.']),
           ('ככה אתר מביא לקוחות', ['מוצאים אתכם בגוגל ובמפות, כשמחפשים את מה שאתם עושים. כל אתר נבנה מוכן לגוגל: נפתח מהר בטלפון, עם כותרות נכונות ונתונים שגוגל מבין. בהכיף שבאפיה האתר נפתח פי 3 מהר יותר מהאתר הקודם.', 'מבינים תוך שניות: מי שנכנס רואה מיד למי זה מתאים, מה מקבלים ולמה דווקא אתם. בפרחי שמיים הורים מוצאים חוג לפי גיל ועיר תוך שניות.', 'פונים אליכם: כפתור אחד ברור, טופס קצר וחיוג בלחיצה. הפנייה מגיעה מסודרת, עם כל מה שצריך כדי לחזור ללקוח.']),
           ('מה חשוב לי באתר', ['שיביא לקוחות: ברור מה אתם עושים, ומה הצעד הבא של הגולש.', 'שייטען מהר, גם בטלפון ובקליטה חלשה.', 'שיהיה נגיש, מוכן לגוגל ולכלי בינה מלאכותית, ושתוכלו לעדכן את מה שמשתנה.']),
           ('עבודות', ['הכיף שבאפיה (hakef.com): אתר לקייטרינג בוטיק ובר פטיפורים בירושלים, אחרי 6 כיווני עיצוב לבחירה.', 'פרחי שמיים (פרחישמים.com): אתר למקהלת ילדים וחוגי פיתוח קול, עם חיפוש חוג לפי גיל ועיר, הרשמה, חשבונות ועדכונים.', 'פרויקטים לדוגמה מלאים: אתר לנגריה, דף נחיתה לחנות משקפיים עם עדכון שעות עצמי, וחנות אונליין לתבלינים ותה.'])],
    links=[('/demo/', 'לפרויקטים לדוגמה'), ('/pricing/', 'למחירון'), ('/contact/', 'ליצירת קשר')]),
- 'en': dict(lead="Nice to meet you, I'm Yehuda Gordon. I design and build websites for small businesses and institutions. I do all the work myself, from the first sketch to launch, so you always talk to the same person. I live in Afula and work with clients all over Israel.",
-   parts=[('How I work', ['We start with a short questionnaire or a call, and you get a formal, fixed quote.', 'You pay 30% and get 3 complete designs of your home page, with your content. You choose with your eyes, not your imagination.', 'You pick a design, pay another 40%, and I build. You pay the final 30% only after you confirm everything is right.', 'No VAT is added to the prices.']),
+ 'en': dict(lead="I design and build websites. I do all the work myself, from the first sketch to launch, so you always talk to the same person. I live in Afula and work with clients across Israel and abroad. We meet on Zoom, and handle the rest by phone or email. I reply to every inquiry within one business day.",
+   parts=[('Why it matters to you', ['I studied Full Stack development at HackerU in Haifa in 2020, so I am not limited to templates. When a site needs something special, like a smart order form, search, registration or an admin screen, I build it myself.', 'For HaKef SheBaAfiya I built a bar planner that sends the owner an organized request. On Pirchei Shomayim, parents find a class by age and city and sign up right on the site.']),
+          ('What protects you', ['The site and the domain are registered in your name, and you get all the files.', 'The site is built with standard technology, so any developer can keep working on it.']),
+          ('How I work', ['We start with a short questionnaire or a call, and you get a formal, fixed quote.', 'You pay 30% and get 3 complete designs of your home page, with your content. You choose with your eyes, not your imagination.', 'You pick a design, pay another 40%, and I build. You pay the final 30% only after you confirm everything is right.', 'No VAT is added to the prices.']),
           ('How a website brings you customers', ['People find you on Google and Maps when they search for what you do. Every site is built Google-ready: fast on a phone, with the right titles and data Google understands. The HaKef SheBaAfiya site loads 3 times faster than the old one.', 'They get it in seconds: visitors see right away who it is for, what they get and why you. On Pirchei Shomayim, parents find a class by age and city in seconds.', 'They reach out: one clear button, a short form and tap-to-call. The request reaches you organized, with everything you need to get back to them.']),
           ('What matters to me in a website', ['That it brings in customers: clear about what you do, and clear about the next step.', 'That it loads fast, even on a phone with a weak signal.', 'That it is accessible, ready for Google and AI tools, and that you can update what changes.']),
           ('Work', ['HaKef SheBaAfiya (hakef.com): a website for a boutique catering and petit-four bar business in Jerusalem, after 6 design directions to choose from.', 'Pirchei Shomayim: a website for a boys\' choir and voice classes, with a class search by age and city, sign-ups, accounts and updates.', 'Complete example projects: a carpentry website, an eyewear shop landing page with self-updated hours, and an online spice and tea store.'])],
@@ -220,22 +224,23 @@ ABOUT = {
 def about(lang):
     he = lang == 'he'; A = ABOUT[lang]
     body = ''.join(f'  <h2>{E(h)}</h2>\n  <ul>{"".join(f"<li>{E(x)}</li>" for x in items)}</ul>\n' for h, items in A['parts'])
-    body += '  <p><b>' + ('זמינות' if he else 'Availability') + ':</b> ' + E(O['business']['hours'][lang]) + '. ' + ('טלפון לשיחות: ' if he else 'Phone, for calls: ') + f'<a class="text-link" href="tel:0548540700" dir="ltr">{O["business"]["phone"]}</a></p>\n'
+    body += '  <p><b>' + ('זמינות' if he else 'Availability') + ':</b> ' + E(O['business']['hours'][lang]) + '. ' + ('טלפון: ' if he else 'Phone: ') + f'<a class="text-link" href="tel:0548540700" dir="ltr">{O["business"]["phone"]}</a></p>\n'
     body += '  <p>' + ' · '.join(f'<a class="text-link" href="{h}">{E(t)}</a>' for h, t in A['links']) + '</p>'
     h = 'אודות' if he else 'About'
+    h1 = 'נעים מאוד, יהודה גורדון' if he else "Nice to meet you, I'm Yehuda Gordon"
     t = 'אודות: יהודה גורדון, עיצוב ובניית אתרים | YYG Web Design' if he else 'About: Yehuda Gordon, web design and development | YYG Web Design'
     d = A['lead']
     ld = [{'@context': 'https://schema.org', '@type': 'AboutPage', 'name': h, 'url': f'{SITE}{"/" if he else "/en/"}about/', 'inLanguage': lang, 'about': ORG,
            'mainEntity': {'@type': 'Person', 'name': O['business']['owner'][lang], 'jobTitle': 'מעצב ובונה אתרים' if he else 'Web designer and developer', 'worksFor': ORG, 'url': f'{SITE}/'}}, crumbs(lang, 'about', h)]
     md = '\n'.join([f'# {h}: YYG Web Design', '', A['lead'], ''] + sum([[f'## {hh}', ''] + [f'- {x}' for x in items] + [''] for hh, items in A['parts']], []) +
-                   [f'{"זמינות" if he else "Availability"}: {O["business"]["hours"][lang]}. {"טלפון לשיחות" if he else "Phone, for calls"}: {O["business"]["phone"]}', ''] +
+                   [f'{"זמינות" if he else "Availability"}: {O["business"]["hours"][lang]}. {"טלפון" if he else "Phone"}: {O["business"]["phone"]}', ''] +
                    [f'- [{tt}]({SITE}{hh})' for hh, tt in A['links']] + [''])
-    return page(lang, 'about', t, d, h, A['lead'], body, ld, h), md
+    return page(lang, 'about', t, d, h1, A['lead'], body, ld, h), md
 
 # ---------- יצירת קשר ----------
 def contact(lang):
     he = lang == 'he'; B = O['business']; base = '/' if he else '/en/'
-    cards = [(('טלפון, לשיחות בלבד' if he else 'Phone, calls only'), f'<a class="text-link" href="tel:0548540700" dir="ltr">{B["phone"]}</a>'),
+    cards = [(('טלפון' if he else 'Phone'), f'<a class="text-link" href="tel:0548540700" dir="ltr">{B["phone"]}</a>'),
              (('זמינות' if he else 'Availability'), E(B['hours'][lang])),
              (('מייל' if he else 'Email'), '<a class="text-link" data-mail href="#">' + ('המייל יופיע כאן' if he else 'The email appears here') + '</a>'),
              (('הדרך המהירה להצעת מחיר' if he else 'The fastest way to a quote'), f'<a class="text-link" href="{base}questionnaire/">' + ('שאלון אפיון, כ־10 דקות' if he else 'The discovery questionnaire, about 10 minutes') + '</a>')]
@@ -261,7 +266,7 @@ def contact(lang):
     lead = lbl('משאירים שם ומייל, ומקבלים מיד מייל עם הצעד הבא. אפשר גם למלא ישר את שאלון האפיון, או להתקשר. תשובה אישית תוך יום עבודה.', 'Leave your name and email, and get an email with the next step right away. You can also go straight to the discovery questionnaire, or call. A personal reply within one business day.')
     ld = [{'@context': 'https://schema.org', '@type': 'ContactPage', 'name': h, 'url': f'{SITE}{base}contact/', 'inLanguage': lang,
            'about': dict(ORG, contactPoint={'@type': 'ContactPoint', 'telephone': '+972-54-854-0700', 'contactType': 'customer service', 'areaServed': 'IL', 'availableLanguage': ['he', 'en']})}, crumbs(lang, 'contact', h)]
-    md = '\n'.join([f'# {h}: YYG Web Design', '', lead, '', f'- {"טלפון, לשיחות בלבד" if he else "Phone, calls only"}: {B["phone"]}', f'- {"זמינות" if he else "Availability"}: {B["hours"][lang]}',
+    md = '\n'.join([f'# {h}: YYG Web Design', '', lead, '', f'- {"טלפון" if he else "Phone"}: {B["phone"]}', f'- {"זמינות" if he else "Availability"}: {B["hours"][lang]}',
                     f'- {"טופס פנייה" if he else "Contact form"}: {B["contact_page"][lang]}', f'- {"שאלון אפיון" if he else "Discovery questionnaire"}: {B["questionnaire"][lang]}', ''])
     return page(lang, 'contact', t, lead, h, lead, body, ld, h), md
 
@@ -283,7 +288,7 @@ def md_home(lang):
     L += ['', f'## {"איך משלמים" if he else "How payment works"}', '', O['payment'][lang], '', O['launch_offer'][lang], '']
     if faq: L += [f'## {"שאלות נפוצות" if he else "FAQ"}', ''] + sum([[f'### {q}', '', a, ''] for q, a in faq], [])
     L += [f'## {"דוגמאות" if he else "Examples"}', ''] + [f'- [{x["name"][lang]}]({x["url"] if he else x["url"].replace(SITE + "/", SITE + "/en/")})' for x in O['examples']]
-    L += ['', f'## {"יצירת קשר" if he else "Contact"}', '', f'- {"טלפון, לשיחות בלבד" if he else "Phone, calls only"}: {B["phone"]}',
+    L += ['', f'## {"יצירת קשר" if he else "Contact"}', '', f'- {"טלפון" if he else "Phone"}: {B["phone"]}',
           f'- {"טופס פנייה" if he else "Contact form"}: {B["contact_page"][lang]}', f'- {"שאלון אפיון" if he else "Discovery questionnaire"}: {B["questionnaire"][lang]}', '',
           f'## {"עוד" if he else "More"}', '', f'- {"אודות" if he else "About"}: {SITE}{base}about/', f'- {"שירותים" if he else "Services"}: {SITE}{base}services/',
           f'- {"מדריכים" if he else "Guides"}: {SITE}{base}guides/', f'- llms.txt: {SITE}/llms.txt', f'- {"שרת MCP (לסוכנים)" if he else "MCP server (for agents)"}: {SITE}/mcp', '']

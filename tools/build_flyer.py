@@ -44,7 +44,7 @@ def page(with_prices: bool, base: str) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>YYG Web Design · אתר שמביא לעסק שלכם לקוחות</title>
-<meta name="description" content="רואים 3 עיצובים מלאים של עמוד הבית שלכם ובוחרים, לפני שבונים. עיצוב ובניית אתרים לעסקים קטנים ולמוסדות.">
+<meta name="description" content="רואים 3 עיצובים מלאים של עמוד הבית שלכם ובוחרים, לפני שבונים. עיצוב ובניית אתרים, ללקוחות בכל הארץ ובחו״ל.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="אתר שמביא לעסק שלכם לקוחות · YYG Web Design">
@@ -209,7 +209,7 @@ def page(with_prices: bool, base: str) -> str:
 
   <header>
     <a href="{SITE}"><img class="logo" src="{base}img/logo.webp" width="118" height="91" alt="YYG Web Design"></a>
-    <div class="tag"><b>עיצוב ובניית אתרים</b>מיתוג וקידום בגוגל<br>לעסקים קטנים ולמוסדות</div>
+    <div class="tag"><b>עיצוב ובניית אתרים</b>מיתוג וקידום בגוגל<br>בכל הארץ ובחו״ל</div>
   </header>
 
   <h1><span class="ln"><span>אתר שמביא</span></span><span class="ln"><span>לעסק שלכם</span></span><span class="ln"><span class="shine">לקוחות.</span></span></h1>

@@ -59,7 +59,7 @@ $TOOLS = [
      'description' => 'Live client websites and complete example projects by YYG Web Design, with links.',
      'inputSchema' => ['type' => 'object', 'properties' => ['lang' => $langProp]], 'annotations' => ['readOnlyHint' => true]],
     ['name' => 'get_contact', 'title' => 'Contact',
-     'description' => 'How to reach YYG Web Design: phone (calls only), availability, the contact form, and the discovery questionnaire that leads to a formal quote.',
+     'description' => 'How to reach YYG Web Design: phone, availability, the contact form, and the discovery questionnaire that leads to a formal quote.',
      'inputSchema' => ['type' => 'object', 'properties' => ['lang' => $langProp]], 'annotations' => ['readOnlyHint' => true]],
 ];
 
@@ -108,7 +108,7 @@ function call_tool(string $name, array $a, array $O): string {
         case 'get_contact':
             $b = $O['business'] ?? [];
             return implode("\n", [
-                ($he ? 'טלפון (לשיחות בלבד): ' : 'Phone (calls only): ') . ($b['phone'] ?? ''),
+                ($he ? 'טלפון: ' : 'Phone: ') . ($b['phone'] ?? ''),
                 ($he ? 'זמינות: ' : 'Availability: ') . L($b['hours'] ?? [], $lang),
                 ($he ? 'טופס פנייה: ' : 'Contact form: ') . L($b['contact_page'] ?? [], $lang),
                 ($he ? 'שאלון אפיון, שממנו מגיעה הצעת מחיר מסודרת: ' : 'Discovery questionnaire, which leads to a formal quote: ') . L($b['questionnaire'] ?? [], $lang),

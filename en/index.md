@@ -1,6 +1,6 @@
 # YYG Web Design: Web design and development
 
-A web design and development studio for small businesses and institutions: landing pages, business websites, online stores and features you add to a site (sign-ups, donations, a mailing list), logos and branding.
+A web design and development studio in Israel: landing pages, business websites, online stores and features you add to a site (sign-ups, donations, a mailing list), logos and branding.
 
 Who: Yehuda Gordon. Area: All of Israel, by Zoom and phone.
 
@@ -77,7 +77,7 @@ You mark what you liked in a feedback form, and I work it into the next directio
 
 ## Contact
 
-- Phone, calls only: 054-854-0700
+- Phone: 054-854-0700
 - Contact form: https://yygweb.com/en/contact/
 - Discovery questionnaire: https://yygweb.com/en/questionnaire/
 

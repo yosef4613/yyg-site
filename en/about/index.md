@@ -1,6 +1,16 @@
 # About: YYG Web Design
 
-Nice to meet you, I'm Yehuda Gordon. I design and build websites for small businesses and institutions. I do all the work myself, from the first sketch to launch, so you always talk to the same person. I live in Afula and work with clients all over Israel.
+I design and build websites. I do all the work myself, from the first sketch to launch, so you always talk to the same person. I live in Afula and work with clients across Israel and abroad. We meet on Zoom, and handle the rest by phone or email. I reply to every inquiry within one business day.
+
+## Why it matters to you
+
+- I studied Full Stack development at HackerU in Haifa in 2020, so I am not limited to templates. When a site needs something special, like a smart order form, search, registration or an admin screen, I build it myself.
+- For HaKef SheBaAfiya I built a bar planner that sends the owner an organized request. On Pirchei Shomayim, parents find a class by age and city and sign up right on the site.
+
+## What protects you
+
+- The site and the domain are registered in your name, and you get all the files.
+- The site is built with standard technology, so any developer can keep working on it.
 
 ## How I work
 
@@ -27,7 +37,7 @@ Nice to meet you, I'm Yehuda Gordon. I design and build websites for small busin
 - Pirchei Shomayim: a website for a boys' choir and voice classes, with a class search by age and city, sign-ups, accounts and updates.
 - Complete example projects: a carpentry website, an eyewear shop landing page with self-updated hours, and an online spice and tea store.
 
-Availability: Through the contact form on the site and by phone (calls). Zoom meetings by appointment. Phone, for calls: 054-854-0700
+Availability: Through the contact form on the site and by phone (calls). Zoom meetings by appointment. Phone: 054-854-0700
 
 - [Example projects](https://yygweb.com/en/demo/)
 - [Pricing](https://yygweb.com/en/pricing/)

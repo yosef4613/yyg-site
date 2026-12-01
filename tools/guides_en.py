@@ -50,7 +50,7 @@ STYLE = '''<style>
  .g-card span{display:block;margin-top:6px;color:var(--muted)}
 </style>'''
 
-FOOT_SV = ' · '.join(f'<a class="foot-link" href="/en/services/{k}.html">{v}</a>' for k, v in [('landing-page', 'Landing pages'), ('business-website', 'Business websites'), ('online-store', 'Online stores'), ('institutions', 'Institutions and classes'), ('synagogue', 'Synagogues'), ('afula', 'Afula and the valley'), ('catering', 'Catering and food'), ('professionals', 'Trades and services'), ('logo-branding', 'Logo and branding')])
+FOOT_SV = ' · '.join(f'<a class="foot-link" href="/en/services/{k}.html">{v}</a>' for k, v in [('landing-page', 'Landing pages'), ('business-website', 'Business websites'), ('online-store', 'Online stores'), ('institutions', 'Institutions and classes'), ('afula', 'Afula and the valley'), ('catering', 'Catering and food'), ('professionals', 'Trades and services'), ('logo-branding', 'Logo and branding')])
 
 
 def page(slug, title, desc, h1, lead, body, faq=None, related=()):
@@ -105,7 +105,7 @@ def page(slug, title, desc, h1, lead, body, faq=None, related=()):
 <meta name="theme-color" content="#151920">
 <link rel="icon" href="/assets/img/yyg-icon-96.png" type="image/png">
 <link rel="preload" href="/assets/fonts/karantina-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=63">
+<link rel="stylesheet" href="/assets/site.css?v=64">
 {STYLE}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 </head>

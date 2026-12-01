@@ -19,7 +19,7 @@
 - Every package except the basic landing page: start with 30%, 3 design directions, 3 revision rounds, 4 months of support after launch
 
 ## Contact
-- Phone: 054-854-0700 (calls only). Availability: through the contact form on the site and by phone; Zoom meetings by appointment
+- Phone: 054-854-0700. Availability: through the contact form on the site and by phone; Zoom meetings by appointment
 - Website: https://yygweb.com (Hebrew), https://yygweb.com/en/ (English)
 
 ## Pages
@@ -36,7 +36,6 @@
 - [Small business website](https://yygweb.com/services/business-website.html)
 - [Online store](https://yygweb.com/services/online-store.html)
 - [Websites for institutions, nonprofits and classes](https://yygweb.com/services/institutions.html)
-- [Synagogue websites: prayer times the gabbai updates, donations, campaign, dedications](https://yygweb.com/services/synagogue.html)
 - [Website design in Afula and the Jezreel Valley (where Yehuda is based)](https://yygweb.com/services/afula.html)
 - [Logo design and branding](https://yygweb.com/services/logo-branding.html)
 - [Websites for catering and food businesses](https://yygweb.com/services/catering.html)

@@ -6,6 +6,9 @@ Options -Indexes
 </FilesMatch>
 # כלי הבנייה (סקריפטים ונתוני הדוגמאות) לא צריכים להיות נגישים מהרשת
 RedirectMatch 404 ^/tools/
+# עמוד שהוסר (בית כנסת): מפנים לעמוד השירותים
+Redirect 301 /services/synagogue.html /services/
+Redirect 301 /en/services/synagogue.html /en/services/
 # קבצי PHP פנימיים (שמתחילים ב־_) נטענים רק מתוך קבצים אחרים, אף פעם לא ישירות מהרשת
 <FilesMatch "^_.*\.php$">
   Require all denied

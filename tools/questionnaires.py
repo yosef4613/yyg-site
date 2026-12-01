@@ -38,7 +38,7 @@ for (form, lang), p in PAGES.items():
            ('<a class="foot-link" href="/en/">Home</a> · <a class="foot-link" href="/en/services/">Services</a> · <a class="foot-link" href="/en/guides/">Guides</a> · <a class="foot-link" href="/en/questionnaire/">Discovery questionnaire</a> · <a class="foot-link" href="/en/feedback/">Design and site feedback</a> · <a class="foot-link" href="/en/request/">Materials and change requests</a> · <a class="foot-link" href="/en/privacy.html">Privacy policy</a> · <a class="foot-link" href="/en/terms.html">Terms</a> · <a class="foot-link" href="/en/accessibility.html">Accessibility statement</a>')
     noscript = 'כדי למלא את השאלון צריך לאפשר JavaScript בדפדפן. אפשר גם להתקשר ל־<a class="text-link" href="tel:0548540700">054-854-0700</a>, ונעבור על השאלות יחד.' if he else \
                'This questionnaire needs JavaScript. You can also call <a class="text-link" href="tel:0548540700">054-854-0700</a>, and we\'ll go over the questions together.'
-    talk = 'מעדיפים לדבר? <a class="text-link" href="tel:0548540700">054-854-0700</a> (שיחות בלבד)' if he else 'Prefer to talk? Call <a class="text-link" href="tel:0548540700">054-854-0700</a> (calls only)'
+    talk = 'מעדיפים לדבר? <a class="text-link" href="tel:0548540700">054-854-0700</a>' if he else 'Prefer to talk? Call <a class="text-link" href="tel:0548540700">054-854-0700</a>'
     html = f'''<!doctype html>
 <html lang="{lang}" dir="{'rtl' if he else 'ltr'}">
 <head>

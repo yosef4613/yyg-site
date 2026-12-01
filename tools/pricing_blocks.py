@@ -31,8 +31,8 @@ BLOCKS = {
     "כן, בזום, בתיאום מראש. כותבים בטופס באתר או מתקשרים, וקובעים זמן שנוח לכם."
    ],
    [
-    "אפשר לשלוח הודעה בוואטסאפ או SMS?",
-    "הטלפון שלי לשיחות בלבד. כדי לכתוב, השאירו פרטים בטופס למטה או שלחו מייל."
+    "אפשר לפנות בלי להתקשר?",
+    "כן. משאירים פרטים בטופס באתר או כותבים במייל, ואני חוזר לכל פנייה תוך יום עבודה. אפשר גם לקבוע שיחת זום, למשל אם אתם בחו״ל."
    ]
   ]
  },
@@ -67,8 +67,8 @@ BLOCKS = {
     "Yes, on Zoom, by appointment. Write through the form on the site or call, and we'll set a time that suits you."
    ],
    [
-    "Can I send a WhatsApp message or a text?",
-    "My phone is for calls only. To write, leave your details in the form below or send an email."
+    "Can I get in touch without calling?",
+    "Yes. Leave your details in the form on the site or send an email, and I reply to every inquiry within one business day. You can also book a Zoom call, for example if you live abroad."
    ]
   ]
  }

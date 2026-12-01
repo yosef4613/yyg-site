@@ -1508,3 +1508,6 @@ html.motion-off .case-mini-img img{transition:none}
  .mfold-all.is-open>.mfold-body{margin-top:18px}
 }
 .g-main .pr-brand ol,.g-main .pr-brand ul{list-style:none;padding:0}
+/* שורה מתחת לכותרת הראשית: עובדים מכל מקום */
+.hero-where{margin-top:12px;display:inline-flex;align-items:center;gap:8px;font-size:1rem;font-weight:600;color:#C9D1DD}
+.hero-where::before{content:"";width:18px;height:18px;flex-shrink:0;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2360A5FA' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18'/%3E%3C/svg%3E") center/18px no-repeat}

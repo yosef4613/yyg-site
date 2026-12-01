@@ -26,7 +26,7 @@ $name = (string) ($lead['name'] ?? '');
 // הפרטים עוברים אחרי # ולא בשאילתה: החלק הזה לא נשלח לשרת ולא נשמר ביומנים, והשאלון מוחק אותו מהכתובת אחרי שקרא
 $qLink = 'https://yygweb.com/' . ($EN ? 'en/' : '') . 'questionnaire/#pf=' . rtrim(strtr(base64_encode((string) json_encode(['name' => $name, 'email' => $lead['email'] ?? '', 'phone' => $lead['phone'] ?? '', 'business' => $lead['business'] ?? ''], JSON_UNESCAPED_UNICODE)), '+/', '-_'), '=');
 $phone = '054-854-0700';
-$hours = T('שיחות בלבד', 'calls only');   // בלי שעות קבועות: זמין בטופס באתר ובטלפון
+$hours = T('חוזר לכל פנייה תוך יום עבודה', 'I reply to every inquiry within one business day');   // בלי שעות קבועות
 
 /* קישור לשאלון מהמייל: הלחיצה עצמה מאשרת שהמייל אמיתי, ומשם ישר לשאלון עם הפרטים שכבר יש */
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && ($in['go'] ?? '') === 'q') {
