@@ -50,7 +50,7 @@ STYLE = '''<style>
  .g-card span{display:block;margin-top:6px;color:var(--muted)}
 </style>'''
 
-FOOT_SV = ' · '.join(f'<a class="foot-link" href="/en/services/{k}.html">{v}</a>' for k, v in [('landing-page', 'Landing pages'), ('business-website', 'Business websites'), ('online-store', 'Online stores'), ('institutions', 'Institutions and classes'), ('synagogue', 'Synagogues'), ('catering', 'Catering and food'), ('professionals', 'Trades and services'), ('logo-branding', 'Logo and branding')])
+FOOT_SV = ' · '.join(f'<a class="foot-link" href="/en/services/{k}.html">{v}</a>' for k, v in [('landing-page', 'Landing pages'), ('business-website', 'Business websites'), ('online-store', 'Online stores'), ('institutions', 'Institutions and classes'), ('synagogue', 'Synagogues'), ('afula', 'Afula and the valley'), ('catering', 'Catering and food'), ('professionals', 'Trades and services'), ('logo-branding', 'Logo and branding')])
 
 
 def page(slug, title, desc, h1, lead, body, faq=None, related=()):

@@ -38,6 +38,6 @@ No VAT is added to the prices. In every package except the basic landing page: 3
 
 ## How payment works
 
-30% to start and get 3 designs of your site, 40% after you choose a design, and 30% at the end, after your approval and before going live. For the basic landing page: 50% upfront and 50% at the end.
+30% to start and get 3 designs of your home page, 40% after you choose a design, and 30% at the end, after your approval and before going live. For the basic landing page: 50% upfront and 50% at the end.
 
 For the next 5 clients: 10% off, in return for showing the site in my work.

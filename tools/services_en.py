@@ -250,7 +250,7 @@ MORE = {
 <li><b>Work or projects</b>: proof that it works.</li>
 <li><b>About</b>: the face behind the business.</li>
 <li><b>FAQ</b>: saves repeat calls, and helps you show up on Google for questions people search.</li>
-<li><b>Contact</b>: phone, a short form, WhatsApp, and a map if people come to you.</li>
+<li><b>Contact</b>: phone, a short form, WhatsApp if you answer there, and a map if people come to you.</li>
 </ul>
 <p>Up to 6 pages are included, and each extra page is ₪400, so you can plan exactly how many you need. Need a lot more? An extended business website includes up to 12 pages and a content section. The <a class="text-link" href="/en/#plan">price calculator</a> suggests a list of pages by business type.</p>
 <h2>What an update screen is, and what you update in it</h2>
@@ -428,7 +428,7 @@ PAGES += [
 </ul>
 <h2>What a tradesperson's website needs</h2>
 <ul>
-<li><b>A call button that's always visible</b> on a phone, with WhatsApp next to it. Most people looking for a tradesperson search on their phone, and don't want to hunt for a way to get in touch.</li>
+<li><b>A call button that's always visible</b> on a phone, with WhatsApp next to it if you answer there. Most people looking for a tradesperson search on their phone, and don't want to hunt for a way to get in touch.</li>
 <li><b>A clear service area</b>: which cities and neighborhoods you cover, so the right people reach out.</li>
 <li><b>Services and prices</b>: a clear list, and a starting price if possible. It filters out irrelevant inquiries.</li>
 <li><b>Proof</b>: client testimonials, Google reviews, and photos of real work.</li>
@@ -565,11 +565,55 @@ PAGES.append(dict(
 ))
 next(x for x in PAGES if x['slug'] == 'institutions')['related'].insert(0, 'synagogue')
 
+# Afula: one real local page (Yehuda lives in Afula). No cloned city pages. Meetings on Zoom, as in the home page FAQ
+PAGES.append(dict(
+    slug='afula', area=[{'@type': 'City', 'name': 'Afula'}, {'@type': 'AdministrativeArea', 'name': 'Jezreel Valley'}], kw='website design Afula',
+    title='Website design in Afula and the Jezreel Valley | YYG Web Design',
+    desc='A web designer based in Afula: websites for businesses, institutions and synagogues in Afula and the Jezreel Valley. See 3 complete designs of your home page and choose, before anything is built.',
+    h1='Website design in Afula and the Jezreel Valley',
+    lead="I'm Yehuda Gordon. I live in Afula and build websites for small businesses and institutions. You talk to the same person from the questionnaire to launch, and after.",
+    price='₪2,290', price_n=2290, service='Website design in Afula and the Jezreel Valley',
+    body='''<h2>Who it's for</h2>
+<ul>
+<li><b>Businesses and service providers</b> in and around Afula who want local customers to find them on Google and get in touch.</li>
+<li><b>Institutions, nonprofits and synagogues</b>, with registration, prayer times, donations and campaigns.</li>
+<li><b>Shops</b> that want to sell online too, with delivery or pickup.</li>
+</ul>
+<h2>How to show up in local searches</h2>
+<ul>
+<li><b>A Google Business Profile.</b> People looking for a tradesperson or a shop nearby see Google's map first. That takes a business profile with a service area, hours, photos and reviews from real customers. I help set it up as part of the Google readiness included in every package.</li>
+<li><b>Your town and the places you serve, on the site.</b> In headings and text, naturally: where the business is and where you travel to.</li>
+<li><b>A page for each service.</b> That way Google understands exactly what you do, and people looking for a specific service land right on it.</li>
+<li><b>A phone number that's always visible.</b> Most local searches happen on phones, and people who find you want to call right away.</li>
+</ul>
+<h2>Where I work</h2>
+<p>In Afula, the towns of the Jezreel Valley and nearby: Nof HaGalil, Migdal HaEmek, Yokneam Illit, Ramat Yishai, Kiryat Tivon, Beit She'an, and the moshavim and kibbutzim of the valley. I also work with clients all over Israel, since most of the work happens through the questionnaire, email and Zoom meetings.</p>
+<h2>What's included</h2>
+{incl}
+<h2>Prices</h2>
+<div class="g-scroll"><table class="g-table">
+<thead><tr><th>Package</th><th>Starting price</th></tr></thead>
+<tbody>
+<tr><td><a class="text-link" href="/en/services/landing-page.html">Landing page</a></td><td>₪2,290</td></tr>
+<tr><td><a class="text-link" href="/en/services/business-website.html">Business website</a></td><td>₪4,900</td></tr>
+<tr><td>Extended business website</td><td>₪6,900</td></tr>
+<tr><td><a class="text-link" href="/en/services/online-store.html">Online store</a></td><td>₪7,900</td></tr>
+</tbody></table></div>
+<p>There's also a basic landing page for ₪1,490, with one design and your own text. No VAT is added. These are starting prices, and the exact price comes in the quote by email. <a class="text-link" href="/en/pricing/">See the full price list</a></p>
+<h2>Work</h2>
+<p><a class="text-link" href="/en/work/hakef.html">HaKef SheBaAfiya</a>: a boutique catering site that loads three times faster on phones than the old one. <a class="text-link" href="/en/work/pirchei-shomayim.html">Pirchei Shomayim</a>: a children's choir site with class search and registration. And <a class="text-link" href="/en/#examples">7 example projects</a>, from questionnaire to final version.</p>
+{how}''',
+    faq=[('Can we meet?', 'Yes, on Zoom, by appointment. Write in the form on the site or call, and we set a time that suits you.'),
+         ('Do you only work with businesses in Afula?', 'No. I live in Afula and work with clients all over Israel. Most of the work happens through the questionnaire, email and Zoom, so distance does not matter.'),
+         ('How much does a business website cost?', 'A landing page from ₪2,290, a business website from ₪4,900, an extended business website from ₪6,900 and a store from ₪7,900. No VAT is added. At the end of the questionnaire you see an estimate based on your answers right away.')],
+    related=['business-website', 'landing-page', 'synagogue'],
+))
+
 for _p in PAGES:
     _p['body'] = _p['body'] + '\n' + SPEC.get(_p['slug'], '') + '\n' + (WHY if _p['slug'] != 'logo-branding' else '')
 GUIDE_LINKS = [('website-cost', 'How much does a business website cost?'), ('how-long-to-build', 'How long does it take to build a website?'), ('choose-web-designer', 'How to choose who builds your website')]
 NAMES = {p['slug']: p['h1'] for p in PAGES}
-SHORT = {'landing-page': 'Landing pages', 'business-website': 'Business websites', 'online-store': 'Online stores', 'institutions': 'Institutions and classes', 'synagogue': 'Synagogues', 'catering': 'Catering and food', 'professionals': 'Trades and services', 'logo-branding': 'Logo and branding'}
+SHORT = {'landing-page': 'Landing pages', 'business-website': 'Business websites', 'online-store': 'Online stores', 'institutions': 'Institutions and classes', 'synagogue': 'Synagogues', 'afula': 'Afula and the valley', 'catering': 'Catering and food', 'professionals': 'Trades and services', 'logo-branding': 'Logo and branding'}
 FOOT_SV = ' · '.join(f'<a class="foot-link" href="/en/services/{k}.html">{v}</a>' for k, v in SHORT.items())
 
 
@@ -582,7 +626,7 @@ def page(p, is_index=False, cards=''):
     ld = []
     if not is_index:
         ld.append({'@context': 'https://schema.org', '@type': 'Service', 'name': p['service'], 'serviceType': p['kw'],
-                   'description': desc, 'url': url, 'areaServed': {'@type': 'Country', 'name': 'Israel'}, 'inLanguage': 'en',
+                   'description': desc, 'url': url, 'areaServed': p.get('area', {'@type': 'Country', 'name': 'Israel'}), 'inLanguage': 'en',
                    'provider': {'@type': 'ProfessionalService', 'name': 'YYG Web Design', 'url': SITE + '/en/', 'telephone': '+972-54-854-0700'},
                    'offers': {'@type': 'Offer', 'price': str(p['price_n']), 'priceCurrency': 'ILS', 'url': url}})
         ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [

@@ -1,11 +1,11 @@
 # About: YYG Web Design
 
-Nice to meet you, I'm Yehuda Gordon. I design and build websites for small businesses and institutions. I do all the work myself, from the first sketch to launch, so you always talk to the same person.
+Nice to meet you, I'm Yehuda Gordon. I design and build websites for small businesses and institutions. I do all the work myself, from the first sketch to launch, so you always talk to the same person. I live in Afula and work with clients all over Israel.
 
 ## How I work
 
 - We start with a short questionnaire or a call, and you get a formal, fixed quote.
-- You pay 30% and get 3 complete designs of your own site, with your content. You choose with your eyes, not your imagination.
+- You pay 30% and get 3 complete designs of your home page, with your content. You choose with your eyes, not your imagination.
 - You pick a design, pay another 40%, and I build. You pay the final 30% only after you confirm everything is right.
 - No VAT is added to the prices.
 

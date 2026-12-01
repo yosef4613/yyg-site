@@ -44,11 +44,11 @@ def page(with_prices: bool, base: str) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>YYG Web Design · אתר שמביא לעסק שלכם לקוחות</title>
-<meta name="description" content="רואים 3 עיצובים מלאים של האתר שלכם ובוחרים, לפני שבונים. עיצוב ובניית אתרים לעסקים קטנים ולמוסדות.">
+<meta name="description" content="רואים 3 עיצובים מלאים של עמוד הבית שלכם ובוחרים, לפני שבונים. עיצוב ובניית אתרים לעסקים קטנים ולמוסדות.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="אתר שמביא לעסק שלכם לקוחות · YYG Web Design">
-<meta property="og:description" content="רואים 3 עיצובים מלאים של האתר שלכם ובוחרים, לפני שבונים.">
+<meta property="og:description" content="רואים 3 עיצובים מלאים של עמוד הבית שלכם ובוחרים, לפני שבונים.">
 <meta property="og:image" content="{PAGE_URL}img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -305,7 +305,7 @@ def page(with_prices: bool, base: str) -> str:
 
   document.getElementById('share').addEventListener('click', function () {{
     var url = location.href.split('#')[0];
-    var text = 'מכיר מישהו שצריך אתר לעסק? אצל YYG רואים 3 עיצובים מלאים של האתר ובוחרים, לפני שבונים: ';
+    var text = 'מכיר מישהו שצריך אתר לעסק? אצל YYG רואים 3 עיצובים מלאים של עמוד הבית ובוחרים, לפני שבונים: ';
     if (navigator.share) {{ navigator.share({{ title: 'YYG Web Design', text: text, url: url }}).catch(function () {{}}); }}
     else {{ location.href = 'https://wa.me/?text=' + encodeURIComponent(text + url); }}
   }});
