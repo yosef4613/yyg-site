@@ -9,6 +9,12 @@ Nice to meet you, I'm Yehuda Gordon. I design and build websites for small busin
 - You pick a design, pay another 40%, and I build. You pay the final 30% only after you confirm everything is right.
 - No VAT is added to the prices.
 
+## How a website brings you customers
+
+- People find you on Google and Maps when they search for what you do. Every site is built Google-ready: fast on a phone, with the right titles and data Google understands. The HaKef SheBaAfiya site loads 3 times faster than the old one.
+- They get it in seconds: visitors see right away who it is for, what they get and why you. On Pirchei Shomayim, parents find a class by age and city in seconds.
+- They reach out: one clear button, a short form and tap-to-call. The request reaches you organized, with everything you need to get back to them.
+
 ## What matters to me in a website
 
 - That it brings in customers: clear about what you do, and clear about the next step.

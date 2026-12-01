@@ -45,33 +45,13 @@ In three steps. You pay 30% to start, and I prepare 3 complete designs of your w
 
 Every package except the basic landing page includes 3 design directions and 3 revision rounds: two during the design stage and one after the site is built. You get the 3 designs after the first payment, 30%, and before the build starts. The basic landing page (₪1,490) has one design and one revision round. Most designers who publish what's included offer one sketch and 2 revision rounds. An extra round is ₪250.
 
-### What isn't included in the price?
-
-Professional photography and payment processing fees for online stores. Domain, hosting and business email are included for the first year. From the second year, it's ₪590 per year with "All-in Care" (₪890 for a store), or you move to a hosting company of your own. All of this is spelled out up front in the quote, so there are no surprises.
-
 ### Why is no VAT added?
 
 I'm a VAT-exempt business (osek patur), so I don't charge VAT: the price you see is what you pay. For a private client, a nonprofit or another VAT-exempt business, that's about 18% less than a price with VAT added. A VAT-registered business reclaims VAT anyway, so for them the difference is small.
 
-### I don't have a logo. What now?
-
-It's best to start with the logo, because the website design is built around it: the colors, the fonts and the feel. If you don't have one, I create a basic logo (₪590), a professional logo with 3 sketches (₪1,500) or basic branding with colors, fonts and a business card (₪2,500), and the three website designs are built around it. And if you're starting from scratch, there's the "Brand from 0 to 100%" package: logo, visual language, website, all the content, print, social media and Google.
-
-### Do you also do Google SEO?
-
-Yes. Every site is built Google-ready: fast, with the right titles and descriptions, a sitemap and structured data, and registered in Google's tools. If you want to climb the search results, there's monthly support: service pages and articles, managing your Google Business Profile, and a monthly report, by quote. No one can guarantee first place on Google, and anyone who promises it isn't being straight with you. But the road there can be built the right way.
-
-### I don't want to deal with domains and hosting. Is that OK?
-
-Of course. With "All-in Care," I take care of the domain, fast hosting, business email on your domain, security, backups and fixes. The first year is included in the price of the site, then it's ₪590 per year (₪890 for a store). The domain is registered in your name, and you can leave at any time.
-
 ### Whose name are the site and domain in?
 
 Yours. The site, the domain and the content belong to you. Even when I manage your hosting, the domain is registered in your name, and you can move to another company at any time.
-
-### Can we meet?
-
-Yes, on Zoom, by appointment. Write through the form on the site or call, and we'll set a time that suits you.
 
 ### Can I update the site myself?
 
@@ -84,10 +64,6 @@ The new site keeps the same page addresses as your current site, so you don't lo
 ### What if none of the designs feel right?
 
 You mark what you liked in a feedback form, and I work it into the next direction, within the revision rounds. If you still decide not to go ahead, the 30% covers the design work, and you owe nothing more.
-
-### Can I send a WhatsApp message or a text?
-
-My phone is for calls only. To write, leave your details in the form below or send an email.
 
 ## Examples
 

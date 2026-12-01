@@ -898,10 +898,10 @@ const sentMsg = (status, d, kind) => {
     if (form.elements._honey.value) return;
     const data = {
       name, email, phone,
-      business: form.elements.business.value.trim(),
-      when: form.elements.when.value,
-      style: form.elements.style.value,
-      likes: form.elements.likes.value.trim(),
+      business: (form.elements.business ? form.elements.business.value : '').trim(),
+      when: form.elements.when ? form.elements.when.value : T('בכל זמן', 'Any time'),
+      style: form.elements.style ? form.elements.style.value : '',
+      likes: (form.elements.likes ? form.elements.likes.value : '').trim(),
       notes: form.elements.notes.value.trim(),
       ready: $('lead-ready').value || T('לא סימנו ברשימת ההכנה', 'Prep checklist not filled in'),
       plan: ($('lead-plan').value || T('לא נבחר מסלול', 'No package chosen')) + (EN ? '\n(Sent from the English site)' : ''),
@@ -984,7 +984,7 @@ const sentMsg = (status, d, kind) => {
   });
   const openFor = (id) => {
     const el = id ? document.getElementById(id) : null;
-    const f = el ? el.closest('.mfold') : null;
+    const f = el ? (el.closest('.mfold') || el.querySelector('.mfold')) : null;   // קישור לאזור שיש בו קיפול (למשל #plan) פותח אותו
     if (f && !f.classList.contains('is-open')) set(f, true);
   };
   const fromHash = () => { try { openFor(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* כתובת לא תקינה */ } };

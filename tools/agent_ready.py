@@ -5,6 +5,9 @@
 - כרטיס שרת MCP: /.well-known/mcp/server-card.json (וגם /.well-known/mcp.json)
 המקור לכל המחירים והתהליך: assets/offer.json. המייל לא מופיע באף קובץ כאן, בכוונה (הגנה מספאם).
 הרצה: python3 tools/agent_ready.py"""
+import importlib.util as _ilu, pathlib as _pl
+_spec = _ilu.spec_from_file_location('pricing_blocks', _pl.Path(__file__).with_name('pricing_blocks.py')); _pb = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_pb)
+PRICING_BLOCKS = _pb.BLOCKS
 import html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -149,6 +152,7 @@ def offers_ld(lang):
 # ---------- עמוד המחירון ----------
 def pricing(lang):
     he = lang == 'he'; base = '/' if he else '/en/'
+    PB = PRICING_BLOCKS[lang]
     days = lambda d: (f'עד {d} ימי עבודה' if he else f'up to {d} business days')
     L1, L2 = ('מחיר', 'זמן אספקה') if he else ('Price', 'Delivery')
     rows = ''.join(f'<tr><td><b>{E(p["name"][lang])}</b><br>{E(p["summary"][lang])}</td><td class="p" data-label="{L1}">{E(price_txt(p, he))}</td><td data-label="{L2}">{E(p["days_text"][lang]) if p.get("days_text") else days(p["days"])}</td></tr>' for p in O['packages'])
@@ -157,7 +161,11 @@ def pricing(lang):
     body = f'''  <div class="g-scroll"><table class="g-table g-cards-sm">
    <thead><tr><th>{'מסלול' if he else 'Package'}</th><th>{'מחיר' if he else 'Price'}</th><th>{'זמן אספקה' if he else 'Delivery'}</th></tr></thead>
    <tbody>{rows}</tbody></table></div>
-  <p>{E(O['vat_note'][lang])} {E(O['included_everywhere'][lang])}</p>
+  <p>{E(O['vat_note'][lang])} {E(O['included_everywhere'][lang])} {PB['note']}</p>
+  <h2>{PB['inc_title']}</h2>
+  <div class="pkgs-more">{PB['inc']}</div>
+  <h2 id="vs-t">{PB['vs_title']}</h2>
+  {PB['vs']}
   <h2>{'תוספות' if he else 'Add-ons'}</h2>
   <ul>{adds}</ul>
   <h2>{'תשלומים קבועים' if he else 'Recurring'}</h2>
@@ -165,6 +173,11 @@ def pricing(lang):
   <h2>{'איך משלמים' if he else 'How payment works'}</h2>
   <p>{E(O['payment'][lang])}</p>
   <p><b>{'מחיר השקה' if he else 'Launch price'}:</b> {E(O['launch_offer'][lang])}</p>
+  <h2>{PB['notinc_title']}</h2>
+  <div class="pkgs-more">{PB['notinc']}</div>
+  <div class="pr-brand">{PB['brand']}</div>
+  <h2>{'עוד שאלות' if he else 'More questions'}</h2>
+  {''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in PB['faq'])}
   <section class="g-cta" aria-labelledby="cta-t">
    <h2 id="cta-t">{'כמה יעלה האתר שלכם?' if he else 'What will your site cost?'}</h2>
    <p>{'המחירים כאן הם מחירי התחלה. המחיר הסופי נקבע לפי מה שאתם צריכים, ומגיע בהצעה מסודרת לפני שמתחילים.' if he else 'These are starting prices. The final price depends on what you need, and comes in a formal quote before we start.'}</p>
@@ -175,7 +188,7 @@ def pricing(lang):
     h = 'מחירון' if he else 'Pricing'
     h1 = 'מחיר בניית אתר: המחירון המלא' if he else 'Website design prices: the full price list'
     lead = 'כל המסלולים, היכולות, התוספות והתשלומים הקבועים, במקום אחד. אלה מחירי התחלה בשקלים, לא מוסיפים מע״מ. המחיר הסופי מגיע בהצעה במייל.' if he else 'Every package, feature, add-on and recurring cost in one place. These are starting prices in shekels (ILS), with no VAT added. The final price comes in the emailed quote.'
-    ld = [offers_ld(lang), crumbs(lang, 'pricing', h)]
+    ld = [offers_ld(lang), crumbs(lang, 'pricing', h), {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': html.unescape(q), 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'<[^>]+>', '', html.unescape(a))}} for q, a in PB['faq']]}]
     return page(lang, 'pricing', t, d, h1, lead, body, ld, h), md_pricing(lang)
 
 def md_pricing(lang):
@@ -192,11 +205,13 @@ def md_pricing(lang):
 ABOUT = {
  'he': dict(lead='נעים מאוד, יהודה גורדון. אני מעצב ובונה אתרים לעסקים קטנים ולמוסדות. את כל העבודה, מהשרטוט ועד העלייה לאוויר, אני עושה בעצמי, כך שאתם מדברים כל הזמן עם אותו אדם. אני גר בעפולה, ועובד עם לקוחות בכל הארץ.',
    parts=[('איך אני עובד', ['מתחילים בשאלון קצר או בשיחה, ומקבלים הצעת מחיר מסודרת וסגורה.', 'משלמים 30% ומקבלים 3 עיצובים מלאים של עמוד הבית שלכם, עם התוכן שלכם. בוחרים בעיניים, לא מתוך דמיון.', 'בוחרים עיצוב, משלמים עוד 40%, ואני בונה. את 30% האחרונים משלמים רק אחרי שאישרתם שהכול טוב.', 'לא מוסיפים מע״מ על המחירים.']),
+          ('ככה אתר מביא לקוחות', ['מוצאים אתכם בגוגל ובמפות, כשמחפשים את מה שאתם עושים. כל אתר נבנה מוכן לגוגל: נפתח מהר בטלפון, עם כותרות נכונות ונתונים שגוגל מבין. בהכיף שבאפיה האתר נפתח פי 3 מהר יותר מהאתר הקודם.', 'מבינים תוך שניות: מי שנכנס רואה מיד למי זה מתאים, מה מקבלים ולמה דווקא אתם. בפרחי שמיים הורים מוצאים חוג לפי גיל ועיר תוך שניות.', 'פונים אליכם: כפתור אחד ברור, טופס קצר וחיוג בלחיצה. הפנייה מגיעה מסודרת, עם כל מה שצריך כדי לחזור ללקוח.']),
           ('מה חשוב לי באתר', ['שיביא לקוחות: ברור מה אתם עושים, ומה הצעד הבא של הגולש.', 'שייטען מהר, גם בטלפון ובקליטה חלשה.', 'שיהיה נגיש, מוכן לגוגל ולכלי בינה מלאכותית, ושתוכלו לעדכן את מה שמשתנה.']),
           ('עבודות', ['הכיף שבאפיה (hakef.com): אתר לקייטרינג בוטיק ובר פטיפורים בירושלים, אחרי 6 כיווני עיצוב לבחירה.', 'פרחי שמיים (פרחישמים.com): אתר למקהלת ילדים וחוגי פיתוח קול, עם חיפוש חוג לפי גיל ועיר, הרשמה, חשבונות ועדכונים.', 'פרויקטים לדוגמה מלאים: אתר לנגריה, דף נחיתה לחנות משקפיים עם עדכון שעות עצמי, וחנות אונליין לתבלינים ותה.'])],
    links=[('/demo/', 'לפרויקטים לדוגמה'), ('/pricing/', 'למחירון'), ('/contact/', 'ליצירת קשר')]),
  'en': dict(lead="Nice to meet you, I'm Yehuda Gordon. I design and build websites for small businesses and institutions. I do all the work myself, from the first sketch to launch, so you always talk to the same person. I live in Afula and work with clients all over Israel.",
    parts=[('How I work', ['We start with a short questionnaire or a call, and you get a formal, fixed quote.', 'You pay 30% and get 3 complete designs of your home page, with your content. You choose with your eyes, not your imagination.', 'You pick a design, pay another 40%, and I build. You pay the final 30% only after you confirm everything is right.', 'No VAT is added to the prices.']),
+          ('How a website brings you customers', ['People find you on Google and Maps when they search for what you do. Every site is built Google-ready: fast on a phone, with the right titles and data Google understands. The HaKef SheBaAfiya site loads 3 times faster than the old one.', 'They get it in seconds: visitors see right away who it is for, what they get and why you. On Pirchei Shomayim, parents find a class by age and city in seconds.', 'They reach out: one clear button, a short form and tap-to-call. The request reaches you organized, with everything you need to get back to them.']),
           ('What matters to me in a website', ['That it brings in customers: clear about what you do, and clear about the next step.', 'That it loads fast, even on a phone with a weak signal.', 'That it is accessible, ready for Google and AI tools, and that you can update what changes.']),
           ('Work', ['HaKef SheBaAfiya (hakef.com): a website for a boutique catering and petit-four bar business in Jerusalem, after 6 design directions to choose from.', 'Pirchei Shomayim: a website for a boys\' choir and voice classes, with a class search by age and city, sign-ups, accounts and updates.', 'Complete example projects: a carpentry website, an eyewear shop landing page with self-updated hours, and an online spice and tea store.'])],
    links=[('/en/demo/', 'Example projects'), ('/en/pricing/', 'Pricing'), ('/en/contact/', 'Contact')]),
