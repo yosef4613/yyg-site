@@ -11,7 +11,7 @@ RedirectMatch 404 ^/tools/
   Require all denied
 </FilesMatch>
 # הגדרות PHP, תיעוד פנימי וקבצים של ספק האחסון לא נגישים מהרשת
-<FilesMatch "^(\.user\.ini|README\.md|CNAME)$">
+<FilesMatch "^(\.user\.ini|README\.md|CLAUDE\.md|CNAME)$">
   Require all denied
 </FilesMatch>
 RedirectMatch 404 ^/\.hostinger/
