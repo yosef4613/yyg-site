@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קורת עץ · עיצוב 3 מתוך 3 | אתר לדוגמה של YYG Web Design</title>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="קורת עץ (עסק דמיוני): שלוש בקתות עץ בעמק יזרעאל, בשעת ערב. ג׳קוזי פרטי, מרפסת עם נורות חמות ומדורה. לוח זמינות ובקשת הזמנה. אתר לדוגמה של YYG Web Design, כיוון ערב בעמק.">
+<meta name="theme-color" content="#0E1729">
+<link rel="icon" href="/assets/img/yyg-icon-96.png" type="image/png">
+<link rel="preload" href="/demo/fonts/suez-one-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/demo/fonts/heebo-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/demo/zimmer/img/hero-dusk-1600.webp" as="image" type="image/webp" media="(min-width: 700px)">
+<style>
+.demo-bar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:8px 16px;background:#151920;color:#E9EDF3;font:500 14px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;position:relative;z-index:100;border-bottom:3px solid #F2C95A}
+.demo-flag{flex:none;background:#F2C95A;color:#151920;font-weight:800;padding:3px 10px;border-radius:6px}
+.demo-say{flex:1 1 260px;color:#C9D1DD}
+.demo-bar nav{display:flex;flex-wrap:wrap;gap:4px}
+.demo-bar a{color:#E9EDF3;text-decoration:none;padding:6px 10px;border-radius:8px;min-height:32px;display:inline-flex;align-items:center}
+.demo-bar nav a[aria-current]{background:#F2C95A;color:#151920;font-weight:700}
+.demo-bar a:hover{background:rgba(255,255,255,.1)}.demo-bar nav a[aria-current]:hover{background:#F2C95A}
+.demo-bar a:focus-visible{outline:2px solid #F2C95A;outline-offset:2px}
+.demo-ribbon{position:fixed;top:42%;right:0;z-index:99;writing-mode:vertical-rl;background:#F2C95A;color:#151920;font:800 12px/1 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.04em;padding:12px 6px;border-radius:0 8px 8px 0;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
+.demo-home{position:fixed;left:16px;bottom:calc(16px + var(--lift,0px) + env(safe-area-inset-bottom,0px));z-index:98;display:inline-flex;align-items:center;gap:8px;padding:7px 16px 7px 8px;background:#151920;color:#fff;border:2px solid #F2C95A;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:700 15px/1.2 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-decoration:none}
+.demo-home img{width:30px;height:30px;flex:none}
+.demo-home:hover{background:#262D3A}
+.demo-home:focus-visible{outline:3px solid #F2C95A;outline-offset:3px}
+.demo-home-s{display:none}
+@media (max-width:560px){.demo-say{flex-basis:100%;font-size:13px}.demo-home-l{display:none}.demo-home-s{display:inline}.demo-home{left:12px;font-size:14px;padding:6px 14px 6px 7px}}
+@media print{.demo-ribbon,.demo-home{display:none}}
+
+/* ---------- גופנים: סואץ וואן לכותרות, היבו לטקסט ---------- */
+@font-face{font-family:"Suez One";font-style:normal;font-weight:400;font-display:swap;src:url(/demo/fonts/suez-one-400-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Suez One";font-style:normal;font-weight:400;font-display:swap;src:url(/demo/fonts/suez-one-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Heebo";font-style:normal;font-weight:400;font-display:swap;src:url(/demo/fonts/heebo-400-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-style:normal;font-weight:400;font-display:swap;src:url(/demo/fonts/heebo-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Heebo";font-style:normal;font-weight:700;font-display:swap;src:url(/demo/fonts/heebo-700-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-style:normal;font-weight:700;font-display:swap;src:url(/demo/fonts/heebo-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* ---------- בסיס: כחול לילה ואור של מנורה ---------- */
+:root{
+  --night:#0E1729;--deep:#132038;--panel:#182844;--panel-2:#1F3354;--line:rgba(205,218,240,.14);--line-2:rgba(205,218,240,.24);
+  --lamp:#F2B266;--lamp-d:#E0953F;--lamp-l:#FFD9A3;--ember:#E8743A;
+  --text:#F6ECDF;--soft:#C6CEDD;--muted:#A3AEC4;--red:#FF9C8A;
+  --head:"Suez One","Frank Ruhl Libre",Georgia,serif;
+  --body:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --wrap:1220px;--gutter:24px;--sec:clamp(72px,9vw,128px);
+  --ease:cubic-bezier(.25,.8,.25,1);
+  --glow:0 0 18px rgba(242,178,102,.55),0 0 46px rgba(242,178,102,.25);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--text);font:400 1.04rem/1.75 var(--body);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--head);font-weight:400;line-height:1.15;margin:0}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;right:16px;top:-60px;z-index:200;background:var(--lamp);color:#1a1208;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}
+.skip:focus{top:16px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.ico{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* כוכבים קטנים ברקע */
+.stars{position:relative}
+.stars::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 62%,#fff,transparent),radial-gradient(1.4px 1.4px at 46% 30%,#fff,transparent),radial-gradient(1px 1px at 63% 74%,#fff,transparent),radial-gradient(1.2px 1.2px at 78% 22%,#fff,transparent),radial-gradient(1px 1px at 88% 56%,#fff,transparent),radial-gradient(1px 1px at 6% 84%,#fff,transparent),radial-gradient(1.3px 1.3px at 55% 8%,#fff,transparent);background-size:520px 420px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 .9rem/1 var(--body);letter-spacing:.12em;color:var(--lamp)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lamp);box-shadow:var(--glow)}
+.sec-h{max-width:660px}
+.sec-h h2{margin-top:14px;font-size:clamp(2rem,1.3rem + 2.6vw,3.4rem)}
+.sec-h p{margin-top:14px;color:var(--soft);font-size:1.1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:14px;font:700 1.02rem/1.1 var(--body);text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:box-shadow .35s,background .35s,transform .35s var(--ease)}
+.btn svg{width:20px;height:20px}
+.btn-lamp{background:linear-gradient(180deg,#F6C07C,#E99E4B);color:#24160A;box-shadow:0 10px 30px -10px rgba(242,178,102,.7)}
+.btn-lamp:hover{box-shadow:0 0 0 4px rgba(242,178,102,.18),0 14px 36px -10px rgba(242,178,102,.85);transform:translateY(-1px)}
+.btn-glass{background:rgba(246,236,223,.06);border-color:var(--line-2);color:var(--text)}
+.btn-glass:hover{background:rgba(246,236,223,.12)}
+.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;box-shadow:none}
+/* ---------- כותרת עליונה ---------- */
+.top{position:absolute;inset-inline:0;z-index:50;transition:background .4s}
+.top.is-fixed{position:fixed;top:0;background:rgba(14,23,41,.97);box-shadow:0 1px 0 var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:80px}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-height:48px}
+.brand svg{width:40px;height:40px;color:var(--lamp);filter:drop-shadow(0 0 10px rgba(242,178,102,.45))}
+.brand b{display:block;font:400 1.5rem/1 var(--head)}
+.brand small{display:block;margin-top:4px;font:400 .82rem/1 var(--body);color:var(--soft)}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:700;color:var(--soft);border-radius:10px}
+.nav a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.nav .btn{margin-inline-start:8px;min-height:46px;padding:10px 18px;color:#24160A}
+.menu-btn{display:none;width:48px;height:48px;place-items:center;border-radius:12px;background:rgba(246,236,223,.08);border:1px solid var(--line-2);cursor:pointer}
+.menu-btn svg{width:22px;height:22px}
+/* שרשרת נורות מתחת לכותרת */
+.lights{position:absolute;inset-inline:0;top:80px;height:46px;pointer-events:none;z-index:2}
+.lights svg{width:100%;height:100%}
+.lights circle{fill:#FFD9A3;filter:drop-shadow(0 0 6px rgba(255,200,130,.9))}
+.lights circle:nth-child(3n){animation:twinkle 4s ease-in-out infinite}
+.lights circle:nth-child(3n+1){animation:twinkle 5.5s ease-in-out infinite 1s}
+@keyframes twinkle{50%{opacity:.55}}
+/* ---------- הפתיחה: הבקתה בערב ---------- */
+.hero{position:relative;min-height:min(100vh,900px);display:flex;align-items:center;overflow:hidden}
+.hero-img{position:absolute;inset:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:30% 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(14,23,41,.88) 0%,rgba(14,23,41,.55) 40%,rgba(14,23,41,.05) 70%),linear-gradient(to top,var(--night) 0%,rgba(14,23,41,0) 26%)}
+.hero-in{position:relative;z-index:3;width:100%;padding-top:140px;padding-bottom:110px}
+.hero-text{max-width:560px}
+.hero h1{margin-top:20px;font-size:clamp(2.8rem,1.5rem + 5vw,5.6rem);line-height:1.02;text-shadow:0 0 40px rgba(242,178,102,.25)}
+.hero h1 span{color:var(--lamp);text-shadow:var(--glow)}
+.hero-lead{margin-top:20px;font-size:1.16rem;color:var(--soft);max-width:480px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-time{display:flex;gap:28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.hero-time div{display:grid;gap:2px}
+.hero-time b{font:400 1.6rem/1 var(--head);color:var(--lamp-l)}
+.hero-time small{color:var(--muted);font-size:.9rem}
+.notice{display:inline-flex;align-items:flex-start;gap:10px;margin-bottom:20px;padding:10px 16px;border-radius:14px;background:rgba(242,178,102,.12);border:1px solid rgba(242,178,102,.35);color:var(--lamp-l);font-size:.98rem;line-height:1.5}
+.notice svg{width:20px;height:20px;flex:none;margin-top:2px}
+.notice[hidden]{display:none}
+/* ---------- הערב שלכם: ציר זמן ---------- */
+.evening{padding:var(--sec) 0}
+.eve-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:start;margin-top:56px}
+.timeline{position:relative;display:grid;gap:30px;padding-inline-start:34px}
+.timeline::before{content:"";position:absolute;inset-inline-start:7px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--lamp),rgba(242,178,102,.05))}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;inset-inline-start:-33px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--night);border:2px solid var(--lamp);box-shadow:var(--glow)}
+.timeline time{font:400 1.3rem/1 var(--head);color:var(--lamp)}
+.timeline h3{margin-top:8px;font-size:1.5rem}
+.timeline p{margin-top:6px;color:var(--soft)}
+.eve-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.eve-photos figure{margin:0;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.eve-photos figure:first-child{grid-column:1/-1}
+.eve-photos img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.eve-photos figcaption{position:absolute;bottom:12px;inset-inline-start:12px;padding:4px 12px;border-radius:999px;background:rgba(14,23,41,.75);font-size:.88rem;font-weight:700}
+/* ---------- הבקתות ---------- */
+.cabins{padding:var(--sec) 0;background:linear-gradient(var(--night),var(--deep))}
+.cab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:48px}
+.cab{display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s}
+.cab:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(242,178,102,.3)}
+.cab-img{position:relative}
+.cab-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.cab-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--panel),transparent 45%)}
+.cab-img .kind{position:absolute;z-index:1;top:14px;inset-inline-start:14px;padding:4px 12px;border-radius:999px;background:rgba(14,23,41,.75);font-weight:700;font-size:.88rem;color:var(--lamp-l)}
+.cab-b{display:flex;flex-direction:column;gap:12px;flex:1;padding:4px 24px 26px;margin-top:-34px;position:relative;z-index:1}
+.cab h3{font-size:1.9rem}
+.cab .meta{color:var(--muted);font-size:.95rem}
+.cab .desc{color:var(--soft);font-size:.98rem}
+.cab .amen{display:flex;flex-wrap:wrap;gap:8px}
+.cab .amen li{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);font-size:.86rem;color:var(--soft)}
+.cab .amen svg{width:16px;height:16px;color:var(--lamp)}
+.cab-price{display:flex;align-items:baseline;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.cab-price b{font:400 2rem/1 var(--head);color:var(--lamp);text-shadow:0 0 24px rgba(242,178,102,.35)}
+.cab-price span{color:var(--muted);font-size:.92rem}
+.cab .wk{font-size:.92rem;color:var(--soft)}
+.cab .status{font-size:.92rem;color:var(--lamp-l);font-weight:700}
+.cab.is-closed .status{color:var(--red)}
+.cab.is-closed img{filter:grayscale(.8) brightness(.7)}
+/* ---------- הזמנה: לוח כהה ---------- */
+.book{padding:var(--sec) 0;background:var(--deep)}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:24px;margin-top:44px}
+.bk-cal,.bk-side{padding:clamp(22px,3vw,36px);border-radius:26px;background:var(--panel);border:1px solid var(--line)}
+.picker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.picker button{min-height:56px;padding:8px 10px;border-radius:14px;border:1px solid var(--line-2);background:rgba(246,236,223,.04);cursor:pointer;font:400 1.15rem/1.15 var(--head);display:grid;justify-items:center}
+.picker button small{font:400 .8rem/1.2 var(--body);color:var(--muted)}
+.picker button[aria-pressed="true"]{border-color:var(--lamp);background:rgba(242,178,102,.12);color:var(--lamp-l);box-shadow:inset 0 0 0 1px var(--lamp)}
+.picker button[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-top:24px}
+.cal-head b{font:400 1.45rem/1 var(--head)}
+.cal-head div{display:flex;gap:8px}
+.cal-head button{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:rgba(246,236,223,.06);border:1px solid var(--line-2);cursor:pointer}
+.cal-head button svg{width:20px;height:20px}
+.cal-head button:disabled{opacity:.3;cursor:not-allowed}
+.z-table{width:100%;border-collapse:separate;border-spacing:4px;margin-top:10px;table-layout:fixed}
+.z-cap{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.z-table th{font:700 .82rem/1 var(--body);color:var(--muted);padding-bottom:6px}
+.z-table th.is-wk{color:var(--lamp)}
+.z-day{width:100%;min-height:46px;display:grid;place-items:center;border-radius:12px;border:1px solid transparent;background:rgba(246,236,223,.05);color:var(--text);font:700 1rem/1 var(--body);cursor:pointer;transition:background .25s,box-shadow .25s}
+.z-day.is-wk.is-free{background:rgba(242,178,102,.1)}
+.z-day.is-free:hover{border-color:var(--lamp)}
+.z-day.is-booked,.z-day.is-closed{background:transparent;color:#5F6C86;cursor:not-allowed}
+.z-day.is-booked .z-n{text-decoration:line-through}
+.z-day.is-past{background:transparent;color:#4A5672;cursor:default}
+.z-day.is-today{border-color:var(--line-2)}
+.z-day.is-sel,.z-day.is-hover{background:rgba(242,178,102,.22);color:#fff}
+.z-day.is-in,.z-day.is-out{background:var(--lamp);color:#24160A;box-shadow:var(--glow)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:.86rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;background:rgba(246,236,223,.08)}
+.legend .l-wk{background:rgba(242,178,102,.25)}.legend .l-sel{background:var(--lamp)}.legend .l-bk{background:transparent;border:1px solid #5F6C86}
+.sum h3{font-size:1.7rem}
+.sum-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.sum-dates div{padding:12px 14px;border-radius:14px;background:rgba(246,236,223,.05);border:1px solid var(--line)}
+.sum-dates small{display:block;color:var(--muted);font-size:.82rem}
+.sum-dates b{display:block;font-size:1.06rem}
+.sum-lines{display:grid;gap:6px;margin-top:14px;color:var(--soft);font-size:.95rem}
+.sum-lines li{display:flex;justify-content:space-between;gap:10px}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.sum-total b{font:400 2.2rem/1 var(--head);color:var(--lamp);text-shadow:0 0 24px rgba(242,178,102,.35)}
+[data-state="empty"] .sum-total,[data-state="in"] .sum-total{display:none}
+.sum-msg{margin-top:10px;min-height:1.5em;color:var(--soft);font-size:.95rem}
+[data-state="error"] .sum-msg{color:var(--red);font-weight:700}
+.clear{padding:0;min-height:44px;background:none;border:0;cursor:pointer;color:var(--lamp-l);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+[data-state="empty"] .clear{display:none}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.form .full{grid-column:1/-1}
+.field label{display:block;margin-bottom:5px;font-weight:700;font-size:.92rem;color:var(--soft)}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line-2);background:rgba(6,11,22,.45);color:var(--text)}
+.field select option{background:var(--panel);color:var(--text)}
+.field textarea{min-height:80px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--lamp);outline-offset:1px}
+[aria-invalid="true"]{border-color:var(--red)!important}
+.form-msg{min-height:1.4em;color:var(--red);font-weight:700;font-size:.92rem}
+.form-note{font-size:.88rem;color:var(--muted)}
+.result{margin-top:18px;padding:22px;border-radius:18px;background:rgba(242,178,102,.1);border:1px solid rgba(242,178,102,.4)}
+.result h3{font-size:1.6rem;color:var(--lamp-l)}
+.result p{margin-top:8px;color:var(--soft)}
+.result dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 0}
+.result dt{color:var(--muted)}
+.result dd{margin:0;font-weight:700}
+.result .btn{margin-top:14px}
+/* ---------- גלריה ---------- */
+.gallery{padding:var(--sec) 0}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:12px;margin-top:44px}
+.gal a{position:relative;border-radius:18px;overflow:hidden;display:block}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.gal a:hover img{transform:scale(1.05)}
+.gal a:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal a:nth-child(4){grid-column:span 2}
+.gal-note{margin-top:14px;font-size:.9rem;color:var(--muted)}
+.z-lb{width:min(1150px,94vw);max-height:94vh;padding:0;border:0;background:transparent;color:var(--text);overflow:visible}
+.z-lb::backdrop{background:rgba(6,10,20,.9)}
+.z-lb figure{margin:0}
+.z-lb img{width:100%;max-height:82vh;object-fit:contain;border-radius:16px}
+.z-lb figcaption{display:flex;justify-content:space-between;margin-top:12px;color:var(--soft)}
+.z-lb button{position:absolute;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line-2);background:var(--panel);color:var(--lamp-l);cursor:pointer;font:700 1.6rem/1 var(--body)}
+.z-lb .z-lb-x{top:-58px;left:0}
+.z-lb .z-lb-prev{top:calc(50% - 40px);right:-22px}
+.z-lb .z-lb-next{top:calc(50% - 40px);left:-22px}
+html.z-lb-open{overflow:hidden}
+/* ---------- האזור, המלצות, שאלות, קשר ---------- */
+.area{padding:var(--sec) 0;background:var(--deep)}
+.area-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.area-grid article{padding:28px;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
+.area-grid svg{width:36px;height:36px;color:var(--lamp)}
+.area-grid h3{margin-top:14px;font-size:1.45rem}
+.area-grid p{margin-top:8px;color:var(--soft)}
+.reviews{padding:var(--sec) 0}
+.rev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.rev-grid blockquote{margin:0;padding:28px;border-radius:22px;background:linear-gradient(160deg,rgba(242,178,102,.12),rgba(242,178,102,0) 60%),var(--panel);border:1px solid var(--line)}
+.rev-grid p{font:400 1.3rem/1.55 var(--head)}
+.rev-grid footer{margin-top:14px;color:var(--muted);font-size:.92rem}
+.rev-note{margin-top:20px;font-size:.9rem;color:var(--muted)}
+.faq{padding:var(--sec) 0;background:var(--deep)}
+.faq-list{display:grid;gap:10px;margin-top:40px;max-width:860px}
+.faq details{border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:62px;padding:14px 22px;cursor:pointer;list-style:none;font:400 1.18rem/1.3 var(--head)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:10px;height:10px;flex:none;border-inline-end:2px solid var(--lamp);border-bottom:2px solid var(--lamp);transform:rotate(45deg);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(225deg)}
+.faq details p{padding:0 22px 18px;color:var(--soft)}
+.contact{padding:var(--sec) 0}
+.contact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.contact-grid a,.contact-grid div{display:grid;gap:6px;padding:22px;border-radius:20px;background:var(--panel);border:1px solid var(--line);text-decoration:none;min-height:120px}
+.contact-grid a:hover{border-color:var(--lamp)}
+.contact-grid svg{width:28px;height:28px;color:var(--lamp)}
+.contact-grid small{color:var(--muted);font-size:.86rem}
+.contact-grid b{font-size:1.06rem}
+.foot{padding:40px 0 calc(32px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+/* תנועה: הופעה רכה, כמו אור שנדלק */
+.glow-in{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.glow-in.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.glow-in{opacity:1;transform:none;transition:none}.lights circle{animation:none!important}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@media (max-width:1000px){
+  .menu-btn{display:grid}
+  .nav{position:fixed;inset:0;z-index:60;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;padding:90px 28px 40px;background:rgba(14,23,41,.97);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+  .nav.is-open{opacity:1;visibility:visible}
+  .nav a{font:400 1.6rem/1.2 var(--head);min-height:56px;color:var(--text)}
+  .nav .btn{margin:14px 0 0;font:700 1.05rem/1 var(--body)}
+  .menu-btn{position:relative;z-index:70}
+  .eve-grid,.bk{grid-template-columns:1fr}
+  .cab-grid,.rev-grid,.area-grid{grid-template-columns:1fr}
+  .cab-grid{max-width:560px}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+}
+@media (max-width:640px){
+  :root{--gutter:16px}
+  .top-in{min-height:70px}
+  .lights{top:70px;height:34px}
+  .hero{min-height:92vh;align-items:flex-end}
+  .hero::after{background:linear-gradient(to top,var(--night) 0%,rgba(14,23,41,.82) 42%,rgba(14,23,41,.2) 75%)}
+  .hero-in{padding-bottom:56px}
+  .hero-cta .btn{flex:1 1 100%}
+  .hero-time{gap:18px}
+  .hero-time b{font-size:1.3rem}
+  .eve-photos{grid-template-columns:1fr}
+  .picker button{font-size:1rem}
+  .form{grid-template-columns:1fr}
+  .bk-cal,.bk-side{padding:18px 12px}
+  .z-table{border-spacing:3px}
+  .contact-grid{grid-template-columns:1fr}
+  .gal{grid-auto-rows:140px;gap:8px}
+  .gal a:nth-child(4){grid-column:span 2}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar" role="note" aria-label="אתר לדוגמה">
+ <strong class="demo-flag">אתר לדוגמה בלבד</strong>
+ <span class="demo-say">זה לא אתר של עסק אמיתי: העסק, הפרטים וההמלצות דמיוניים. אחד מ־3 כיווני עיצוב לאותו תוכן.</span>
+ <nav aria-label="עמודי הדוגמה"><a href="/demo/zimmer/design-1/">עיצוב 1</a><a href="/demo/zimmer/design-2/">עיצוב 2</a><a href="/demo/zimmer/design-3/" aria-current="page">עיצוב 3</a><a href="/demo/zimmer/final/">הגרסה הסופית</a><a href="/demo/zimmer/admin/">מסך העדכון</a></nav>
+ <a class="demo-back" href="/demo/zimmer/">לסיפור הפרויקט</a>
+</div>
+<div class="demo-ribbon" aria-hidden="true">אתר לדוגמה</div>
+<a class="demo-home" href="/"><img src="/assets/img/yyg-icon-96.png" width="30" height="30" alt=""><span class="demo-home-l">חזרה לאתר של YYG Web Design</span><span class="demo-home-s">חזרה ל־YYG Web Design</span></a>
+<script src="/demo/demo-home.js" defer></script>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <symbol id="mark" viewBox="0 0 46 46"><path fill="currentColor" fill-rule="evenodd" d="M23 4.12L21.65 2.94 19.15 5.79 20.12 6.65 1.15 23.34 3.65 26.19 23 9.18 42.35 26.19 44.85 23.34 25.88 6.65 26.85 5.79 24.35 2.94ZM9.4 24.16L9.4 38.76 12.5 38.76 12.5 30.96 33.5 30.96 33.5 38.76 36.6 38.76 36.6 24.16 23 12.26ZM12.5 25.66L23 16.56 33.5 25.66 33.5 29.36 27.4 29.36 27.38 28.93 27.32 28.51 27.21 28.09 27.07 27.68 26.88 27.29 26.66 26.92 26.4 26.57 26.11 26.25 25.79 25.96 25.44 25.7 25.07 25.48 24.68 25.3 24.28 25.15 23.86 25.05 23.43 24.98 23 24.96 22.57 24.98 22.14 25.05 21.72 25.15 21.32 25.3 20.93 25.48 20.56 25.7 20.21 25.96 19.89 26.25 19.6 26.57 19.34 26.92 19.12 27.29 18.93 27.68 18.79 28.09 18.68 28.51 18.62 28.93 18.6 29.36 12.5 29.36ZM1 43.06L45 43.06 45 40.76 1 40.76Z"/></symbol>
+ <symbol id="i-tub" viewBox="0 0 24 24"><g class="ico"><path d="M3 12.5h18v1.5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/><path d="M6 19l-1 2M18 19l1 2"/><path d="M6 12.5V6.8a2.3 2.3 0 0 1 4.3-1.1"/><circle cx="12.5" cy="8.6" r="1"/><circle cx="15.8" cy="7" r=".8"/><circle cx="16.4" cy="10.2" r=".7"/></g></symbol>
+ <symbol id="i-deck" viewBox="0 0 24 24"><g class="ico"><path d="M5 20l2.5-7H13l2 4h4"/><path d="M7.5 13 6 6.5"/><path d="M15 17v3M9 17l-1.4 3"/><path d="M3 20h18"/></g></symbol>
+ <symbol id="i-kettle" viewBox="0 0 24 24"><g class="ico"><path d="M6 19.5h11a1 1 0 0 0 1-1.1L17 11a2 2 0 0 0-2-1.8H8A2 2 0 0 0 6 11l-1 7.4a1 1 0 0 0 1 1.1Z"/><path d="M8.5 9.2V7.5a3 3 0 0 1 6 0v1.7"/><path d="M17.5 12.5l2.6-1.8"/></g></symbol>
+ <symbol id="i-flame" viewBox="0 0 24 24"><g class="ico"><path d="M12 21a6 6 0 0 0 6-6c0-3.6-2.6-5.6-3.6-8.6-.3 2-1.4 3-2.6 3.6C11.5 7.6 10 5.4 10 3c-3 2.6-6 6.2-6 10.5A7.5 7.5 0 0 0 12 21Z"/><path d="M12 21a2.8 2.8 0 0 1-2.8-2.8c0-1.9 1.6-2.8 2.8-4.6 1.2 1.8 2.8 2.7 2.8 4.6A2.8 2.8 0 0 1 12 21Z"/></g></symbol>
+ <symbol id="i-bed" viewBox="0 0 24 24"><g class="ico"><path d="M3 18V6M21 18v-5a3 3 0 0 0-3-3h-7v6"/><path d="M3 14h18M3 18h18"/><circle cx="7" cy="11" r="1.8"/></g></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><g class="ico"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/></g></symbol>
+ <symbol id="i-path" viewBox="0 0 24 24"><g class="ico"><path d="M8 21c0-5 8-5 8-10 0-3-2-5-4-8"/><path d="M4 21c1-6 6-7 6-11M20 21c-1-6-4-6-5-9"/></g></symbol>
+ <symbol id="i-drop" viewBox="0 0 24 24"><g class="ico"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/><path d="M9.2 14.5a2.8 2.8 0 0 0 2.8 2.8"/></g></symbol>
+ <symbol id="i-ridge" viewBox="0 0 24 24"><g class="ico"><path d="M2 19l6-8 4 5 3-4 7 7Z"/><circle cx="17" cy="6" r="2"/></g></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><g class="ico"><path d="M5 3.5h3.2l1.6 4.3-2.2 1.4a11 11 0 0 0 7.2 7.2l1.4-2.2 4.3 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5Z"/></g></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><g class="ico"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6Z"/><path d="M9 9.5h6M9 13h4"/></g></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><g class="ico"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.8 7 8.2 6 8.2-6"/></g></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><g class="ico"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><g class="ico"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><g class="ico"><path d="M19 12H5M11 6l-6 6 6 6"/></g></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><g class="ico"><path d="m15 18-6-6 6-6"/></g></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><g class="ico"><path d="m9 18 6-6-6-6"/></g></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><g class="ico"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
+</svg>
+
+<header class="top" id="top">
+ <div class="wrap top-in">
+  <a class="brand" href="#main" aria-label="קורת עץ, לראש העמוד"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>קורת עץ</b><small>בקתות עץ בעמק</small></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="תפריט"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <nav class="nav" id="main-nav" aria-label="ראשי">
+   <a href="#evening">הערב</a><a href="#cabins">הבקתות</a><a href="#book">זמינות</a><a href="#gallery">תמונות</a><a href="#area">האזור</a><a href="#contact">צור קשר</a>
+   <a class="btn btn-lamp" href="#book">להזמין לילה</a>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+ <section class="hero" aria-labelledby="hero-t">
+  <div class="hero-img"><img src="/demo/zimmer/img/hero-dusk-1600.webp" srcset="/demo/zimmer/img/hero-dusk-960.webp 960w, /demo/zimmer/img/hero-dusk-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="בקתת עץ מוארת מבפנים בשעת ערב, עם נורות חמות לאורך המרפסת ושמיים כחולים מעל השדות" fetchpriority="high"></div>
+  <div class="lights" aria-hidden="true"><svg viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 6 Q300 44 600 10 T1200 8" fill="none" stroke="rgba(10,14,22,.9)" stroke-width="1.2"/><g><circle cx="40" cy="10" r="3"/><circle cx="110" cy="18" r="3"/><circle cx="180" cy="24" r="3"/><circle cx="250" cy="28" r="3"/><circle cx="320" cy="30" r="3"/><circle cx="390" cy="28" r="3"/><circle cx="460" cy="23" r="3"/><circle cx="530" cy="16" r="3"/><circle cx="600" cy="11" r="3"/><circle cx="670" cy="10" r="3"/><circle cx="740" cy="14" r="3"/><circle cx="810" cy="19" r="3"/><circle cx="880" cy="21" r="3"/><circle cx="950" cy="19" r="3"/><circle cx="1020" cy="15" r="3"/><circle cx="1090" cy="11" r="3"/><circle cx="1160" cy="9" r="3"/></g></svg></div>
+  <div class="wrap hero-in">
+   <div class="hero-text">
+    <p class="notice" data-z-notice hidden><svg aria-hidden="true"><use href="#i-bell"/></svg><span data-z-notice-text></span></p>
+    <p class="eyebrow">עמק יזרעאל, מול הגלבוע</p>
+    <h1 id="hero-t">הערב מתחיל<br><span>במרפסת</span></h1>
+    <p class="hero-lead">השדות מתכהים, הנורות נדלקות, והמים בג׳קוזי חמים. שלוש בקתות עץ, כל אחת עם הפינה השקטה שלה לערב.</p>
+    <div class="hero-cta"><a class="btn btn-lamp" href="#book">לבדוק תאריך פנוי<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-glass" href="#evening">איך נראה ערב כאן</a></div>
+    <div class="hero-time"><div><b>15:00</b><small>מגיעים</small></div><div><b>ג׳קוזי</b><small>פרטי, בכל בקתה</small></div><div><b data-z-from>750 ₪</b><small>מחיר התחלתי ללילה</small></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="evening stars" id="evening" aria-labelledby="eve-t">
+  <div class="wrap">
+   <div class="sec-h glow-in"><p class="eyebrow">הערב שלכם</p><h2 id="eve-t">מהשקיעה ועד הכוכבים</h2><p>בלי תוכנית ובלי שעון. רק כמה דברים שאורחים אוהבים לעשות כאן, בערב הראשון.</p></div>
+   <div class="eve-grid">
+    <ol class="timeline glow-in">
+     <li><time>16:30</time><h3>תה במרפסת</h3><p>הקומקום כבר מחכה במטבחון. יושבים מול השדות, ורואים את האור משנה צבע.</p></li>
+     <li><time>18:00</time><h3>הג׳קוזי נדלק</h3><p>מים חמים, אור כחול מלמטה, ונורות מעל. בתאנה הג׳קוזי בחוץ, תחת הפרגולה.</p></li>
+     <li><time>19:30</time><h3>מדורה ליד הערסל</h3><p>עצים מוכנים בטבעת האבנים, ושלושה כיסאות נמוכים סביב. מרשמלו מביאים מהבית.</p></li>
+     <li><time>21:00</time><h3>שמיים של עמק</h3><p>הרחק מאורות העיר רואים יותר כוכבים. שמיכה סרוגה על הכיסא, ושקט.</p></li>
+    </ol>
+    <div class="eve-photos glow-in">
+     <figure><img src="/demo/zimmer/img/jacuzzi-960.webp" srcset="/demo/zimmer/img/jacuzzi-560.webp 560w, /demo/zimmer/img/jacuzzi-960.webp 960w" sizes="(max-width: 1000px) 92vw, 640px" width="960" height="640" alt="ג׳קוזי מחופה עץ במרפסת, תחת פרגולה עם נורות חמות, בשעת ערב" loading="lazy"><figcaption>הג׳קוזי של התאנה</figcaption></figure>
+     <figure><img src="/demo/zimmer/img/firepit-560.webp" width="560" height="373" alt="מדורה בטבעת אבנים עם כיסאות עץ סביבה, וערסל" loading="lazy"><figcaption>פינת המדורה</figcaption></figure>
+     <figure><img src="/demo/zimmer/img/interior-560.webp" width="560" height="373" alt="חדר שינה עם תקרת עץ ומנורות לילה דולקות" loading="lazy"><figcaption>חדר השינה</figcaption></figure>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="cabins" id="cabins" aria-labelledby="cabins-t">
+  <div class="wrap">
+   <div class="sec-h glow-in"><p class="eyebrow">הבקתות</p><h2 id="cabins-t">שלוש פינות שקטות</h2><p>שתיים לזוגות ואחת למשפחה. בכולן ג׳קוזי פרטי, מטבחון, מיזוג ומרפסת לנוף.</p></div>
+   <div class="cab-grid">
+    <article class="cab glow-in" data-z-card="zayit" aria-labelledby="c1-t">
+     <div class="cab-img"><img src="/demo/zimmer/img/dusk-560.webp" srcset="/demo/zimmer/img/dusk-560.webp 560w, /demo/zimmer/img/dusk-960.webp 960w" sizes="(max-width: 1000px) 92vw, 380px" width="560" height="373" alt="בקתת הזית בערב, מוארת מבפנים" loading="lazy"><span class="kind" data-f="kind">לזוגות</span></div>
+     <div class="cab-b">
+      <h3 id="c1-t" data-f="name">בקתת הזית</h3>
+      <p class="meta"><span data-f="guests">עד 2 אורחים</span> · <span data-f="size">36 מ״ר</span></p>
+      <p class="desc" data-f="desc">הבקתה הקטנה והשקטה, בפינה הכי רחוקה מהשביל. ג׳קוזי זוגי בפנים, מול חלון הגמלון, ומרפסת עם שני כיסאות נוח מול השדות.</p>
+      <ul class="amen"><li><svg aria-hidden="true"><use href="#i-tub"/></svg>ג׳קוזי בפנים</li><li><svg aria-hidden="true"><use href="#i-flame"/></svg>תנור עצים</li><li><svg aria-hidden="true"><use href="#i-kettle"/></svg>מטבחון</li></ul>
+      <p class="cab-price"><b data-f="weekday">750 ₪</b><span>ללילה באמצע שבוע</span></p>
+      <p class="wk">סוף שבוע: <span data-f="weekend">1,100 ₪</span> ללילה, לפחות <span data-f="min">2 לילות</span></p>
+      <a class="btn btn-glass" href="#book" data-z-book="zayit">לבדוק תאריכים</a>
+     </div>
+    </article>
+    <article class="cab glow-in" data-z-card="teena" aria-labelledby="c2-t">
+     <div class="cab-img"><img src="/demo/zimmer/img/jacuzzi-560.webp" srcset="/demo/zimmer/img/jacuzzi-560.webp 560w, /demo/zimmer/img/jacuzzi-960.webp 960w" sizes="(max-width: 1000px) 92vw, 380px" width="560" height="373" alt="הג׳קוזי של בקתת התאנה, תחת פרגולה עם נורות" loading="lazy"><span class="kind" data-f="kind">לזוגות</span></div>
+     <div class="cab-b">
+      <h3 id="c2-t" data-f="name">בקתת התאנה</h3>
+      <p class="meta"><span data-f="guests">עד 2 אורחים</span> · <span data-f="size">40 מ״ר</span></p>
+      <p class="desc" data-f="desc">עץ כהה מבחוץ ועץ בהיר מבפנים. הג׳קוזי בחוץ, במרפסת הצד, תחת פרגולה עם נורות חמות, והנוף פתוח עד הגלבוע.</p>
+      <ul class="amen"><li><svg aria-hidden="true"><use href="#i-tub"/></svg>ג׳קוזי במרפסת</li><li><svg aria-hidden="true"><use href="#i-moon"/></svg>פרגולה ונורות</li><li><svg aria-hidden="true"><use href="#i-bed"/></svg>עריסה לפי בקשה</li></ul>
+      <p class="cab-price"><b data-f="weekday">850 ₪</b><span>ללילה באמצע שבוע</span></p>
+      <p class="wk">סוף שבוע: <span data-f="weekend">1,250 ₪</span> ללילה, לפחות <span data-f="min">2 לילות</span></p>
+      <a class="btn btn-glass" href="#book" data-z-book="teena">לבדוק תאריכים</a>
+     </div>
+    </article>
+    <article class="cab glow-in" data-z-card="alon" aria-labelledby="c3-t">
+     <div class="cab-img"><img src="/demo/zimmer/img/firepit-560.webp" srcset="/demo/zimmer/img/firepit-560.webp 560w, /demo/zimmer/img/firepit-960.webp 960w" sizes="(max-width: 1000px) 92vw, 380px" width="560" height="373" alt="פינת המדורה על הדשא, ליד בקתת האלון" loading="lazy"><span class="kind" data-f="kind">למשפחות</span></div>
+     <div class="cab-b">
+      <h3 id="c3-t" data-f="name">בקתת האלון</h3>
+      <p class="meta"><span data-f="guests">עד 5 אורחים</span> · <span data-f="size">52 מ״ר</span></p>
+      <p class="desc" data-f="desc">הבקתה הגדולה, למשפחה עם ילדים. גלריה עם שלוש מיטות, מטבחון גדול יותר, שולחן פיקניק על הדשא, ועץ אלון שנותן צל בצהריים.</p>
+      <ul class="amen"><li><svg aria-hidden="true"><use href="#i-tub"/></svg>ג׳קוזי בפנים</li><li><svg aria-hidden="true"><use href="#i-bed"/></svg>גלריה לילדים</li><li><svg aria-hidden="true"><use href="#i-flame"/></svg>מדורה על הדשא</li></ul>
+      <p class="cab-price"><b data-f="weekday">950 ₪</b><span>ללילה באמצע שבוע</span></p>
+      <p class="wk">סוף שבוע: <span data-f="weekend">1,400 ₪</span> ללילה, לפחות <span data-f="min">2 לילות</span></p>
+      <a class="btn btn-glass" href="#book" data-z-book="alon">לבדוק תאריכים</a>
+     </div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="book" id="book" aria-labelledby="book-t">
+  <div class="wrap">
+   <div class="sec-h glow-in"><p class="eyebrow">זמינות</p><h2 id="book-t">איזה ערב פנוי?</h2><p>בוחרים בקתה ותאריכים, ורואים את המחיר. אין תשלום באתר: יואב מתקשר לאשר.</p></div>
+   <div class="bk" data-z-booking data-cabin="teena" data-months="1">
+    <div class="bk-cal glow-in">
+     <div class="picker" role="group" aria-label="בחירת בקתה">
+      <button type="button" data-z-pick="zayit" aria-pressed="false">הזית<small data-f="pick-note"></small></button>
+      <button type="button" data-z-pick="teena" aria-pressed="true">התאנה<small data-f="pick-note"></small></button>
+      <button type="button" data-z-pick="alon" aria-pressed="false">האלון<small data-f="pick-note"></small></button>
+     </div>
+     <div class="cal-head"><b data-z-month aria-live="polite"></b><div><button type="button" data-z-prev aria-label="החודש הקודם"><svg aria-hidden="true"><use href="#i-prev"/></svg></button><button type="button" data-z-next aria-label="החודש הבא"><svg aria-hidden="true"><use href="#i-next"/></svg></button></div></div>
+     <div data-z-cal></div>
+     <p class="legend" aria-hidden="true"><span><i></i>פנוי</span><span><i class="l-wk"></i>סוף שבוע</span><span><i class="l-bk"></i>תפוס</span><span><i class="l-sel"></i>הבחירה שלכם</span></p>
+    </div>
+    <div class="bk-side glow-in">
+     <div class="sum" data-z-summary>
+      <h3 data-f="cabin">בקתת התאנה</h3>
+      <div class="sum-dates"><div><small>כניסה</small><b data-f="in">בחרו בלוח</b></div><div><small>יציאה</small><b data-f="out"></b></div></div>
+      <ul class="sum-lines" data-f="lines"></ul>
+      <p class="sum-total"><span data-f="nights"></span><b data-f="total"></b></p>
+      <p class="sum-msg" data-f="msg"></p>
+      <button class="clear" type="button" data-z-clear>לנקות את הבחירה</button>
+     </div>
+     <form class="form" data-z-form novalidate>
+      <div class="field"><label for="b-name">שם</label><input id="b-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="b-phone">טלפון</label><input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></div>
+      <div class="field"><label for="b-email">מייל (לא חובה)</label><input id="b-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
+      <div class="field"><label for="b-guests">אורחים</label><select id="b-guests" name="guests"></select></div>
+      <div class="field full"><label for="b-notes">הערות</label><textarea id="b-notes" name="notes" rows="2"></textarea></div>
+      <p class="form-msg full" data-f="form-msg" role="alert"></p>
+      <div class="full"><button class="btn btn-lamp" type="submit">לשלוח בקשה ליואב</button></div>
+      <p class="form-note full">אין תשלום עכשיו. יואב חוזר בטלפון תוך כמה שעות.</p>
+     </form>
+     <div class="result" data-z-result hidden>
+      <h3>הבקשה בדרך, <span data-f="r-name"></span></h3>
+      <p>יואב יתקשר לאשר. זה אתר לדוגמה, ולכן הבקשה לא נשלחה לשום מקום.</p>
+      <dl><dt>בקתה</dt><dd data-f="r-cabin"></dd><dt>תאריכים</dt><dd data-f="r-range"></dd><dt>מחיר</dt><dd data-f="r-total"></dd></dl>
+      <button class="btn btn-glass" type="button" data-z-again>בקשה נוספת</button>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="gallery stars" id="gallery" aria-labelledby="gal-t">
+  <div class="wrap">
+   <div class="sec-h glow-in"><p class="eyebrow">תמונות</p><h2 id="gal-t">ביום ובלילה</h2></div>
+   <div class="gal glow-in" data-z-gallery>
+    <a href="/demo/zimmer/img/jacuzzi-1600.webp" data-caption="הג׳קוזי של התאנה, בערב"><img src="/demo/zimmer/img/jacuzzi-960.webp" width="960" height="640" alt="ג׳קוזי מחופה עץ במרפסת, תחת פרגולה עם נורות חמות" loading="lazy"></a>
+    <a href="/demo/zimmer/img/interior-1600.webp" data-caption="חדר השינה"><img src="/demo/zimmer/img/interior-560.webp" width="560" height="373" alt="חדר שינה עם תקרת עץ ומיטה זוגית" loading="lazy"></a>
+    <a href="/demo/zimmer/img/kitchen-1600.webp" data-caption="המטבחון"><img src="/demo/zimmer/img/kitchen-560.webp" width="560" height="373" alt="מטבחון עם ארונות עץ וקומקום" loading="lazy"></a>
+    <a href="/demo/zimmer/img/firepit-1600.webp" data-caption="פינת המדורה"><img src="/demo/zimmer/img/firepit-960.webp" width="960" height="640" alt="מדורה עם כיסאות עץ וערסל, ובקתה מוארת מאחור" loading="lazy"></a>
+    <a href="/demo/zimmer/img/porch-1600.webp" data-caption="המרפסת, לפני השקיעה"><img src="/demo/zimmer/img/porch-560.webp" width="560" height="373" alt="מרפסת עם כיסאות נוח מול השדות" loading="lazy"></a>
+    <a href="/demo/zimmer/img/cabin-fig-1600.webp" data-caption="בקתת התאנה ביום"><img src="/demo/zimmer/img/cabin-fig-560.webp" width="560" height="373" alt="בקתת התאנה מעץ כהה ביום" loading="lazy"></a>
+   </div>
+   <p class="gal-note">התמונות באתר הן הדמיות תלת־ממד לדוגמה.</p>
+  </div>
+ </section>
+
+ <section class="area" id="area" aria-labelledby="area-t">
+  <div class="wrap">
+   <div class="sec-h glow-in"><p class="eyebrow">ביום</p><h2 id="area-t">ומה עושים בבוקר?</h2><p>העמק פתוח מכל הכיוונים. כרבע שעה נסיעה מעפולה.</p></div>
+   <div class="area-grid">
+    <article class="glow-in"><svg aria-hidden="true"><use href="#i-path"/></svg><h3>שבילים בין השדות</h3><p>שביל עפר שטוח יוצא מהשער. מתאים לטיול בוקר, לאופניים ולעגלת ילדים.</p></article>
+    <article class="glow-in"><svg aria-hidden="true"><use href="#i-drop"/></svg><h3>מעיינות</h3><p>בעמק ולמרגלות הגלבוע יש מעיינות ובריכות טבעיות. נשמח להמליץ לפי העונה.</p></article>
+    <article class="glow-in"><svg aria-hidden="true"><use href="#i-ridge"/></svg><h3>תצפיות</h3><p>דרכי נוף ותצפיות על העמק כולו, ובסוף החורף פריחה.</p></article>
+   </div>
+  </div>
+ </section>
+
+ <section class="reviews stars" aria-labelledby="rev-t">
+  <div class="wrap">
+   <div class="sec-h glow-in"><p class="eyebrow">אורחים כותבים</p><h2 id="rev-t">מה זוכרים מהערב</h2></div>
+   <div class="rev-grid">
+    <blockquote class="glow-in"><p>״ישבנו במרפסת עד מאוחר, עם תה והנורות החמות. בדיוק מה שהיינו צריכים.״</p><footer>זוג מירושלים, בקתת התאנה</footer></blockquote>
+    <blockquote class="glow-in"><p>״הג׳קוזי מול החלון, והשקט של הבוקר. כבר הזמנו שוב לאביב.״</p><footer>זוג מחיפה, בקתת הזית</footer></blockquote>
+    <blockquote class="glow-in"><p>״הילדים לא הפסיקו לטפס לגלריה. ויואב הכין להם מפה של השביל לשדות.״</p><footer>משפחה מראשון לציון, בקתת האלון</footer></blockquote>
+   </div>
+   <p class="rev-note">המלצות לדוגמה: האורחים והציטוטים בדויים, כמו העסק עצמו.</p>
+  </div>
+ </section>
+
+ <section class="faq" id="faq" aria-labelledby="faq-t">
+  <div class="wrap">
+   <div class="sec-h glow-in"><p class="eyebrow">שאלות</p><h2 id="faq-t">לפני שמגיעים</h2></div>
+   <div class="faq-list">
+    <details class="glow-in"><summary>מתי נכנסים ומתי יוצאים?</summary><p>כניסה מ־15:00, ויציאה עד 11:00. בשבת אפשר לבקש יציאה מאוחרת יותר, לפי מה שפנוי.</p></details>
+    <details class="glow-in"><summary>הג׳קוזי באמת פרטי?</summary><p>כן. לכל בקתה ג׳קוזי משלה: בזית ובאלון בפנים, ובתאנה בחוץ, במרפסת צד מוסתרת עם פרגולה.</p></details>
+    <details class="glow-in"><summary>איך משלמים?</summary><p>באתר שולחים בקשה בלבד. יואב מתקשר לאשר, ואת המקדמה משלמים בטלפון, בהעברה או באשראי. ביטול עד 7 ימים לפני ההגעה, בלי עלות.</p></details>
+    <details class="glow-in"><summary>אפשר להדליק מדורה בכל עונה?</summary><p>כשמותר ובטוח, כן. בימים חמים ויבשים במיוחד המדורה סגורה, ונודיע לכם מראש.</p></details>
+    <details class="glow-in"><summary>אפשר להגיע עם ילדים?</summary><p>כן, לבקתת האלון: גלריה עם שלוש מיטות ודשא גדול. הזית והתאנה לזוגות, ובתאנה אפשר להוסיף עריסה.</p></details>
+   </div>
+  </div>
+ </section>
+
+ <section class="contact" id="contact" aria-labelledby="contact-t">
+  <div class="wrap">
+   <div class="sec-h glow-in"><p class="eyebrow">צור קשר</p><h2 id="contact-t">יואב עונה עד 21:00</h2></div>
+   <div class="contact-grid">
+    <a class="glow-in" href="tel:0500000000"><svg aria-hidden="true"><use href="#i-phone"/></svg><small>טלפון</small><b dir="ltr">050-0000000</b></a>
+    <a class="glow-in" href="#contact" aria-label="וואטסאפ (בדוגמה הכפתור לא פותח שיחה)"><svg aria-hidden="true"><use href="#i-chat"/></svg><small>וואטסאפ</small><b>שולחים הודעה</b></a>
+    <a class="glow-in" href="mailto:stay@koretetz-example.co.il"><svg aria-hidden="true"><use href="#i-mail"/></svg><small>מייל</small><b dir="ltr" style="font-size:.92rem">stay@koretetz-example.co.il</b></a>
+    <div class="glow-in"><svg aria-hidden="true"><use href="#i-pin"/></svg><small>איפה</small><b>בקצה המושב, עמק יזרעאל</b></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer class="foot"><div class="wrap foot-in"><a class="brand" href="#main"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>קורת עץ</b><small>בקתות עץ בעמק</small></span></a><p>עסק דמיוני, לדוגמה בלבד. עיצוב ובנייה: YYG Web Design.</p></div></footer>
+
+<script>
+/* עיצוב 3: כותרת שנעשית קבועה אחרי הפתיחה, תפריט מלא בטלפון, והופעה רכה כמו אור שנדלק */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const top = document.getElementById('top'), hero = document.querySelector('.hero');
+  new IntersectionObserver(([e]) => top.classList.toggle('is-fixed', !e.isIntersecting), { rootMargin: '-120px 0px 0px 0px' }).observe(hero);
+  const btn = top.querySelector('.menu-btn'), nav = document.getElementById('main-nav');
+  const setMenu = (open) => { btn.setAttribute('aria-expanded', String(open)); nav.classList.toggle('is-open', open); document.documentElement.style.overflow = open ? 'hidden' : ''; };
+  btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); } });
+  matchMedia('(min-width: 1001px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }, { threshold: 0.1 });
+  document.querySelectorAll('.glow-in').forEach((el) => io.observe(el));
+  const bk = document.getElementById('book');
+  document.addEventListener('zimmer:book', () => { bk.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' }); const d = bk.querySelector('[data-z-cal] button[tabindex="0"]'); if (d) setTimeout(() => d.focus({ preventScroll: true }), reduce.matches ? 0 : 450); });
+  document.querySelectorAll('[data-z-book]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+})();
+</script>
+<script src="/demo/zimmer/zimmer.js"></script>
+</body>
+</html>

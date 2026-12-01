@@ -30,6 +30,10 @@ CARDS = [
  dict(slug='shop', price=8150,
       he=dict(kind='חנות אונליין', name='גרגר: תבלינים ותה', text='חנות עם עגלה שעובדת, משלוח חינם מעל 250 ₪ והזמנה לדוגמה. מסך ניהול להזמנות, למלאי ולתאריך הטחינה של כל מוצר.', admin='לניהול החנות'),
       en=dict(kind='Online store', name='Gargar: spices and tea', text="A store with a working cart, free shipping over ₪250 and an example order. An admin screen for orders, stock and each product's grinding date.", admin='The store admin')),
+ dict(slug='zimmer', price=6190,
+      he=dict(kind='אתר תדמית עם לוח זמינות', name='קורת עץ: בקתות בעמק', text='לוח תאריכים פנויים עם מחיר לכל לילה, ובקשת הזמנה ישירה בלי עמלות. מסך עדכון שבו הבעלים חוסם תאריכים ומשנה מחירים מהטלפון.', admin='למסך העדכון'),
+      en=dict(kind='Business website with an availability calendar', name='Koret Etz: cabins in the valley', text='A calendar of free nights with the price of each night, and a direct booking request with no commission. An update screen where the owner blocks dates and changes prices from his phone.', admin='The update screen')),
+
 ]
 
 def ready(c):

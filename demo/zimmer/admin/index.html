@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קורת עץ · מסך העדכון | אתר לדוגמה של YYG Web Design</title>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="מסך העדכון לדוגמה של קורת עץ (עסק דמיוני): בקשות הזמנה, לוח התפוסה של כל בקתה, מחירים, הודעה בראש האתר ובקתה סגורה לשיפוץ. כל שינוי מופיע מיד בגרסה הסופית.">
+<meta name="theme-color" content="#2E2117">
+<link rel="icon" href="/assets/img/yyg-icon-96.png" type="image/png">
+<link rel="preload" href="/demo/fonts/assistant-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+.demo-bar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:8px 16px;background:#151920;color:#E9EDF3;font:500 14px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;position:relative;z-index:100;border-bottom:3px solid #F2C95A}
+.demo-flag{flex:none;background:#F2C95A;color:#151920;font-weight:800;padding:3px 10px;border-radius:6px}
+.demo-say{flex:1 1 260px;color:#C9D1DD}
+.demo-bar nav{display:flex;flex-wrap:wrap;gap:4px}
+.demo-bar a{color:#E9EDF3;text-decoration:none;padding:6px 10px;border-radius:8px;min-height:32px;display:inline-flex;align-items:center}
+.demo-bar nav a[aria-current]{background:#F2C95A;color:#151920;font-weight:700}
+.demo-bar a:hover{background:rgba(255,255,255,.1)}.demo-bar nav a[aria-current]:hover{background:#F2C95A}
+.demo-bar a:focus-visible{outline:2px solid #F2C95A;outline-offset:2px}
+.demo-ribbon{position:fixed;top:42%;right:0;z-index:99;writing-mode:vertical-rl;background:#F2C95A;color:#151920;font:800 12px/1 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.04em;padding:12px 6px;border-radius:0 8px 8px 0;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
+.demo-home{position:fixed;left:16px;bottom:calc(16px + var(--lift,0px) + env(safe-area-inset-bottom,0px));z-index:98;display:inline-flex;align-items:center;gap:8px;padding:7px 16px 7px 8px;background:#151920;color:#fff;border:2px solid #F2C95A;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:700 15px/1.2 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-decoration:none}
+.demo-home img{width:30px;height:30px;flex:none}
+.demo-home:hover{background:#262D3A}
+.demo-home:focus-visible{outline:3px solid #F2C95A;outline-offset:3px}
+.demo-home-s{display:none}
+@media (max-width:560px){.demo-say{flex-basis:100%;font-size:13px}.demo-home-l{display:none}.demo-home-s{display:inline}.demo-home{left:12px;font-size:14px;padding:6px 14px 6px 7px}}
+@media print{.demo-ribbon,.demo-home{display:none}}
+
+@font-face{font-family:"Frank Ruhl Libre";font-style:normal;font-weight:700;font-display:swap;src:url(/demo/fonts/frank-ruhl-libre-700-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Frank Ruhl Libre";font-style:normal;font-weight:700;font-display:swap;src:url(/demo/fonts/frank-ruhl-libre-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Assistant";font-style:normal;font-weight:400;font-display:swap;src:url(/demo/fonts/assistant-400-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Assistant";font-style:normal;font-weight:400;font-display:swap;src:url(/demo/fonts/assistant-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Assistant";font-style:normal;font-weight:600;font-display:swap;src:url(/demo/fonts/assistant-600-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Assistant";font-style:normal;font-weight:600;font-display:swap;src:url(/demo/fonts/assistant-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Assistant";font-style:normal;font-weight:700;font-display:swap;src:url(/demo/fonts/assistant-700-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Assistant";font-style:normal;font-weight:700;font-display:swap;src:url(/demo/fonts/assistant-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* ---------- מסך העדכון: שקט וברור, בצבעים של האתר ---------- */
+:root{
+  --bg:#F5EFE5;--card:#FFFFFF;--paper:#FBF8F2;--line:#E2D7C6;--line-2:#CDBFA8;
+  --ink:#2E2117;--ink-2:#4A3627;--muted:#6E5A49;
+  --amber:#A8642F;--amber-d:#8E5124;--amber-l:#F3DDC4;--moss:#55603F;--moss-l:#E3E8D6;--rust:#9A3B23;--rust-l:#F6DED6;
+  --head:"Frank Ruhl Libre",Georgia,serif;--body:"Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.6 var(--body);overflow-x:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;line-height:1.2}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;right:16px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+.skip:focus{top:16px}
+.ico{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:36px;height:36px;color:var(--amber)}
+.brand b{display:block;font:700 1.3rem/1 var(--head)}
+.brand small{display:block;margin-top:3px;font-size:.86rem;color:var(--muted);font-weight:600}
+.who{display:flex;align-items:center;gap:12px;font-size:.92rem;color:var(--muted)}
+.who i{width:8px;height:8px;border-radius:50%;background:var(--moss)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;border:1.5px solid transparent;font:700 .98rem/1.1 var(--body);text-decoration:none;cursor:pointer;background:var(--card);color:var(--ink)}
+.btn svg{width:19px;height:19px}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000}
+.btn-amber{background:var(--amber-d);color:#fff}
+.btn-amber:hover{background:#7A4520}
+.btn-line{border-color:var(--line-2)}
+.btn-line:hover{border-color:var(--ink)}
+.btn-moss{background:var(--moss);color:#fff}
+.btn-danger{border-color:#E3B9AC;color:var(--rust)}
+.head{padding:28px 0 8px}
+.head h1{font:700 clamp(1.9rem,1.4rem + 2vw,2.6rem)/1.1 var(--head)}
+.head p{margin-top:6px;color:var(--muted)}
+.note{display:flex;gap:10px;margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--amber-l);color:#5A3510;font-size:.95rem}
+.note svg{width:22px;height:22px;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.tile{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.tile small{display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;font-size:.9rem}
+.tile small svg{width:18px;height:18px;color:var(--amber)}
+.tile b{display:block;margin-top:6px;font:700 1.9rem/1 var(--head)}
+.tile span{display:block;margin-top:4px;font-size:.88rem;color:var(--muted)}
+.tabs{display:flex;gap:6px;margin-top:22px;padding:5px;border-radius:14px;background:#EDE4D5;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 16px;border:0;border-radius:10px;background:transparent;cursor:pointer;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -2px rgba(46,33,23,.25)}
+.tabs .badge{min-width:22px;height:22px;padding:0 6px;display:inline-grid;place-items:center;border-radius:999px;background:var(--amber-d);color:#fff;font-size:.8rem}
+.tabs .badge[hidden]{display:none}
+.panel{margin-top:18px}
+.panel[hidden]{display:none}
+.panel-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px}
+.panel-h h2{font:700 1.5rem/1.2 var(--head)}
+.panel-h p{color:var(--muted);font-size:.95rem;margin-top:2px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#EDE4D5}
+.seg button{min-height:42px;padding:6px 14px;border:0;border-radius:9px;background:transparent;cursor:pointer;font-weight:700;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -2px rgba(46,33,23,.25)}
+/* בקשות */
+.reqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.req{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.req.is-new{border-color:#E2B88C;box-shadow:0 0 0 3px rgba(168,100,47,.1)}
+.req-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.req h3{font:700 1.2rem/1.25 var(--head)}
+.req .when{font-size:.86rem;color:var(--muted)}
+.pill{flex:none;padding:3px 10px;border-radius:999px;font-weight:700;font-size:.84rem;background:#EDE4D5;color:var(--ink-2)}
+.pill.new{background:var(--amber-l);color:#6B3A10}
+.pill.approved{background:var(--moss-l);color:#36401F}
+.pill.declined{background:var(--rust-l);color:#7A2A16}
+.req dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:.95rem}
+.req dt{color:var(--muted)}
+.req dd{margin:0;font-weight:600}
+.req dd a{color:var(--amber-d)}
+.req .notes{padding:8px 12px;border-radius:10px;background:var(--paper);font-size:.93rem;color:var(--ink-2)}
+.req .warn{font-size:.9rem;color:var(--rust);font-weight:700}
+.req-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.empty{padding:28px;border-radius:14px;border:1px dashed var(--line-2);text-align:center;color:var(--muted)}
+/* יומן */
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:14px;margin-top:14px;align-items:start}
+.cal{padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cal-h b{font:700 1.25rem/1 var(--head)}
+.cal-h div{display:flex;gap:6px}
+.cal-h button{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line-2);background:var(--card);cursor:pointer}
+.cal-h button svg{width:20px;height:20px}
+.cal-h button:disabled{opacity:.35;cursor:not-allowed}
+.grid{width:100%;margin-top:12px;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+.grid th{font-size:.82rem;color:var(--muted);font-weight:700;padding-bottom:4px}
+.grid th.wk{color:var(--amber-d)}
+.d{position:relative;width:100%;min-height:52px;display:grid;align-content:center;justify-items:center;gap:2px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.d small{font-size:.68rem;font-weight:600;color:var(--moss)}
+.d.wk{background:#FBF3E8}
+.d.booked{background:var(--ink);border-color:var(--ink);color:#fff}
+.d.booked small{color:#E8D9C4}
+.d.closed{background:repeating-linear-gradient(135deg,#F1E8DA 0 6px,#E7DCCB 6px 12px);color:var(--muted);cursor:not-allowed}
+.d.past{opacity:.4;cursor:not-allowed}
+.d.today{box-shadow:inset 0 0 0 2px var(--amber)}
+.d.pending::after{content:"";position:absolute;top:5px;inset-inline-end:5px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.d:not(.past):not(.closed):hover{border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.86rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line-2);background:var(--card);position:relative}
+.legend .lb{background:var(--ink);border-color:var(--ink)}
+.legend .lp::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--amber)}
+.side{display:grid;gap:12px}
+.box{padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.box h3{font:700 1.12rem/1.3 var(--head)}
+.box p{margin-top:6px;color:var(--muted);font-size:.93rem}
+.box .btn{margin-top:12px;width:100%}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted var(--line-2);font-size:.95rem}
+.stat:last-child{border-bottom:0}
+.stat b{font-weight:700}
+.toast{position:fixed;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;justify-content:center;pointer-events:none}
+.toast p{padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s}
+.toast p.show{opacity:1;transform:none}
+/* מחירים, הודעה וסגירה */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.c{padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.c-top{display:flex;align-items:center;gap:12px}
+.c-top img{width:64px;height:48px;object-fit:cover;border-radius:8px}
+.c h3{font:700 1.2rem/1.2 var(--head)}
+.c .kind{font-size:.86rem;color:var(--muted)}
+.fields{display:grid;gap:12px;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line-2);border-radius:10px;background:#fff}
+.field textarea{min-height:90px;resize:vertical}
+.field .hint{display:block;margin-top:4px;font-size:.84rem;color:var(--muted)}
+.money{position:relative}
+.money input{padding-inline-end:34px}
+.money span{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700}
+.saved{min-height:1.4em;font-size:.9rem;font-weight:700;color:var(--moss)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;cursor:pointer;font-weight:700}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch i{flex:none;position:relative;width:52px;height:30px;border-radius:999px;background:#D9CDB9;transition:background .2s}
+.switch i::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.switch input:checked+i{background:var(--moss)}
+.switch input:checked+i::after{transform:translateX(-22px)}
+.switch input:focus-visible+i{outline:3px solid var(--amber);outline-offset:2px}
+.c.is-closed{border-color:#E3B9AC;background:#FFFBF9}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--paper);cursor:pointer;font-size:.9rem;font-weight:600}
+.notice-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:12px;margin-top:14px;align-items:start}
+.preview{padding:14px 16px;border-radius:12px;background:#2E2117;color:#FBF1E3;font-size:.95rem}
+.preview small{display:block;margin-bottom:6px;color:#D8C7B1;font-weight:600}
+.preview[data-off] p{opacity:.45;text-decoration:line-through}
+.foot-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:34px 0 0;padding:20px 0 calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+@media (max-width:900px){
+  .tiles{grid-template-columns:1fr 1fr}
+  .reqs,.cards,.cal-wrap,.notice-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 14px}
+  .who span{display:none}
+  .top .btn{padding:8px 12px}
+  .tile{padding:12px 14px}
+  .tile b{font-size:1.6rem}
+  .cal{padding:12px 8px}
+  .grid{border-spacing:3px}
+  .d{min-height:50px;border-radius:8px}
+  .seg{width:100%}
+  .seg button{flex:1;padding:6px 8px}
+  .panel-h .seg{order:2}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="demo-bar" role="note" aria-label="אתר לדוגמה">
+ <strong class="demo-flag">אתר לדוגמה בלבד</strong>
+ <span class="demo-say">זה לא אתר של עסק אמיתי: העסק, הפרטים וההמלצות דמיוניים. מסך ניהול לדוגמה: מה שמשנים כאן נשמר רק בדפדפן שלכם, ומופיע בגרסה הסופית.</span>
+ <nav aria-label="עמודי הדוגמה"><a href="/demo/zimmer/design-1/">עיצוב 1</a><a href="/demo/zimmer/design-2/">עיצוב 2</a><a href="/demo/zimmer/design-3/">עיצוב 3</a><a href="/demo/zimmer/final/">הגרסה הסופית</a><a href="/demo/zimmer/admin/" aria-current="page">מסך העדכון</a></nav>
+ <a class="demo-back" href="/demo/zimmer/">לסיפור הפרויקט</a>
+</div>
+<div class="demo-ribbon" aria-hidden="true">אתר לדוגמה</div>
+<a class="demo-home" href="/"><img src="/assets/img/yyg-icon-96.png" width="30" height="30" alt=""><span class="demo-home-l">חזרה לאתר של YYG Web Design</span><span class="demo-home-s">חזרה ל־YYG Web Design</span></a>
+<script src="/demo/demo-home.js" defer></script>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <symbol id="mark" viewBox="0 0 46 46"><path fill="currentColor" fill-rule="evenodd" d="M23 4.12L21.65 2.94 19.15 5.79 20.12 6.65 1.15 23.34 3.65 26.19 23 9.18 42.35 26.19 44.85 23.34 25.88 6.65 26.85 5.79 24.35 2.94ZM9.4 24.16L9.4 38.76 12.5 38.76 12.5 30.96 33.5 30.96 33.5 38.76 36.6 38.76 36.6 24.16 23 12.26ZM12.5 25.66L23 16.56 33.5 25.66 33.5 29.36 27.4 29.36 27.38 28.93 27.32 28.51 27.21 28.09 27.07 27.68 26.88 27.29 26.66 26.92 26.4 26.57 26.11 26.25 25.79 25.96 25.44 25.7 25.07 25.48 24.68 25.3 24.28 25.15 23.86 25.05 23.43 24.98 23 24.96 22.57 24.98 22.14 25.05 21.72 25.15 21.32 25.3 20.93 25.48 20.56 25.7 20.21 25.96 19.89 26.25 19.6 26.57 19.34 26.92 19.12 27.29 18.93 27.68 18.79 28.09 18.68 28.51 18.62 28.93 18.6 29.36 12.5 29.36ZM1 43.06L45 43.06 45 40.76 1 40.76Z"/></symbol>
+ <symbol id="i-inbox" viewBox="0 0 24 24"><g class="ico"><path d="M4 13.5 6.5 5h11l2.5 8.5V19H4Z"/><path d="M4 13.5h4.5l1.2 2h4.6l1.2-2H20"/></g></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><g class="ico"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/></g></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><g class="ico"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+ <symbol id="i-coin" viewBox="0 0 24 24"><g class="ico"><circle cx="12" cy="12" r="8.5"/><path d="M9 9.5h4.5a2 2 0 0 1 0 4H10.5a2 2 0 0 0 0 4H15M12 7.5v2M12 17.5v-1"/></g></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><g class="ico"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><g class="ico"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></g></symbol>
+ <symbol id="i-ext" viewBox="0 0 24 24"><g class="ico"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><g class="ico"><path d="m5 12.5 4.5 4.5L19 7.5"/></g></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><g class="ico"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><g class="ico"><path d="M5 3.5h3.2l1.6 4.3-2.2 1.4a11 11 0 0 0 7.2 7.2l1.4-2.2 4.3 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5Z"/></g></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><g class="ico"><path d="m15 18-6-6 6-6"/></g></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><g class="ico"><path d="m9 18 6-6-6-6"/></g></symbol>
+</svg>
+
+<header class="top">
+ <div class="wrap top-in">
+  <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>קורת עץ</b><small>מסך העדכון</small></span></div>
+  <div class="who"><i aria-hidden="true"></i><span>מחובר: יואב (לדוגמה)</span><a class="btn btn-line" href="/demo/zimmer/final/" target="_blank" rel="noopener">לאתר<svg aria-hidden="true"><use href="#i-ext"/></svg><span class="sr"> (נפתח בלשונית חדשה)</span></a></div>
+ </div>
+</header>
+
+<main id="main" class="wrap">
+ <div class="head">
+  <h1 id="hello">שלום, יואב</h1>
+  <p>בקשות, לוח התפוסה, מחירים והודעה לאתר. כל שינוי מופיע באתר מיד, גם מהטלפון.</p>
+  <p class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><span><b>זה מסך לדוגמה:</b> כל אחד יכול לנסות כאן, והכול נשמר רק בדפדפן שלכם. פתחו את הגרסה הסופית בלשונית אחרת, חסמו לילה או שנו מחיר, ותראו את האתר מתעדכן. באתר אמיתי נכנסים עם סיסמה, וכל שינוי נשמר בשרת לכל האורחים.</span></p>
+ </div>
+
+ <section class="tiles" aria-label="תמונת מצב">
+  <div class="tile"><small><svg aria-hidden="true"><use href="#i-inbox"/></svg>בקשות חדשות</small><b id="t-new">0</b><span id="t-new-s">מחכות לשיחה</span></div>
+  <div class="tile"><small><svg aria-hidden="true"><use href="#i-moon"/></svg>הלילה</small><b id="t-tonight">0 מתוך 3</b><span>בקתות תפוסות</span></div>
+  <div class="tile"><small><svg aria-hidden="true"><use href="#i-cal"/></svg>סוף השבוע הקרוב</small><b id="t-weekend">0</b><span id="t-weekend-s">בקתות פנויות</span></div>
+  <div class="tile"><small><svg aria-hidden="true"><use href="#i-coin"/></svg>החודש</small><b id="t-month">0</b><span>לילות תפוסים בשלוש הבקתות</span></div>
+ </section>
+
+ <div class="tabs" role="tablist" aria-label="חלקי המסך">
+  <button role="tab" id="tab-req" aria-controls="p-req" aria-selected="true">בקשות <span class="badge" id="badge" hidden>0</span></button>
+  <button role="tab" id="tab-cal" aria-controls="p-cal" aria-selected="false" tabindex="-1">לוח התפוסה</button>
+  <button role="tab" id="tab-price" aria-controls="p-price" aria-selected="false" tabindex="-1">מחירים</button>
+  <button role="tab" id="tab-note" aria-controls="p-note" aria-selected="false" tabindex="-1">הודעה וסגירה</button>
+ </div>
+
+ <!-- בקשות הזמנה -->
+ <section class="panel" id="p-req" role="tabpanel" aria-labelledby="tab-req">
+  <div class="panel-h"><div><h2>בקשות הזמנה</h2><p>אחרי שיחה עם האורח לוחצים "אישרתי בטלפון", והלילות נחסמים בלוח ובאתר.</p></div>
+   <div class="seg" role="group" aria-label="סינון"><button type="button" data-filter="open" aria-pressed="true">מחכות</button><button type="button" data-filter="all" aria-pressed="false">כל הבקשות</button></div></div>
+  <div class="reqs" id="reqs"></div>
+ </section>
+
+ <!-- לוח התפוסה -->
+ <section class="panel" id="p-cal" role="tabpanel" aria-labelledby="tab-cal" hidden>
+  <div class="panel-h"><div><h2>לוח התפוסה</h2><p>נגיעה בלילה חוסמת אותו, ועוד נגיעה משחררת. מתאים גם להזמנה שהגיעה בטלפון.</p></div>
+   <div class="seg" role="group" aria-label="בחירת בקתה" id="cal-cabins"></div></div>
+  <div class="cal-wrap">
+   <div class="cal">
+    <div class="cal-h"><b id="cal-month"></b><div><button type="button" id="cal-prev" aria-label="החודש הקודם"><svg aria-hidden="true"><use href="#i-prev"/></svg></button><button type="button" id="cal-next" aria-label="החודש הבא"><svg aria-hidden="true"><use href="#i-next"/></svg></button></div></div>
+    <table class="grid" id="cal-grid"><caption class="sr" id="cal-cap"></caption></table>
+    <p class="legend" aria-hidden="true"><span><i></i>פנוי</span><span><i class="lb"></i>תפוס</span><span><i class="lp"></i>בקשה מחכה</span></p>
+   </div>
+   <div class="side">
+    <div class="box"><h3 id="cal-cabin-name"></h3><div id="cal-stats"></div></div>
+    <div class="box"><h3>קיצור דרך</h3><p>מישהו הזמין בטלפון את סוף השבוע הקרוב? חוסמים את ליל חמישי וליל שישי בלחיצה.</p><button class="btn btn-dark" type="button" id="block-weekend">לחסום את סוף השבוע הקרוב</button></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- מחירים -->
+ <section class="panel" id="p-price" role="tabpanel" aria-labelledby="tab-price" hidden>
+  <div class="panel-h"><div><h2>מחירים ללילה</h2><p>אמצע שבוע, סוף שבוע (ליל חמישי ושישי), ומינימום לילות בסוף שבוע.</p></div></div>
+  <div class="cards" id="prices"></div>
+ </section>
+
+ <!-- הודעה וסגירה לשיפוץ -->
+ <section class="panel" id="p-note" role="tabpanel" aria-labelledby="tab-note" hidden>
+  <div class="panel-h"><div><h2>הודעה בראש האתר</h2><p>שורה קצרה שמופיעה בפתיחה של האתר. אפשר לכבות אותה בלי למחוק.</p></div></div>
+  <div class="notice-grid">
+   <form class="box" id="notice-form">
+    <label class="switch"><span>להציג את ההודעה באתר</span><input type="checkbox" id="n-on"><i aria-hidden="true"></i></label>
+    <div class="field" style="margin-top:8px"><label for="n-text">נוסח ההודעה</label><textarea id="n-text" maxlength="220" rows="3"></textarea><span class="hint" id="n-count"></span></div>
+    <p style="margin-top:10px;font-weight:700;font-size:.9rem">פתיחות מוכנות</p>
+    <div class="chips" id="n-chips">
+     <button type="button">לפני החגים: כדאי להזמין מוקדם. סופי השבוע מתמלאים.</button>
+     <button type="button">נשארו לילות פנויים השבוע, באמצע השבוע.</button>
+     <button type="button">חדש: ארוחת בוקר כפרית לבקתה, בהזמנה מראש.</button>
+    </div>
+    <button class="btn btn-amber" type="submit" style="margin-top:14px;width:100%">לשמור את ההודעה</button>
+    <p class="saved" id="n-saved" role="status"></p>
+   </form>
+   <div class="preview" id="n-preview"><small>כך זה ייראה באתר</small><p id="n-prev-text"></p></div>
+  </div>
+  <div class="panel-h" style="margin-top:28px"><div><h2>בקתה סגורה לשיפוץ</h2><p>בקתה סגורה לא מופיעה לבחירה בלוח באתר, עד תאריך החזרה. בלי תאריך היא סגורה עד שפותחים.</p></div></div>
+  <div class="cards" id="closing"></div>
+ </section>
+
+ <div class="foot-acts"><p>מסך לדוגמה של YYG Web Design. קורת עץ היא עסק דמיוני.</p><button class="btn btn-danger" type="button" id="reset">איפוס הדוגמה</button></div>
+</main>
+<div class="toast" aria-live="polite"><p id="toast"></p></div>
+
+<script src="/demo/zimmer/zimmer.js"></script>
+<script>
+/* מסך העדכון של קורת עץ. כל הנתונים עוברים דרך window.Zimmer (zimmer.js), ולכן כל שינוי מופיע מיד באתר, גם בלשונית אחרת */
+(() => {
+  const Z = window.Zimmer, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const ico = (id) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('aria-hidden', 'true'); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#' + id); s.appendChild(u); return s; };
+  let tt = 0;
+  const toast = (t) => { const p = $('#toast'); p.textContent = t; p.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => p.classList.remove('show'), 2200); };
+  const saved = (ok) => { if (!ok && Z.error()) toast('הדפדפן לא שומר נתונים, אז השינוי לא יישמר אחרי רענון.'); };
+  const ago = (iso) => { const m = Math.round((Date.now() - new Date(iso)) / 60000); if (m < 2) return 'עכשיו'; if (m < 60) return `לפני ${m} דקות`; const h = Math.round(m / 60); if (h < 24) return h === 1 ? 'לפני שעה' : h === 2 ? 'לפני שעתיים' : `לפני ${h} שעות`; const d = Math.round(h / 24); return d === 1 ? 'אתמול' : `לפני ${d} ימים`; };
+
+  /* ---------- לשוניות ---------- */
+  const tabs = $$('[role="tab"]');
+  const show = (t, focus) => { for (const b of tabs) { const on = b === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; $('#' + b.getAttribute('aria-controls')).hidden = !on; } if (focus) t.focus(); try { sessionStorage.setItem('koret-admin-tab', t.id); } catch (e) { /* */ } };
+  tabs.forEach((b, i) => { b.addEventListener('click', () => show(b)); b.addEventListener('keydown', (e) => { const d = { ArrowLeft: 1, ArrowRight: -1, Home: -99, End: 99 }[e.key]; if (d == null) return; e.preventDefault(); const n = d === -99 ? 0 : d === 99 ? tabs.length - 1 : (i + d + tabs.length) % tabs.length; show(tabs[n], true); }); });
+  try { const k = sessionStorage.getItem('koret-admin-tab'); if (k && $('#' + k)) show($('#' + k)); } catch (e) { /* */ }
+
+  /* ---------- תמונת מצב ---------- */
+  function tiles() {
+    const st = Z.state(), t = Z.today(), open = st.requests.filter((r) => r.status === 'new');
+    $('#t-new').textContent = String(open.length); $('#t-new-s').textContent = open.length ? 'מחכות לשיחה' : 'אין בקשות שמחכות';
+    const b = $('#badge'); b.hidden = !open.length; b.textContent = String(open.length);
+    $('#t-tonight').textContent = `${Z.CABINS.filter((c) => Z.status(c.id, t) !== 'free').length} מתוך 3`;
+    let th = t; while (Z.dow(th) !== 4) th = Z.add(th, 1);
+    const free = Z.CABINS.filter((c) => Z.status(c.id, th) === 'free' && Z.status(c.id, Z.add(th, 1)) === 'free');
+    $('#t-weekend').textContent = String(free.length); $('#t-weekend-s').textContent = free.length ? `פנויות ב־${Z.fmt.range(th, Z.add(th, 2))}: ${free.map((c) => c.short).join(', ')}` : `מלא ב־${Z.fmt.range(th, Z.add(th, 2))}`;
+    const m = Z.monthOf(t); let n = 0; for (const c of Z.CABINS) for (let d = m + '-01'; Z.monthOf(d) === m; d = Z.add(d, 1)) if (Z.isBooked(c.id, d)) n++;
+    $('#t-month').textContent = String(n);
+  }
+
+  /* ---------- בקשות ---------- */
+  let filter = 'open';
+  $$('[data-filter]').forEach((b) => b.addEventListener('click', () => { filter = b.dataset.filter; $$('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); reqs(); }));
+  const ST = { new: ['חדשה', 'new'], approved: ['אושרה', 'approved'], declined: ['לא התאים', 'declined'] };
+  function reqs() {
+    const box = $('#reqs'), list = Z.state().requests.slice().reverse().filter((r) => filter === 'all' || r.status === 'new');
+    box.replaceChildren();
+    if (!list.length) { box.appendChild(el('p', 'empty', filter === 'all' ? 'עוד אין בקשות. שלחו בקשה מהגרסה הסופית, והיא תופיע כאן.' : 'אין בקשות שמחכות. בקשה חדשה מהאתר תופיע כאן מיד.')); return; }
+    for (const r of list) {
+      const c = Z.cabin(r.cabin), card = el('article', 'req' + (r.status === 'new' ? ' is-new' : ''));
+      const top = el('div', 'req-top'), tt = el('div');
+      tt.append(el('h3', null, `${r.name}, ${c.name}`), el('p', 'when', `${ago(r.at)} · ${r.id}`));
+      top.append(tt, el('span', 'pill ' + ST[r.status][1], ST[r.status][0]));
+      const dl = el('dl'); const row = (k, v) => { dl.append(el('dt', null, k)); const dd = el('dd'); if (v instanceof Node) dd.append(v); else dd.textContent = v; dl.append(dd); };
+      row('תאריכים', `${Z.fmt.day(r.in)} עד ${Z.fmt.day(r.out)}, ${Z.fmt.nights(r.nights)}`);
+      row('אורחים', r.guests === 1 ? 'אורח אחד' : `${r.guests} אורחים`);
+      row('מחיר', Z.fmt.nis(r.total));
+      const tel = el('a', null, r.phone); tel.href = 'tel:' + r.phone.replace(/\D/g, ''); tel.dir = 'ltr'; row('טלפון', tel);
+      if (r.email) row('מייל', r.email);
+      card.append(top, dl);
+      if (r.notes) card.append(el('p', 'notes', r.notes));
+      /* אזהרה: לילה בטווח כבר נתפס בינתיים */
+      if (r.status === 'new') { let clash = false; for (let i = 0; i < r.nights; i++) if (Z.status(r.cabin, Z.add(r.in, i)) !== 'free') clash = true; if (clash) card.append(el('p', 'warn', 'שימו לב: חלק מהלילות כבר תפוסים בלוח.')); }
+      const acts = el('div', 'req-acts');
+      const act = (label, cls, icon, fn) => { const b = el('button', 'btn ' + cls); b.type = 'button'; b.append(ico(icon), document.createTextNode(label)); b.addEventListener('click', fn); acts.append(b); };
+      if (r.status === 'new') {
+        act('אישרתי בטלפון', 'btn-moss', 'i-check', () => { saved(Z.setRequest(r.id, 'approved')); toast(`אושר. ${Z.fmt.nights(r.nights)} נחסמו בלוח של ${c.short}.`); });
+        act('לא מתאים', 'btn-line', 'i-x', () => { saved(Z.setRequest(r.id, 'declined')); toast('הבקשה סומנה "לא התאים".'); });
+        const call = el('a', 'btn btn-line'); call.href = tel.href; call.append(ico('i-phone'), document.createTextNode('להתקשר')); acts.append(call);
+      } else {
+        act(r.status === 'approved' ? 'ביטול האישור' : 'להחזיר לממתינות', 'btn-line', 'i-x', () => { saved(Z.setRequest(r.id, 'new')); toast(r.status === 'approved' ? 'האישור בוטל, והלילות שוחררו.' : 'הבקשה חזרה לממתינות.'); });
+      }
+      card.append(acts); box.append(card);
+    }
+  }
+
+  /* ---------- לוח התפוסה ---------- */
+  let calCabin = 'zayit', calMonth = Z.monthOf(Z.today());
+  const minM = Z.monthOf(Z.today()), maxM = Z.addMonths(minM, 11);
+  const seg = $('#cal-cabins');
+  for (const c of Z.CABINS) { const b = el('button', null, c.short); b.type = 'button'; b.dataset.cabin = c.id; b.setAttribute('aria-pressed', String(c.id === calCabin)); b.addEventListener('click', () => { calCabin = c.id; $$('button', seg).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); cal(); }); seg.append(b); }
+  $('#cal-prev').addEventListener('click', () => { if (calMonth > minM) { calMonth = Z.addMonths(calMonth, -1); cal(); } });
+  $('#cal-next').addEventListener('click', () => { if (calMonth < maxM) { calMonth = Z.addMonths(calMonth, 1); cal(); } });
+  const pendingNights = (id) => { const s = new Set(); for (const r of Z.state().requests) if (r.cabin === id && r.status === 'new') for (let i = 0; i < r.nights; i++) s.add(Z.add(r.in, i)); return s; };
+  let calFocus = null;
+  function cal() {
+    const g = $('#cal-grid'), first = calMonth + '-01', t = Z.today(), pend = pendingNights(calCabin), c = Z.cabin(calCabin);
+    $('#cal-month').textContent = Z.monthName(calMonth); $('#cal-cap').textContent = `לוח התפוסה של ${c.name}, ${Z.monthName(calMonth)}`;
+    $('#cal-prev').disabled = calMonth <= minM; $('#cal-next').disabled = calMonth >= maxM;
+    const had = g.contains(document.activeElement) ? document.activeElement.dataset.d : null;
+    $$('thead,tbody', g).forEach((x) => x.remove());
+    const th = el('thead'), hr = el('tr'); Z.DAYS.forEach((d, i) => { const h = el('th', i === 4 || i === 5 ? 'wk' : '', d); h.scope = 'col'; h.abbr = Z.DAYS_LONG[i]; hr.append(h); }); th.append(hr); g.append(th);
+    const tb = el('tbody'); let d = Z.add(first, -Z.dow(first)), tr = null;
+    for (let i = 0; i < 42; i++, d = Z.add(d, 1)) {
+      if (i % 7 === 0) { if (i >= 35 && Z.monthOf(d) !== calMonth) break; tr = el('tr'); tb.append(tr); }
+      const td = el('td');
+      if (Z.monthOf(d) === calMonth) {
+        const s = Z.status(calCabin, d), b = el('button', 'd'); b.type = 'button'; b.dataset.d = d;
+        if (Z.weekendNight(d)) b.classList.add('wk'); if (d === t) b.classList.add('today'); b.classList.add(s);
+        if (pend.has(d) && s === 'free') b.classList.add('pending');
+        b.append(el('span', null, String(Z.parse(d).getDate())), el('small', null, s === 'booked' ? 'תפוס' : s === 'closed' ? 'סגור' : s === 'past' ? '' : Z.fmt.nis(Z.price(calCabin, d)).replace(' ₪', '')));
+        b.setAttribute('aria-label', `${Z.fmt.long(d)}: ${{ booked: 'תפוס', free: 'פנוי', closed: 'סגור לשיפוץ', past: 'עבר' }[s]}${pend.has(d) && s === 'free' ? ', יש בקשה שמחכה' : ''}. ${s === 'free' ? 'לחיצה חוסמת' : s === 'booked' ? 'לחיצה משחררת' : ''}`);
+        b.setAttribute('aria-pressed', String(s === 'booked'));
+        if (s === 'past' || s === 'closed') b.setAttribute('aria-disabled', 'true');
+        td.append(b);
+      }
+      tr.append(td);
+    }
+    g.append(tb);
+    const f = had && g.querySelector(`[data-d="${had}"]`); if (f) f.focus();
+    /* סיכום לבקתה בחודש הזה */
+    $('#cal-cabin-name').textContent = `${c.name}, ${Z.monthName(calMonth)}`;
+    let bk = 0, fr = 0, inc = 0; for (let x = first; Z.monthOf(x) === calMonth; x = Z.add(x, 1)) { if (x < t) continue; const s = Z.status(calCabin, x); if (s === 'booked') { bk++; inc += Z.price(calCabin, x); } else if (s === 'free') fr++; }
+    const stats = $('#cal-stats'); stats.replaceChildren();
+    for (const [k, v] of [['לילות תפוסים מהיום', String(bk)], ['לילות פנויים מהיום', String(fr)], ['הכנסה צפויה מהלילות התפוסים', Z.fmt.nis(inc)], ['סוף השבוע הפנוי הבא', Z.cabinStatus(calCabin).replace('סוף השבוע הפנוי הבא: ', '')]]) { const p = el('p', 'stat'); p.append(el('span', null, k), el('b', null, v)); stats.append(p); }
+  }
+  $('#cal-grid').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-d]'); if (!b || b.getAttribute('aria-disabled') === 'true') return;
+    const d = b.dataset.d, was = Z.isBooked(calCabin, d);
+    saved(Z.setNight(calCabin, d, !was));
+    toast(`${Z.fmt.day(d)} ${was ? 'שוחרר' : 'נחסם'} ב${Z.cabin(calCabin).short}`);
+  });
+  $('#block-weekend').addEventListener('click', () => {
+    let th = Z.today(); while (Z.dow(th) !== 4) th = Z.add(th, 1);
+    Z.setNight(calCabin, th, true); saved(Z.setNight(calCabin, Z.add(th, 1), true));
+    calMonth = Z.monthOf(th); toast(`${Z.fmt.range(th, Z.add(th, 2))} נחסם ב${Z.cabin(calCabin).short}`);
+  });
+
+  /* ---------- מחירים ---------- */
+  function prices() {
+    const box = $('#prices'); if (box.contains(document.activeElement)) return;
+    box.replaceChildren();
+    for (const c of Z.cabins()) {
+      const f = el('form', 'c'); f.noValidate = true;
+      const top = el('div', 'c-top'), img = el('img'); img.src = `/demo/zimmer/img/${c.img}-560.webp`; img.alt = ''; img.width = 64; img.height = 48;
+      const tx = el('div'); tx.append(el('h3', null, c.name), el('p', 'kind', `${c.kind}, ${c.guests === 2 ? 'עד 2 אורחים' : `עד ${c.guests} אורחים`}`)); top.append(img, tx); f.append(top);
+      const fs = el('div', 'fields'), two = el('div', 'two');
+      const money = (name, label, v) => { const w = el('div', 'field'), l = el('label', null, label), m = el('div', 'money'), i = el('input'), s = el('span', null, '₪'); i.type = 'number'; i.inputMode = 'numeric'; i.min = '0'; i.max = '20000'; i.step = '10'; i.name = name; i.value = String(v); i.id = `${c.id}-${name}`; l.htmlFor = i.id; m.append(i, s); w.append(l, m); return w; };
+      two.append(money('weekday', 'אמצע שבוע', c.weekday), money('weekend', 'סוף שבוע', c.weekend));
+      const mw = el('div', 'field'), ml = el('label', null, 'מינימום לילות בסוף שבוע'), sel = el('select'); sel.name = 'min'; sel.id = `${c.id}-min`; ml.htmlFor = sel.id;
+      for (let i = 1; i <= 4; i++) { const o = el('option', null, i === 1 ? 'לילה אחד' : `${i} לילות`); o.value = String(i); if (i === c.min) o.selected = true; sel.append(o); }
+      mw.append(ml, sel);
+      const btn = el('button', 'btn btn-dark', 'לשמור'); btn.type = 'submit';
+      const ok = el('p', 'saved'); ok.setAttribute('role', 'status');
+      fs.append(two, mw, btn, ok); f.append(fs);
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const wd = Math.round(Number(f.elements.weekday.value)), we = Math.round(Number(f.elements.weekend.value));
+        for (const i of [f.elements.weekday, f.elements.weekend]) i.removeAttribute('aria-invalid');
+        if (!(wd > 0)) { f.elements.weekday.setAttribute('aria-invalid', 'true'); f.elements.weekday.focus(); ok.style.color = 'var(--rust)'; ok.textContent = 'מחיר לא תקין.'; return; }
+        if (!(we > 0)) { f.elements.weekend.setAttribute('aria-invalid', 'true'); f.elements.weekend.focus(); ok.style.color = 'var(--rust)'; ok.textContent = 'מחיר לא תקין.'; return; }
+        ok.style.color = '';
+        saved(Z.setCabin(c.id, { weekday: wd, weekend: we, min: Number(sel.value) }));
+        ok.textContent = `נשמר. באתר: ${Z.fmt.nis(wd)} באמצע שבוע, ${Z.fmt.nis(we)} בסוף שבוע.`;
+        toast(`המחירים של ${c.short} עודכנו באתר`);
+      });
+      box.append(f);
+    }
+  }
+
+  /* ---------- הודעה וסגירה ---------- */
+  const nOn = $('#n-on'), nText = $('#n-text');
+  const nPrev = () => { $('#n-prev-text').textContent = nText.value.trim() || 'אין הודעה'; $('#n-preview').toggleAttribute('data-off', !nOn.checked || !nText.value.trim()); $('#n-count').textContent = `${nText.value.length} מתוך 220 תווים`; };
+  const nLoad = () => { const n = Z.state().notice; if (document.activeElement !== nText) nText.value = n.text; nOn.checked = n.on; nPrev(); };
+  nText.addEventListener('input', nPrev); nOn.addEventListener('change', nPrev);
+  $$('#n-chips button').forEach((b) => b.addEventListener('click', () => { nText.value = b.textContent; nOn.checked = true; nPrev(); nText.focus(); }));
+  $('#notice-form').addEventListener('submit', (e) => { e.preventDefault(); saved(Z.setNotice(nOn.checked, nText.value.trim())); $('#n-saved').textContent = nOn.checked && nText.value.trim() ? 'נשמר. ההודעה מופיעה באתר.' : 'נשמר. ההודעה מוסתרת באתר.'; toast('ההודעה עודכנה'); });
+  function closing() {
+    const box = $('#closing'); if (box.contains(document.activeElement) && document.activeElement.type !== 'checkbox') return;
+    box.replaceChildren();
+    for (const c of Z.cabins()) {
+      const f = el('form', 'c' + (c.closed ? ' is-closed' : '')); f.noValidate = true;
+      f.append(el('h3', null, c.name));
+      const sw = el('label', 'switch'), cb = el('input'); cb.type = 'checkbox'; cb.checked = c.closed; sw.append(el('span', null, 'סגורה לשיפוץ'), cb, el('i')); sw.lastChild.setAttribute('aria-hidden', 'true');
+      const fs = el('div', 'fields');
+      const u = el('div', 'field'), ul = el('label', null, 'עד תאריך (לא חובה)'), ui = el('input'); ui.type = 'date'; ui.value = c.until; ui.min = Z.today(); ui.id = `${c.id}-until`; ul.htmlFor = ui.id; u.append(ul, ui);
+      const nt = el('div', 'field'), nl = el('label', null, 'מה כתוב באתר'), ni = el('input'); ni.value = c.note; ni.placeholder = 'סגורה לשיפוץ'; ni.maxLength = 120; ni.id = `${c.id}-note`; nl.htmlFor = ni.id; nt.append(nl, ni);
+      const btn = el('button', 'btn btn-dark', 'לשמור'); btn.type = 'submit';
+      const ok = el('p', 'saved'); ok.setAttribute('role', 'status');
+      fs.append(sw, u, nt, btn, ok); f.append(fs);
+      f.addEventListener('submit', (e) => { e.preventDefault(); saved(Z.setCabin(c.id, { closed: cb.checked, until: ui.value, note: ni.value.trim() })); f.classList.toggle('is-closed', cb.checked); ok.textContent = cb.checked ? `נשמר. באתר: ${Z.cabinStatus(c.id)}.` : 'נשמר. הבקתה פתוחה להזמנות.'; toast(cb.checked ? `${c.short} סגורה באתר${ui.value ? ` עד ${Z.fmt.dm(ui.value)}` : ''}` : `${c.short} פתוחה שוב באתר`); });
+      box.append(f);
+    }
+  }
+
+  $('#reset').addEventListener('click', () => { if (!confirm('לאפס את הדוגמה? כל השינויים והבקשות שנשלחו יימחקו מהדפדפן הזה.')) return; Z.reset(); toast('הדוגמה אופסה'); });
+  const h = new Date().getHours(); $('#hello').textContent = `${h >= 5 && h < 12 ? 'בוקר טוב' : h < 17 && h >= 12 ? 'צהריים טובים' : 'ערב טוב'}, יואב`;
+  const all = () => { tiles(); reqs(); cal(); prices(); closing(); nLoad(); };
+  document.addEventListener('zimmer:change', all);
+  all();
+})();
+</script>
+</body>
+</html>
