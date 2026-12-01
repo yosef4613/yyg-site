@@ -772,10 +772,31 @@ const Planner = (() => {
    אחרי השליחה הלקוח מקבל מיד מייל אישי עם קישור לשאלון, ואת הטלפון שלי רק אחרי שאישר את המייל */
 const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const qLink = (d) => (EN ? '/en/questionnaire/?' : '/questionnaire/?') + new URLSearchParams({ name: d.name, email: d.email, phone: d.phone || '', business: d.business || '' }).toString();
-const sentMsg = (status, d) => {
-  status.textContent = T(`תודה, ${d.name}. שלחתי לכם עכשיו מייל עם הצעד הבא: שאלון קצר, ואחריו הצעת מחיר מסודרת. `, `Thank you, ${d.name}. I just emailed you the next step: a short questionnaire, then a formal quote. `);
+const sentMsg = (status, d, kind) => {
+  status.textContent = kind === 'callback'
+    ? T(`תודה, ${d.name}. קיבלתי את הפרטים ואחזור אליכם בהקדם. בינתיים שלחתי לכם מייל, ואם תרצו כבר הערכת מחיר: `, `Thank you, ${d.name}. I got your details and will get back to you soon. Meanwhile I've emailed you, and if you'd like a price estimate now: `)
+    : T(`תודה, ${d.name}. שלחתי לכם עכשיו מייל עם הצעד הבא: שאלון קצר, ואחריו הצעת מחיר מסודרת. `, `Thank you, ${d.name}. I just emailed you the next step: a short questionnaire, then a formal quote. `);
   status.append(Object.assign(document.createElement('a'), { className: 'text-link', href: qLink(d), textContent: T('אפשר גם להתחיל את השאלון כבר עכשיו', 'You can also start the questionnaire right now') }));
 };
+/* ===== פתיחה: "השאירו פרטים ואחזור אליכם" פותח טופס קצר במקום (בלי JS הקישור מוביל לטופס הפנייה) ===== */
+(() => {
+  const link = document.querySelector('.hero-ql-btn');
+  const form = link && document.getElementById(link.getAttribute('aria-controls'));
+  if (!form) return;
+  link.setAttribute('role', 'button');
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const open = form.hidden;
+    form.hidden = !open;
+    link.setAttribute('aria-expanded', String(open));
+    if (open) {
+      form.elements.name.focus({ preventScroll: true });
+      const r = form.getBoundingClientRect();
+      if (r.bottom > innerHeight) form.scrollIntoView({ block: 'nearest', behavior: document.documentElement.classList.contains('motion-off') ? 'auto' : 'smooth' });
+    }
+  });
+})();
+
 (() => {
   document.querySelectorAll('form.quick-lead').forEach((form) => {
     const status = form.querySelector('.ql-status');
@@ -820,7 +841,7 @@ const sentMsg = (status, d) => {
         form.reset();
         form.classList.add('is-sent');
         status.className = 'ql-status is-ok';
-        sentMsg(status, data);
+        sentMsg(status, data, form.dataset.msg);
         countHit('lead');
       } catch (err) {
         status.textContent = '';

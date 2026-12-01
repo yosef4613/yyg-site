@@ -43,7 +43,7 @@ In three steps. You pay 30% to start, and I prepare 3 complete designs of your w
 
 ### How many designs and revisions are included?
 
-Every package includes 3 design directions and 3 revision rounds: two during the design stage and one after the site is built. Most designers who publish what's included offer one sketch and 2 revision rounds. An extra round is ₪250.
+Every package except the basic landing page includes 3 design directions and 3 revision rounds: two during the design stage and one after the site is built. You get the 3 designs after the first payment, 30%, and before the build starts. The basic landing page (₪1,490) has one design and one revision round. Most designers who publish what's included offer one sketch and 2 revision rounds. An extra round is ₪250.
 
 ### What isn't included in the price?
 

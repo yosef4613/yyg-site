@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(location.protocol==="http:"&&location.hostname==="yygweb.com")location.replace("https://yygweb.com"+location.pathname+location.search+location.hash)</script>
+<title>Case study: a boutique catering site, 3x faster on phones | YYG Web Design</title>
+<meta name="description" content="How the HaKef SheBaAfiya site was built: a blueprint, six complete designs to choose from, a catalog and a bar planner. On a weak phone connection the live site loads in 2.9 seconds instead of 8.5.">
+<link rel="canonical" href="https://yygweb.com/en/work/hakef.html">
+<link rel="alternate" hreflang="he" href="https://yygweb.com/work/hakef.html">
+<link rel="alternate" hreflang="en" href="https://yygweb.com/en/work/hakef.html">
+<link rel="alternate" hreflang="x-default" href="https://yygweb.com/work/hakef.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://yygweb.com/en/work/hakef.html">
+<meta property="og:title" content="HaKef SheBaAfiya: from blueprint to a site three times faster">
+<meta property="og:description" content="How the HaKef SheBaAfiya site was built: a blueprint, six complete designs to choose from, a catalog and a bar planner. On a weak phone connection the live site loads in 2.9 seconds instead of 8.5.">
+<meta property="og:image" content="https://yygweb.com/assets/img/hk-site-1200.webp">
+<meta name="theme-color" content="#151920">
+<link rel="icon" href="/assets/img/yyg-icon-96.png" type="image/png">
+<link rel="preload" href="/assets/fonts/karantina-700-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=60">
+<style>
+ .g-top{border-bottom:1px solid var(--line);background:var(--base)}
+ .g-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+ .g-top img{height:48px;width:auto;max-width:none} .g-top .wrap>a:first-child{flex-shrink:0}
+ .g-top nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+ .g-main{padding:clamp(36px,6vw,72px) 0 clamp(56px,8vw,104px)}
+ .g-main .wrap{max-width:780px}
+ .g-crumb{font-size:.92rem;color:var(--muted)}
+ .g-crumb a{color:var(--muted)}
+ .g-main h1{margin-top:12px;font-family:var(--display);font-weight:700;font-size:clamp(2.3rem,1.6rem + 2.6vw,3.6rem);line-height:1}
+ .g-lead{margin-top:16px;font-size:var(--step-1);color:#D7DDE6}
+ .g-meta{margin-top:10px;font-size:.92rem;color:var(--muted)}
+ .g-main h2{margin-top:40px;font-size:var(--step-2);line-height:1.25}
+ .g-main h3{margin-top:24px;font-size:var(--step-1)}
+ .g-main p,.g-main li{margin-top:12px;color:#C9D1DD;line-height:1.75}
+ .g-main ul,.g-main ol{padding-inline-start:24px}
+ .g-main ul{list-style:disc}
+ .g-main ol{list-style:decimal}
+ .g-main b{color:#fff}
+ .g-table{width:100%;margin-top:16px;border-collapse:collapse;font-size:.98rem}
+ .g-table th,.g-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+ .g-table th{color:#fff;background:var(--panel)}
+ .g-scroll{overflow-x:auto}
+ .g-table td:nth-child(2){white-space:nowrap}
+ .g-cta{margin-top:36px;padding:clamp(20px,3vw,28px);border:1px solid var(--line-2);border-radius:16px;background:var(--panel)}
+ .g-cta h2{margin-top:0}
+ .g-cta .btn{margin-top:16px}
+ .g-main details{margin-top:4px}
+ .g-rel{margin-top:40px}
+ .g-rel ul{list-style:none;padding:0}
+ .g-cards{display:grid;gap:14px;margin-top:24px}
+ .g-card{display:block;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--text)}
+ .g-card:hover{border-color:var(--gold)}
+ .g-card b{display:block;font-size:var(--step-1)}
+ .g-card span{display:block;margin-top:6px;color:var(--muted)}
+</style>
+<style>
+ .cs .wrap{max-width:980px}
+ .cs-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+ .cs-facts div{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+ .cs-facts dt{font-size:.86rem;color:var(--muted)}
+ .cs-facts dd{margin:4px 0 0;color:#fff;font-weight:700;line-height:1.4}
+ .cs-media{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:22px;align-items:end;margin-top:28px}
+ .cs-media figure{margin:0}
+ .cs-media img{display:block;width:100%;height:auto}
+ .cs-desk img{border-radius:12px;border:1px solid var(--line-2);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+ .cs-phone>div{border:7px solid #0b0d11;border-radius:28px;overflow:hidden;background:#0b0d11;box-shadow:0 0 0 1px var(--line-2),0 26px 44px -18px rgba(0,0,0,.9)}
+ .cs-media figcaption{margin-top:8px;font-size:.86rem;color:var(--muted);text-align:center}
+ .cs-needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none!important;padding:0!important}
+ .cs-needs li{margin:0;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(96,165,250,.07),rgba(167,139,250,.05))}
+ .cs-steps{list-style:none!important;padding:0!important;counter-reset:cs}
+ .cs-steps li{position:relative;padding-inline-start:52px;counter-increment:cs}
+ .cs-steps li::before{content:counter(cs);position:absolute;inset-inline-start:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#0b0d11;background:linear-gradient(135deg,var(--c-sky),var(--c-violet))}
+ .cs-dirs{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:10px;list-style:none!important;padding:0!important;margin-top:18px}
+ .cs-dirs li{margin:0;text-align:center;font-size:.88rem;color:var(--muted)}
+ .cs-dirs img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-bottom:6px;transition:transform .3s}
+ .cs-dirs li:hover img{transform:translateY(-4px)}
+ .cs-bp{margin:22px 0 0}
+ .cs-bp img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line-2)}
+ .cs-bp figcaption{margin-top:8px;font-size:.86rem;color:var(--muted)}
+ .cs-stat{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:20px;padding:22px clamp(18px,3vw,28px);border-radius:16px;border:1px solid var(--line-2);background:radial-gradient(120% 140% at 100% 0,rgba(52,211,153,.12),transparent 60%),var(--panel)}
+ .cs-stat div{display:grid}
+ .cs-stat span{font-size:.9rem;color:var(--muted)}
+ .cs-stat b{font-family:var(--display);font-size:clamp(2.8rem,2rem + 3vw,4.2rem);line-height:1;color:#8C96A6}
+ .cs-stat .is-new b{color:var(--c-mint)}
+ .cs-stat i{font-style:normal;font-size:1.6rem;color:var(--muted)}
+ .cs-stat p{margin:0;flex:1 1 220px;color:#fff;font-weight:700}
+ .cs-method{font-size:.88rem;color:var(--muted)!important}
+ .cs-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:22px}
+ .cs-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+ .cs-card{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);color:var(--text);text-decoration:none;transition:border-color .25s,transform .25s}
+ .cs-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+ .cs-card img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+ .cs-card div{padding:16px 18px 18px}
+ .cs-card b{display:block;font-size:var(--step-1);color:#fff}
+ .cs-card span{display:block;margin-top:6px;color:var(--muted);line-height:1.6}
+ .cs-card em{display:inline-block;margin-top:10px;font-style:normal;color:var(--gold);font-weight:700}
+ @media (max-width:720px){
+  .cs-media{grid-template-columns:1fr}
+  .cs-phone{width:62%;margin:0 auto}
+  .cs-needs,.cs-cards{grid-template-columns:1fr}
+  .cs-dirs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ }
+ html.motion-off .cs-dirs img,html.motion-off .cs-card{transition:none}
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"YYG Web Design","item":"https://yygweb.com/en/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://yygweb.com/en/work/"},{"@type":"ListItem","position":3,"name":"HaKef SheBaAfiya","item":"https://yygweb.com/en/work/hakef.html"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="g-top">
+ <div class="wrap">
+  <a href="/en/"><img src="/assets/img/yyg-logo-160.webp" width="160" height="122" alt="YYG Web Design, to the home page"></a>
+  <nav aria-label="Navigation">
+   <a class="text-link" href="/en/work/">Work</a>
+   <a class="text-link" href="/en/services/">Services</a>
+   <a class="text-link" href="/en/#plan">Price calculator</a>
+   <a class="text-link" href="/en/#contact">Contact</a>
+   <a class="text-link" href="/work/hakef.html" hreflang="he" lang="he">עברית</a>
+  </nav>
+ </div>
+</header>
+<main id="main" class="g-main cs">
+ <div class="wrap">
+  <p class="g-crumb"><a href="/en/">YYG Web Design</a> › <a href="/en/work/">Work</a></p>
+  <h1>HaKef SheBaAfiya: from blueprint to a site three times faster</h1>
+  <p class="g-lead">Boutique catering and petit-four bars in and around Jerusalem. I built them a new site to replace the old one: elegant, fast on the phone, with a bar planner that sends the business organized requests.</p>
+<dl class="cs-facts"><div><dt>Client</dt><dd>HaKef SheBaAfiya</dd></div><div><dt>Field</dt><dd>Boutique catering and petit-four bars, Jerusalem area</dd></div><div><dt>What I built</dt><dd>A new site to replace the previous one</dd></div><div><dt>Live at</dt><dd><a class="text-link" href="https://hakef.com/" target="_blank" rel="noopener">hakef.com<span class="sr"> (opens in a new window)</span></a></dd></div></dl>
+<div class="cs-media">
+ <figure class="cs-desk"><img src="/assets/img/hk-site-1200.webp" srcset="/assets/img/hk-site-720.webp 720w, /assets/img/hk-site-1200.webp 1200w" sizes="(min-width: 1000px) 720px, 92vw" width="1200" height="750" alt="The hakef.com home page on a computer, as it is live"><figcaption>On a computer</figcaption></figure>
+ <figure class="cs-phone"><div><img src="/assets/img/hk-live-m-390.webp" srcset="/assets/img/hk-live-m-390.webp 390w, /assets/img/hk-live-m-780.webp 780w" sizes="(max-width: 720px) 62vw, 206px" width="390" height="844" alt="The hakef.com home page on a phone: logo, headline and the bar-planner button"></div><figcaption>On a phone</figcaption></figure>
+</div>
+<h2>What the site needed to do</h2>
+<ul class="cs-needs">
+<li><b>Load fast on a phone.</b> With weak reception, the previous site took 8.5 seconds to open.</li>
+<li><b>Keep the Google ranking</b> the previous site had already earned.</li>
+<li><b>Bring in organized event requests</b>, with every detail the business needs to give a price.</li>
+<li><b>Let the owner add recipes herself</b>, without waiting for a designer.</li>
+</ul>
+<h2>How we worked</h2>
+<ol class="cs-steps">
+<li><b>Blueprint.</b> Before any colors or photos, I drew the home page: what the customer sees first, where the button goes, and what tells them they've come to the right place. Every line answers one question.</li>
+<li><b>Six complete designs.</b> On that one blueprint I created six complete designs with the real content. The owner scrolled through them on her phone, like a real site, and chose.</li>
+<li><b>Build.</b> The chosen direction became a light, fast site, with the same page addresses as the previous one.</li>
+</ol>
+<figure class="cs-bp"><img src="/assets/img/hk-bp-1200.webp" srcset="/assets/img/hk-bp-720.webp 720w, /assets/img/hk-bp-1200.webp 1200w" sizes="(min-width: 1000px) 920px, 92vw" width="1200" height="750" alt="Home page blueprint: placement of the headline, the button, the photo and the trust bar, with designer&#x27;s notes" loading="lazy"><figcaption>The home page blueprint, before choosing colors</figcaption></figure>
+<ul class="cs-dirs" style="--n:4" aria-label="Four of the six designs I made"><li><img src="/assets/img/hk-noir-360.webp" width="360" height="225" alt="" loading="lazy">Noir</li><li><img src="/assets/img/hk-royal-360.webp" width="360" height="225" alt="" loading="lazy">Royal</li><li><img src="/assets/img/hk-ivory-360.webp" width="360" height="225" alt="" loading="lazy">Atelier</li><li><img src="/assets/img/hk-rose-360.webp" width="360" height="225" alt="" loading="lazy">Rose</li></ul>
+<p>Four of the six designs. Same content, same blueprint, a different mood in each. <a class="text-link" href="https://yosef4613.github.io/hakef-boutique/" target="_blank" rel="noopener">See all the design directions<span class="sr"> (opens in a new window)</span></a></p>
+<h2>The result</h2>
+<div class="cs-stat"><div><span>Previous site</span><b>8.5</b><span>seconds</span></div><i aria-hidden="true">→</i><div class="is-new"><span>Live site</span><b>2.9</b><span>seconds</span></div><p>Three times faster, on a phone with weak reception.</p></div>
+<p class="cs-method">How it was measured: slow 4G and a 4x CPU slowdown, timed until the main content on screen was ready. The previous site was measured before the switch, and the live site at hakef.com in November 2026. Median of 3 runs.</p>
+<ul>
+<li>A product catalog organized by category</li>
+<li>A dessert-bar planner that sends the business a clear, complete request</li>
+<li>A recipe template the owner fills in herself, while the site handles the design</li>
+<li>The same page addresses as the previous site, to protect its Google ranking</li>
+</ul>
+<figure class="quote"><blockquote><p>The site came out perfect: elegant, fast on the phone and a pleasure to use. The bar planner sends me organized requests, and I add recipes myself in a ready template that lays everything out. Highly recommended.</p></blockquote><figcaption><b>Racheli</b>, HaKef SheBaAfiya (translated from Hebrew)</figcaption></figure>
+<p class="cs-links"><a class="btn btn-line" href="https://hakef.com/" target="_blank" rel="noopener">Visit the live site: hakef.com<span class="sr"> (opens in a new window)</span></a></p>
+<aside class="g-rel" aria-labelledby="rel-t"><h2 id="rel-t">More work and services</h2><ul><li><a class="text-link" href="/en/work/pirchei-shomayim.html">Pirchei Shomayim Boys' Choir</a></li><li><a class="text-link" href="/en/services/catering.html">Websites for catering and food businesses</a></li><li><a class="text-link" href="/en/demo/">5 example projects, from questionnaire to final version</a></li></ul></aside>
+  <section class="g-cta" aria-labelledby="cta-t">
+   <h2 id="cta-t">Want a site like this for your business?</h2>
+   <p>The project questionnaire takes about 10 minutes, and at the end you see a price estimate based on your answers. The formal quote arrives by email within one business day.</p>
+   <a class="btn btn-gold" href="/en/questionnaire/" data-q="src=case">Get a quote: the questionnaire</a>
+   <p style="margin-top:12px"><a class="text-link" href="/en/#contact">or just leave your name and email</a> · <a class="text-link" href="tel:0548540700">054-854-0700</a> (calls only)</p>
+  </section>
+ </div>
+</main>
+<footer class="foot">
+ <div class="wrap foot-in">
+  <p class="foot-brand"><img src="/assets/img/yyg-logo-160.webp" width="160" height="122" alt="" loading="lazy"> YYG Web Design, Yehuda Gordon. Web design and development</p>
+  <p><a class="foot-link" href="/en/services/">Services</a> · <a class="foot-link" href="/en/work/">Work</a> · <a class="foot-link" href="/en/guides/">Guides</a> · <a class="foot-link" href="/en/accessibility.html">Accessibility statement</a> · <a class="foot-link" href="/en/privacy.html">Privacy policy</a> · <a class="foot-link" href="/en/terms.html">Terms of service</a></p>
+ </div>
+</footer>
+<script src="/assets/q.js" defer></script>
+<script>if(location.hostname==="yygweb.com"&&navigator.sendBeacon){try{var q=new URLSearchParams(location.search);navigator.sendBeacon("/hit.php",new Blob([JSON.stringify({e:"view",p:location.pathname,r:document.referrer,s:q.get("src")||""})],{type:"application/json"}))}catch(e){}}</script>
+</body>
+</html>

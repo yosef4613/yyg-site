@@ -30,6 +30,7 @@
 - Machine-readable packages and prices: [offer.json](https://yygweb.com/assets/offer.json)
 - [Home (Hebrew)](https://yygweb.com/)
 - [Home (English)](https://yygweb.com/en/)
+- [Work: case studies of live client sites](https://yygweb.com/work/) · [HaKef SheBaAfiya, boutique catering](https://yygweb.com/work/hakef.html) · [Pirchei Shomayim, children's choir](https://yygweb.com/work/pirchei-shomayim.html)
 - [Services](https://yygweb.com/services/)
 - [Landing page design](https://yygweb.com/services/landing-page.html)
 - [Small business website](https://yygweb.com/services/business-website.html)

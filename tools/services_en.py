@@ -99,7 +99,7 @@ PAGES = [
 <h2>Extended business website: more pages and a content section</h2>
 <p>Need more room? An extended business website has <b>up to 12 pages and a content section</b>: news, articles or events, plus everything in the business website. It starts at ₪6,900, and it's ready within 20 business days: 6 for the designs and 14 for the build. That's less than adding 6 pages to a business website (₪2,400), and the content section is already included.</p>
 <h2>An example from my work</h2>
-<p>For HaKef SheBaAfiya (boutique dessert catering), I built a website with a catalog organized by category, a bar planner that sends the business an organized request, and a recipe template the owner updates on her own. The new site loads three times faster on a phone than the old one. <a class="text-link" href="/en/#work">Read the full story</a></p>
+<p>For HaKef SheBaAfiya (boutique dessert catering), I built a website with a catalog organized by category, a bar planner that sends the business an organized request, and a recipe template the owner updates on her own. The new site loads three times faster on a phone than the old one. <a class="text-link" href="/en/work/hakef.html">Read the full story</a></p>
 <h2>Price</h2>
 <p><b>From ₪4,900</b>, no VAT is added. An extended business website from ₪6,900. Each additional page: ₪400. A second language (Hebrew or English): 30% of the package, which is ₪1,500 for a business website and ₪2,100 for an extended one.</p>
 {how}''',
@@ -150,7 +150,7 @@ PAGES = [
 {incl}
 <p>The base is a <a class="text-link" href="/en/services/business-website.html">business website</a>: up to 6 pages, an update screen for the content that changes, forms and training. An institution with a lot of content chooses an extended business website: up to 12 pages and a content section for news, articles or events. Sign-ups, schedules, a mailing list, user accounts and donations are <b>modules</b>: you add only what your institution needs. <b>Delivery time: up to 14 business days for a business website, and up to 20 for an extended one</b>, plus 2 to 4 days per module.</p>
 <h2>An example from my work</h2>
-<p>For the Pirchei Shomayim Boys' Choir, I built a website with a class search by the child's age and city, a full registration form with the option to open an account, a song library with a player that doesn't slow the site down, and an English version. Before the build, they saw five designs and chose their favorite. <a class="text-link" href="/en/#work">See the full project</a></p>
+<p>For the Pirchei Shomayim Boys' Choir, I built a website with a class search by the child's age and city, a full registration form with the option to open an account, a song library with a player that doesn't slow the site down, and an English version. Before the build, they saw five designs and chose their favorite. <a class="text-link" href="/en/work/pirchei-shomayim.html">See the full project</a></p>
 <h2>Price: a package plus modules</h2>
 <p><b>A business website from ₪4,900</b>, or <b>an extended business website from ₪6,900</b>, plus the modules you need:</p>
 <div class="g-scroll"><table class="g-table">
@@ -241,7 +241,7 @@ MORE = {
 <p>Very little: your logo if you have one, a sentence or two about your business, the service you want to promote, and what sets you apart. Real photos of your work help a lot. I prepare everything else, including the copy. The full list is in the guide <a class="text-link" href="/en/guides/before-you-build.html">what to prepare before you build a website</a>.</p>
 <h2>After the page is live</h2>
 <p>During the 4 months of support, I fix bugs and answer questions. A landing page has no update screen unless you added one, so I make small text or image changes for you. If you later want to expand to a full website, the page becomes the home page, and we don't start from scratch. Not sure what fits? Read <a class="text-link" href="/en/guides/landing-or-website.html">landing page or full website</a>, or answer 3 questions in the <a class="text-link" href="/en/#plan">price calculator</a>.</p>
-<p>You can see how I work in the two projects on the site: <a class="text-link" href="/en/#work">HaKef SheBaAfiya and Pirchei Shomayim</a>.</p>''',
+<p>You can see how I work in the two projects on the site: <a class="text-link" href="/en/work/hakef.html">HaKef SheBaAfiya</a> and <a class="text-link" href="/en/work/pirchei-shomayim.html">Pirchei Shomayim</a>.</p>''',
 
 'business-website': '''<h2>Which pages a business website usually has</h2>
 <ul>
@@ -384,7 +384,7 @@ PAGES += [
 </ul>
 <h2>An example from my work: HaKef SheBaAfiya</h2>
 <p>For the boutique dessert caterer HaKef SheBaAfiya, I built a website with a catalog by category and a page for each product, plus a <b>bar planner</b>: the customer picks the number of guests, the type of event, kosher level and serving style, and gets an estimate of quantities by type of dessert. From the planner, they continue to an organized request with all the details and the calculation, sent on WhatsApp or straight to the business's email. There's also a recipe template the owner updates on her own. The new site loads three times faster on a phone than the old one.</p>
-<p><a class="text-link" href="https://hakef.com/" target="_blank" rel="noopener">Visit the live HaKef SheBaAfiya site<span class="sr"> (opens in a new window)</span></a> · <a class="text-link" href="/en/#work">Read the full story</a></p>
+<p><a class="text-link" href="https://hakef.com/" target="_blank" rel="noopener">Visit the live HaKef SheBaAfiya site<span class="sr"> (opens in a new window)</span></a> · <a class="text-link" href="/en/work/hakef.html">Read the full story</a></p>
 <h2>Which package fits a food business</h2>
 <div class="g-scroll"><table class="g-table">
 <thead><tr><th>What you need</th><th>Package</th><th>Price</th></tr></thead>
@@ -394,7 +394,7 @@ PAGES += [
 <tr><td>Selling with online payment: boxes, platters or deliveries at fixed prices</td><td><a class="text-link" href="/en/services/online-store.html">Online store</a></td><td>From ₪7,900</td></tr>
 </tbody></table></div>
 <p>A quantity planner like the one at HaKef SheBaAfiya usually fits a business website, and its price is set in the quote based on what it needs to calculate. No VAT is added to any price.</p>
-<h2>What's included in every package</h2>
+<h2>What's included in every package except the basic one</h2>
 {incl}
 <h2>What to prepare</h2>
 <ul>
@@ -446,10 +446,10 @@ PAGES += [
 <tr><td>Sign-ups for workshops, courses or groups, and a mailing list</td><td><a class="text-link" href="/en/services/institutions.html">Business website with modules</a></td><td>From ₪6,500</td></tr>
 </tbody></table></div>
 <p>No VAT is added to any price. Are your own copy and one design enough? A basic landing page starts at ₪1,490.</p>
-<h2>What's included in every package</h2>
+<h2>What's included in every package except the basic one</h2>
 {incl}
 <h2>An example: the site you're reading</h2>
-<p>This website is built the same way: it explains what I do and for whom, shows real work, gives a starting price and a <a class="text-link" href="/en/#plan">price calculator</a>, and lets you leave a name and email wherever you make a decision, with the next step arriving by email right away. <a class="text-link" href="/en/#work">See my work</a></p>
+<p>This website is built the same way: it explains what I do and for whom, shows real work, gives a starting price and a <a class="text-link" href="/en/#plan">price calculator</a>, and lets you leave a name and email wherever you make a decision, with the next step arriving by email right away. <a class="text-link" href="/en/work/">See my work</a></p>
 <h2>What to prepare</h2>
 <ul>
 <li>A list of your services, with a sentence on what each includes.</li>
@@ -573,7 +573,7 @@ def page(p, is_index=False, cards=''):
 <meta name="theme-color" content="#151920">
 <link rel="icon" href="/assets/img/yyg-icon-96.png" type="image/png">
 <link rel="preload" href="/assets/fonts/karantina-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=59">
+<link rel="stylesheet" href="/assets/site.css?v=60">
 {STYLE}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 </head>
