@@ -554,7 +554,7 @@ PAGES.append(dict(
 </tbody></table></div>
 <p>There's also a basic landing page for ₪1,490, with one design and your own text. No VAT is added. These are starting prices, and the exact price comes in the quote by email. <a class="text-link" href="/en/pricing/">See the full price list</a></p>
 <h2>Work</h2>
-<p><a class="text-link" href="/en/work/hakef.html">HaKef SheBaAfiya</a>: a boutique catering site that loads three times faster on phones than the old one. <a class="text-link" href="/en/work/pirchei-shomayim.html">Pirchei Shomayim</a>: a children's choir site with class search and registration. And <a class="text-link" href="/en/#examples">8 example projects</a>, from questionnaire to final version.</p>
+<p><a class="text-link" href="/en/work/hakef.html">HaKef SheBaAfiya</a>: a boutique catering site that loads three times faster on phones than the old one. <a class="text-link" href="/en/work/pirchei-shomayim.html">Pirchei Shomayim</a>: a children's choir site with class search and registration. And <a class="text-link" href="/en/#examples">9 example projects</a>, from questionnaire to final version.</p>
 {how}''',
     faq=[('Can we meet?', 'Yes, on Zoom, by appointment. Write in the form on the site or call, and we set a time that suits you.'),
          ('Do you only work with businesses in Afula?', 'No. I live in Afula and work with clients all over Israel. Most of the work happens through the questionnaire, email and Zoom, so distance does not matter.'),

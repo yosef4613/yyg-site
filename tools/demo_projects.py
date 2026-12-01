@@ -117,12 +117,13 @@ OPTIKA = dict(prefix='demo/optika/', data=json.loads((ROOT / 'tools/demo-optika.
 
 exec(open(ROOT / 'tools/demo_projects_more.py').read())
 exec(open(ROOT / 'tools/demo_proj_zimmer.py').read())   # קורת עץ: צימרים בעמק
+exec(open(ROOT / 'tools/demo_proj_realestate.py').read())   # כתובת: משרד תיווך בעפולה
 
 # פרויקט נכנס לאתר רק כשיש לו גרסה סופית (כדי שלא יעלה חצי פרויקט)
 def ready(v):
     need = ('final/index.html', 'shots/final-d.webp') + (() if v.get('no_admin') else ('admin/index.html', 'shots/admin-d.webp'))
     return all((ROOT / v['prefix'] / f).exists() for f in need) and v['T']['he'].get('s5p', 'x') != ''
-PROJECTS = {k: v for k, v in {'basic': BASIC, 'landing': LANDING, 'optika': OPTIKA, 'anaf': ANAF, 'donate': DONATE, 'shul': SHUL, 'shop': SHOP, 'zimmer': ZIMMER}.items() if ready(v)}
+PROJECTS = {k: v for k, v in {'basic': BASIC, 'landing': LANDING, 'optika': OPTIKA, 'anaf': ANAF, 'donate': DONATE, 'shul': SHUL, 'shop': SHOP, 'zimmer': ZIMMER, 'realestate': REALESTATE}.items() if ready(v)}
 
 def use(key):
     global DATA, DESIGNS, T, QUOTE, P

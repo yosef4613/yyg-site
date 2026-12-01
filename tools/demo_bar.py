@@ -12,6 +12,7 @@ PAGES = {  # תיקיית פרויקט -> עמודים, וכל עמוד: איז�
  '/demo/shul/': ['design-1', 'design-2', 'design-3', 'final', 'admin'],
  '/demo/shop/': ['design-1', 'design-2', 'design-3', 'final', 'admin'],
  '/demo/zimmer/': ['design-1', 'design-2', 'design-3', 'final', 'admin'],
+ '/demo/realestate/': ['design-1', 'design-2', 'design-3', 'final', 'admin'],
  '/demo/basic/': ['design-1', 'final'],
  '/demo/landing/': ['design-1', 'design-2', 'design-3', 'final'],
 }
@@ -33,7 +34,7 @@ CSS = '''.demo-bar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;p
 @media print{.demo-ribbon,.demo-home{display:none}}
 '''
 
-ADMIN = {'/demo/': 'מסך ניהול התוכן', '/demo/optika/': 'מסך עדכון השעות', '/demo/donate/': 'מסך ניהול הקמפיין', '/demo/shul/': 'מסך הגבאי', '/demo/shop/': 'ניהול החנות', '/demo/zimmer/': 'מסך העדכון'}
+ADMIN = {'/demo/': 'מסך ניהול התוכן', '/demo/optika/': 'מסך עדכון השעות', '/demo/donate/': 'מסך ניהול הקמפיין', '/demo/shul/': 'מסך הגבאי', '/demo/shop/': 'ניהול החנות', '/demo/zimmer/': 'מסך העדכון', '/demo/realestate/': 'ניהול הנכסים'}
 
 def bar(prefix, current):
     pages = PAGES[prefix]   # בדף הבסיסי יש עיצוב אחד, ובדף נחיתה רגיל אין מסך ניהול

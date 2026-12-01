@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כתובת · מסך ניהול הנכסים | אתר תיווך לדוגמה של YYG Web Design</title>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="כתובת, תיווך נדל״ן בעפולה ובעמק (עסק דמיוני): דירות, בתים פרטיים ונכסים מסחריים למכירה ולהשכרה, עם חיפוש וסינון, עמוד לכל נכס ופנייה על נכס. אתר לדוגמה של YYG Web Design.">
+<meta name="theme-color" content="#333C22">
+<link rel="icon" href="/assets/img/yyg-icon-96.png" type="image/png">
+<link rel="preload" href="/demo/fonts/rubik-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/demo/realestate/realestate.js" as="script">
+<style>
+.demo-bar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:8px 16px;background:#151920;color:#E9EDF3;font:500 14px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;position:relative;z-index:100;border-bottom:3px solid #F2C95A}
+.demo-flag{flex:none;background:#F2C95A;color:#151920;font-weight:800;padding:3px 10px;border-radius:6px}
+.demo-say{flex:1 1 260px;color:#C9D1DD}
+.demo-bar nav{display:flex;flex-wrap:wrap;gap:4px}
+.demo-bar a{color:#E9EDF3;text-decoration:none;padding:6px 10px;border-radius:8px;min-height:32px;display:inline-flex;align-items:center}
+.demo-bar nav a[aria-current]{background:#F2C95A;color:#151920;font-weight:700}
+.demo-bar a:hover{background:rgba(255,255,255,.1)}.demo-bar nav a[aria-current]:hover{background:#F2C95A}
+.demo-bar a:focus-visible{outline:2px solid #F2C95A;outline-offset:2px}
+.demo-ribbon{position:fixed;top:42%;right:0;z-index:99;writing-mode:vertical-rl;background:#F2C95A;color:#151920;font:800 12px/1 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.04em;padding:12px 6px;border-radius:0 8px 8px 0;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
+.demo-home{position:fixed;left:16px;bottom:calc(16px + var(--lift,0px) + env(safe-area-inset-bottom,0px));z-index:98;display:inline-flex;align-items:center;gap:8px;padding:7px 16px 7px 8px;background:#151920;color:#fff;border:2px solid #F2C95A;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:700 15px/1.2 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-decoration:none}
+.demo-home img{width:30px;height:30px;flex:none}
+.demo-home:hover{background:#262D3A}
+.demo-home:focus-visible{outline:3px solid #F2C95A;outline-offset:3px}
+.demo-home-s{display:none}
+@media (max-width:560px){.demo-say{flex-basis:100%;font-size:13px}.demo-home-l{display:none}.demo-home-s{display:inline}.demo-home{left:12px;font-size:14px;padding:6px 14px 6px 7px}}
+@media print{.demo-ribbon,.demo-home{display:none}}
+
+@font-face{font-family:"Suez One";font-style:normal;font-weight:400;font-display:swap;src:url(/demo/fonts/suez-one-400-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Suez One";font-style:normal;font-weight:400;font-display:swap;src:url(/demo/fonts/suez-one-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Rubik";font-style:normal;font-weight:400;font-display:swap;src:url(/demo/fonts/rubik-400-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Rubik";font-style:normal;font-weight:400;font-display:swap;src:url(/demo/fonts/rubik-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Rubik";font-style:normal;font-weight:500;font-display:swap;src:url(/demo/fonts/rubik-500-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Rubik";font-style:normal;font-weight:500;font-display:swap;src:url(/demo/fonts/rubik-500-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--stone:#F3EDE3;--stone-2:#EAE1D2;--sand:#DFD1BA;--olive:#4D5937;--olive-2:#5F6B45;--olive-d:#333C22;--terra:#B4623A;--terra-d:#8F4826;--ink:#2B2720;--muted:#6B6253;--line:#D8CCB7;--paper:#FBF8F2;--ok:#2F6B3F;--bad:#A3261B;
+--head:"Suez One",Georgia,serif;--body:"Rubik",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--r:18px}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--stone);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}img{height:auto}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;line-height:1.15;color:var(--olive-d)}
+p{margin:0}ul,ol{margin:0;padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--terra-d)}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px;border-radius:8px}
+.ico{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:200;background:var(--olive);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none}.skip:focus{top:12px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:72px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--olive-d);text-decoration:none}
+.brand .seal{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--olive);color:#F3E6CF}.brand .seal svg{width:26px;height:26px}
+.brand b{display:block;font:400 25px/1 var(--head)}.brand small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.who{margin-inline-start:auto;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.who::before{content:"";width:8px;height:8px;border-radius:50%;background:#5E8C4A}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid transparent;font-weight:500;text-decoration:none;background:none;line-height:1.2}
+.btn svg{width:18px;height:18px}
+.btn-olive{background:var(--olive);color:#fff}.btn-olive:hover{background:var(--olive-2)}
+.btn-line{border-color:var(--line);background:var(--paper);color:var(--ink)}.btn-line:hover{border-color:var(--olive)}
+.btn-danger{border-color:#E7C6BF;color:var(--bad);background:#fff}.btn-danger:hover{background:#FCEDEA}
+main{padding:28px 0 80px}
+h1{font-size:clamp(32px,2.4vw + 16px,44px)}
+.intro{margin-top:6px;color:var(--muted)}
+.demo-note{display:flex;gap:10px;margin-top:16px;padding:14px 16px;border-radius:var(--r);background:#FBF1DF;border:1px solid #EBCFA9;color:#5B3A1E;font-size:15px}
+.demo-note svg{flex:none;width:20px;height:20px;color:var(--terra-d);margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.stat{padding:16px 18px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line)}
+.stat span{display:block;color:var(--muted);font-size:14px}
+.stat b{display:block;font:400 34px/1.1 var(--head);color:var(--olive-d);margin-top:4px}
+.stat small{display:block;color:var(--muted);font-size:13.5px}
+.stat.hot b{color:var(--terra-d)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:26px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tabs button{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--paper);font-weight:500}
+.tabs button[aria-selected=true]{background:var(--olive-d);border-color:var(--olive-d);color:#fff}
+.tabs .n{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--terra-d);color:#fff;font-size:13px}
+.tabs button[aria-selected=true] .n{background:#FBEFE2;color:var(--olive-d)}
+.panel{padding-top:20px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-size:15px}
+.chips button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#fff}
+input[type=text],input[type=tel],input[type=search],input[type=number],select,textarea{width:100%;min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.find{max-width:280px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line)}
+.row.is-hidden{opacity:.72;background:repeating-linear-gradient(135deg,var(--paper) 0 12px,#F4EEE3 12px 24px)}
+.row img{width:120px;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--sand)}
+.row h3{font:500 17px/1.3 var(--body);color:var(--ink)}
+.row .meta{color:var(--muted);font-size:14px;margin-top:2px}
+.row .flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.flag{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:13px;background:var(--stone-2)}
+.flag.sold{background:#EDE3E0;color:#7A2E1F}.flag.feat{background:#FBF1DF;color:var(--terra-d)}.flag.off{background:#E8E4DC;color:#5A554C}
+.ctrls{display:flex;gap:8px;align-items:end}
+.ctrls label{display:grid;gap:2px;font-size:13px;color:var(--muted)}
+.ctrls .price{display:flex;gap:6px}.ctrls .price input{width:124px}
+.ctrls select{width:120px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tog{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14.5px}
+.tog svg{width:16px;height:16px}
+.tog[aria-pressed=true]{border-color:var(--olive);background:#E6EADB;color:var(--olive-d)}
+.mini{min-height:44px;padding:0 12px;font-size:14.5px}
+.empty{padding:26px;border:2px dashed var(--line);border-radius:var(--r);text-align:center;color:var(--muted)}
+/* טופס נכס */
+.pform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:22px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line)}
+.pform h2{grid-column:1/-1;font-size:28px}
+.pform label{display:grid;gap:4px;font-size:14.5px;color:var(--muted)}
+.pform .w2{grid-column:span 2}.pform .w4{grid-column:1/-1}
+.checks{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.checks label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--olive)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:8px;font-size:14.5px;color:var(--muted)}
+.pics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.pic{position:relative;display:block;border-radius:14px;overflow:hidden;border:3px solid transparent;cursor:pointer;background:var(--sand)}
+.pic input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pic img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.pic span{position:absolute;top:6px;inset-inline-start:6px;display:none;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--olive);color:#fff;font-size:13px}
+.pic:has(input:checked){border-color:var(--olive)}.pic:has(input:checked) span{display:grid}
+.pic:has(input:focus-visible){outline:3px solid var(--terra);outline-offset:2px}
+.pic small{display:block;padding:4px 8px;font-size:13px;background:var(--paper);color:var(--ink)}
+.hint{font-size:13.5px;color:var(--muted)}
+.fbtns{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+[aria-invalid=true]{border-color:var(--bad)!important;background:#FFF5F2}
+.err{grid-column:1/-1;color:var(--bad);font-weight:500}
+/* פניות */
+.req{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line)}
+.req.is-new{border-color:var(--terra);box-shadow:inset 4px 0 0 var(--terra)}
+.req h3{font:500 17px/1.3 var(--body);color:var(--ink)}
+.req .meta{color:var(--muted);font-size:14px}
+.req .note{margin-top:4px;font-size:15px}
+.req .acts{margin-top:0}
+.state{display:inline-flex;padding:2px 10px;border-radius:999px;font-size:13px;background:#FBF1DF;color:var(--terra-d)}
+.state.done{background:#E6EADB;color:var(--olive-d)}
+.subs{margin-top:20px;padding:16px;border-radius:var(--r);background:var(--stone-2);color:var(--muted)}
+/* הגדרות */
+.set{display:grid;gap:14px;max-width:720px}
+.card{padding:20px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);display:grid;gap:10px}
+.card h2{font-size:24px}
+.card p{color:var(--muted)}
+.card .line{display:flex;gap:8px;flex-wrap:wrap}.card .line input{flex:1 1 260px}
+.toast{position:fixed;inset-inline-start:50%;bottom:24px;translate:50% 0;z-index:120;padding:12px 20px;border-radius:999px;background:var(--olive-d);color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.3);font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.is-show{opacity:1}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:96px minmax(0,1fr)}.row img{width:96px}.ctrls{grid-column:1/-1;flex-wrap:wrap}.ctrls label{flex:1 1 140px}.ctrls .price input,.ctrls select{width:100%}
+ .pform{grid-template-columns:repeat(2,minmax(0,1fr))}.pics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.wrap{width:calc(100% - 32px)}.who{display:none}.top .btn span{display:none}.top .btn{margin-inline-start:auto}.stat b{font-size:28px}.find{max-width:none}
+ .pform{grid-template-columns:1fr;padding:16px}.pform .w2{grid-column:auto}.pics{grid-template-columns:repeat(2,minmax(0,1fr))}.req{grid-template-columns:1fr}.row{grid-template-columns:80px minmax(0,1fr);gap:12px}.row img{width:80px}}
+</style>
+</head>
+<body>
+<div class="demo-bar" role="note" aria-label="אתר לדוגמה">
+ <strong class="demo-flag">אתר לדוגמה בלבד</strong>
+ <span class="demo-say">זה לא אתר של עסק אמיתי: העסק, הפרטים וההמלצות דמיוניים. מסך ניהול לדוגמה: מה שמשנים כאן נשמר רק בדפדפן שלכם, ומופיע בגרסה הסופית.</span>
+ <nav aria-label="עמודי הדוגמה"><a href="/demo/realestate/design-1/">עיצוב 1</a><a href="/demo/realestate/design-2/">עיצוב 2</a><a href="/demo/realestate/design-3/">עיצוב 3</a><a href="/demo/realestate/final/">הגרסה הסופית</a><a href="/demo/realestate/admin/" aria-current="page">ניהול הנכסים</a></nav>
+ <a class="demo-back" href="/demo/realestate/">לסיפור הפרויקט</a>
+</div>
+<div class="demo-ribbon" aria-hidden="true">אתר לדוגמה</div>
+<a class="demo-home" href="/"><img src="/assets/img/yyg-icon-96.png" width="30" height="30" alt=""><span class="demo-home-l">חזרה לאתר של YYG Web Design</span><span class="demo-home-s">חזרה ל־YYG Web Design</span></a>
+<script src="/demo/demo-home.js" defer></script>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 48 48"><path fill="currentColor" d="M40.17 22.52L40.36 22.65 40.56 22.75 40.88 22.86 41.1 22.91 41.32 22.94 41.54 22.95 41.77 22.93 42.1 22.87 42.32 22.8 42.52 22.71 42.81 22.54 42.99 22.4 43.16 22.24 43.31 22.07 43.44 21.89 43.55 21.69 43.64 21.49 43.74 21.16 43.78 20.94 43.8 20.72 43.78 20.38 43.75 20.16 43.69 19.94 43.61 19.73 43.51 19.53 43.39 19.33 43.25 19.16 43.09 18.99 42.92 18.84 25.42 5.04 25.14 4.85 24.83 4.71 24.51 4.61 24.17 4.56 23.94 4.55 23.72 4.57 23.38 4.63 23.06 4.75 22.86 4.85 22.67 4.98 5.08 18.84 4.91 18.99 4.75 19.16 4.61 19.33 4.49 19.53 4.39 19.73 4.31 19.94 4.25 20.16 4.21 20.49 4.21 20.83 4.24 21.05 4.32 21.38 4.45 21.69 4.56 21.89 4.77 22.16 5.01 22.4 5.28 22.6 5.58 22.76 5.9 22.87 6.12 22.92 6.46 22.95 6.79 22.93 7.12 22.86 7.44 22.75 7.64 22.65 7.92 22.46 24 9.78ZM35.73 29.01L36.14 28.88 36.52 28.68 36.86 28.41 37.05 28.19 37.27 27.82 37.38 27.56 37.48 27.14 37.5 26.71 37.46 26.42 37.33 26.01 37.13 25.63 36.86 25.29 36.52 25.02 36.14 24.82 35.73 24.69 35.44 24.65 12.56 24.65 12.13 24.72 11.73 24.88 11.48 25.02 11.14 25.29 10.87 25.63 10.67 26.01 10.57 26.28 10.5 26.71 10.52 27.14 10.62 27.56 10.79 27.95 11.05 28.3 11.36 28.6 11.73 28.82 12.13 28.97 12.56 29.04 35.3 29.05ZM18.33 36.21L18.61 36.13 19 35.95 19.35 35.7 19.55 35.5 19.73 35.27 19.93 34.89 20.03 34.62 20.1 34.19 20.1 33.91 20.03 33.48 19.87 33.08 19.73 32.83 19.55 32.6 19.24 32.3 19 32.14 18.74 32.02 18.33 31.89 17.9 31.85 12.7 31.85 12.41 31.87 12.13 31.92 11.86 32.02 11.6 32.14 11.36 32.3 11.14 32.49 10.95 32.71 10.79 32.95 10.67 33.21 10.54 33.62 10.5 34.05 10.54 34.48 10.67 34.89 10.87 35.27 11.14 35.61 11.48 35.88 11.86 36.08 12.27 36.21 12.7 36.25 17.9 36.25ZM35.59 36.23L36.01 36.13 36.27 36.02 36.52 35.88 36.86 35.61 37.13 35.27 37.27 35.02 37.38 34.76 37.48 34.34 37.5 34.05 37.46 33.62 37.38 33.34 37.21 32.95 37.05 32.71 36.75 32.4 36.52 32.22 36.14 32.02 35.73 31.89 35.3 31.85 30.1 31.85 29.81 31.87 29.53 31.92 29.26 32.02 29 32.14 28.76 32.3 28.54 32.49 28.35 32.71 28.19 32.95 28.07 33.21 27.94 33.62 27.9 34.05 27.94 34.48 28.07 34.89 28.27 35.27 28.54 35.61 28.88 35.88 29.26 36.08 29.67 36.21 30.1 36.25 35.3 36.25ZM18.33 43.41L18.74 43.28 19 43.15 19.35 42.9 19.55 42.7 19.73 42.47 19.93 42.09 20.03 41.82 20.1 41.39 20.1 41.11 20.03 40.68 19.87 40.28 19.73 40.03 19.55 39.8 19.24 39.5 19 39.34 18.74 39.22 18.33 39.09 17.9 39.05 12.7 39.05 12.41 39.07 12.13 39.12 11.86 39.22 11.6 39.34 11.36 39.5 11.14 39.69 10.95 39.91 10.79 40.15 10.67 40.41 10.54 40.82 10.5 41.25 10.54 41.68 10.67 42.09 10.87 42.47 11.14 42.81 11.48 43.08 11.86 43.28 12.27 43.41 12.7 43.45 17.9 43.45ZM35.73 43.41L36.14 43.28 36.4 43.15 36.64 43 36.95 42.7 37.13 42.47 37.33 42.09 37.46 41.68 37.5 41.39 37.5 41.11 37.46 40.82 37.38 40.54 37.21 40.15 37.05 39.91 36.75 39.6 36.52 39.42 36.14 39.22 35.73 39.09 35.3 39.05 30.1 39.05 29.81 39.07 29.53 39.12 29.26 39.22 29 39.34 28.76 39.5 28.54 39.69 28.35 39.91 28.19 40.15 28.07 40.41 27.94 40.82 27.9 41.25 27.94 41.68 28.07 42.09 28.27 42.47 28.54 42.81 28.88 43.08 29.26 43.28 29.67 43.41 30.1 43.45 35.3 43.45Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g class="ico"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g></symbol>
+  <symbol id="i-rooms" viewBox="0 0 24 24"><g class="ico"><path d="M3.5 18.5v-7h17v7M3.5 14.5h17M6 11.5V8a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 8v3.5M3.5 18.5v1.5M20.5 18.5v1.5"/></g></symbol>
+  <symbol id="i-area" viewBox="0 0 24 24"><g class="ico"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9h3M4 14h3M9 4v3M14 4v3"/></g></symbol>
+  <symbol id="i-floor" viewBox="0 0 24 24"><g class="ico"><path d="M4 20h4v-4h4v-4h4V8h4"/><path d="M4 20h16"/></g></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><g class="ico"><path d="M5 16.5V12l1.8-4.2A1.5 1.5 0 0 1 8.2 7h7.6a1.5 1.5 0 0 1 1.4.8L19 12v4.5"/><path d="M4 12.5h16v4H4Z"/><path d="M6.5 16.5v2M17.5 16.5v2"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g class="ico"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g class="ico"><path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/></g></symbol>
+  <symbol id="i-lift" viewBox="0 0 24 24"><g class="ico"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="m9.5 9 2.5-2.5L14.5 9M9.5 15l2.5 2.5 2.5-2.5"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g class="ico"><rect x="4" y="5.5" width="16" height="14" rx="1.5"/><path d="M4 9.5h16M8 3.5v4M16 3.5v4"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g class="ico"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path class="ico" d="M5 4.5h3.2l1.6 4-2 1.3a10.5 10.5 0 0 0 6.4 6.4l1.3-2 4 1.6V19a1.5 1.5 0 0 1-1.6 1.5A15.5 15.5 0 0 1 3.5 6.1 1.5 1.5 0 0 1 5 4.5Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g class="ico"><path d="M4.3 19.7l1.2-3.6A8 8 0 1 1 8.8 19Z"/><path d="M9 10.2h6M9 13.4h4"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g class="ico"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 6.5 8 6.5 8-6.5"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g class="ico"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path class="ico" stroke-width="2" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path class="ico" stroke-width="1.9" d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path class="ico" stroke-width="2" d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path class="ico" stroke-width="2" d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path class="ico" stroke-width="2" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><g class="ico"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g class="ico"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><g class="ico"><path d="M4 11 12 4.5 20 11"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><g class="ico"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5Z"/></g></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path class="ico" d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><g class="ico"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><g class="ico"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8 7.5h8M8.5 12h1M11.5 12h1M14.5 12h1M8.5 15.5h1M11.5 15.5h1M14.5 15.5h1"/></g></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path fill="currentColor" d="M10 6.5C6.5 7.6 4.5 10 4.5 13.6V18H10v-5.5H7.3c.2-2 1.2-3.2 3.3-4ZM19.5 6.5c-3.5 1.1-5.5 3.5-5.5 7.1V18h5.5v-5.5h-2.7c.2-2 1.2-3.2 3.3-4Z"/></symbol>
+</svg>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="/demo/realestate/final/" aria-label="כתובת, לאתר"><span class="seal"><svg aria-hidden="true"><use href="#mark"/></svg></span><span><b>כתובת</b><small>ניהול הנכסים</small></span></a>
+  <p class="who">מחובר: יואב, המתווך (לדוגמה)</p>
+  <a class="btn btn-line" href="/demo/realestate/final/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-home"/></svg><span>לראות באתר</span></a>
+ </div>
+</header>
+<main id="main" class="wrap">
+ <h1>ניהול הנכסים</h1>
+ <p class="intro">נכסים, מחירים, "נמכר" ו"הושכר", ופניות שהגיעו מהאתר. כל שינוי מופיע באתר מיד, גם מהטלפון.</p>
+ <p class="demo-note"><svg aria-hidden="true"><use href="#i-key"/></svg><span><b>זה מסך לדוגמה:</b> כל אחד יכול לנסות כאן, והכול נשמר רק בדפדפן שלכם. פתחו את האתר בלשונית אחרת, שנו מחיר או סמנו "נמכר", ותראו את האתר מתעדכן. באתר אמיתי יש כניסה עם סיסמה, וכל שינוי נשמר בשרת לכל הגולשים.</span></p>
+ <div class="stats">
+  <div class="stat"><span>נכסים באתר</span><b data-s="open">0</b><small data-s="open-sub"></small></div>
+  <div class="stat"><span>למכירה</span><b data-s="sale">0</b><small>זמינים עכשיו</small></div>
+  <div class="stat"><span>להשכרה</span><b data-s="rent">0</b><small>זמינים עכשיו</small></div>
+  <div class="stat hot"><span>פניות חדשות</span><b data-s="new">0</b><small data-s="new-sub"></small></div>
+ </div>
+ <div class="tabs" role="tablist" aria-label="חלקי מסך הניהול"><button type="button" role="tab" id="t-props" aria-controls="p-props" aria-selected="true" data-tab="props">נכסים <span class="n" data-n-props></span></button><button type="button" role="tab" id="t-reqs" aria-controls="p-reqs" aria-selected="false" tabindex="-1" data-tab="reqs">פניות <span class="n" data-n-reqs></span></button><button type="button" role="tab" id="t-edit" aria-controls="p-edit" aria-selected="false" tabindex="-1" data-tab="edit">נכס חדש</button><button type="button" role="tab" id="t-settings" aria-controls="p-settings" aria-selected="false" tabindex="-1" data-tab="settings">הגדרות</button></div>
+
+ <section class="panel" id="p-props" role="tabpanel" aria-labelledby="t-props">
+  <div class="bar">
+   <div class="chips" role="group" aria-label="הצגה">
+    <button type="button" data-show="all" aria-pressed="true">הכול</button><button type="button" data-show="open" aria-pressed="false">זמינים</button><button type="button" data-show="closed" aria-pressed="false">נמכרו והושכרו</button><button type="button" data-show="hidden" aria-pressed="false">מוסתרים</button>
+   </div>
+   <label class="find"><span class="sr-only">חיפוש נכס</span><input type="search" data-find placeholder="חיפוש לפי שם, אזור או מספר"></label>
+  </div>
+  <ul class="rows" data-rows></ul>
+  <p class="empty" data-rows-empty hidden>אין נכסים שמתאימים לתצוגה הזו.</p>
+  <p style="margin-top:14px"><button class="btn btn-olive" type="button" data-new><svg aria-hidden="true"><use href="#i-home"/></svg>הוספת נכס חדש</button></p>
+ </section>
+
+ <section class="panel" id="p-reqs" role="tabpanel" aria-labelledby="t-reqs" hidden>
+  <div class="bar"><p class="intro">פניות מהאתר: על נכס מסוים או מטופס יצירת הקשר. החדשה למעלה.</p>
+   <div class="chips" role="group" aria-label="הצגה"><button type="button" data-rshow="all" aria-pressed="true">הכול</button><button type="button" data-rshow="new" aria-pressed="false">חדשות</button><button type="button" data-rshow="done" aria-pressed="false">טופלו</button></div></div>
+  <ul class="rows" data-reqs></ul>
+  <p class="empty" data-reqs-empty hidden>אין פניות כאן. נסו להשאיר פנייה על נכס באתר, והיא תופיע כאן.</p>
+  <p class="subs" data-subs></p>
+ </section>
+
+ <section class="panel" id="p-edit" role="tabpanel" aria-labelledby="t-edit" hidden>
+  <form class="pform" data-pform novalidate>
+   <h2 data-ftitle>נכס חדש</h2>
+   <input type="hidden" name="id">
+   <label class="w4">שם הנכס, כמו שיופיע באתר<input type="text" name="title" required maxlength="60" placeholder="למשל: דירת 4 חדרים עם מרפסת שמש"></label>
+   <label>עסקה<select name="deal"><option value="sale">למכירה</option><option value="rent">להשכרה</option></select></label>
+   <label>סוג הנכס<select name="type"><option value="apartment">דירה</option><option value="house">בית פרטי</option><option value="commercial">נכס מסחרי</option></select></label>
+   <label>אזור<select name="area"><option value="center">מרכז העיר</option><option value="illit">עפולה עילית</option><option value="moreh">גבעת המורה</option><option value="valley">יישובי העמק</option></select></label>
+   <label>מחיר (₪)<input type="text" name="price" inputmode="numeric" dir="ltr" required placeholder="למשל 1690000"></label>
+   <label>חדרים<input type="text" name="rooms" inputmode="decimal" dir="ltr" placeholder="למשל 4"></label>
+   <label>שטח (מ״ר)<input type="text" name="sqm" inputmode="numeric" dir="ltr" required placeholder="למשל 104"></label>
+   <label>קומה<input type="text" name="floor" inputmode="numeric" dir="ltr" placeholder="0 = קרקע"></label>
+   <label>קומות בבניין<input type="text" name="floors" inputmode="numeric" dir="ltr" placeholder="למשל 8"></label>
+   <label>חניות<input type="text" name="parking" inputmode="numeric" dir="ltr" placeholder="למשל 1"></label>
+   <label>מרפסת (מ״ר)<input type="text" name="balcony" inputmode="numeric" dir="ltr" placeholder="למשל 12"></label>
+   <label>גינה (מ״ר)<input type="text" name="garden" inputmode="numeric" dir="ltr" placeholder="אם יש"></label>
+   <label>כניסה<input type="text" name="entry" placeholder="מיידית, גמיש או תאריך"></label>
+   <div class="checks w4"><label><input type="checkbox" name="mamad"> ממ״ד</label><label><input type="checkbox" name="elevator"> מעלית</label><label><input type="checkbox" name="featured"> מומלץ בדף הבית</label><label><input type="checkbox" name="hidden"> מוסתר מהאתר</label></div>
+   <label class="w4">תיאור קצר<textarea name="desc" maxlength="400" placeholder="2 עד 3 משפטים על הנכס"></textarea></label>
+   <fieldset class="w4"><legend>תמונות: בחרו לפי הסדר. הראשונה היא התמונה הראשית.</legend><div class="pics" data-pics><label class="pic"><input type="checkbox" name="imgs" value="living"><img src="/demo/realestate/img/living-560.webp" width="560" height="373" alt="" loading="lazy"><span data-ord></span><small>סלון</small></label><label class="pic"><input type="checkbox" name="imgs" value="kitchen"><img src="/demo/realestate/img/kitchen-560.webp" width="560" height="373" alt="" loading="lazy"><span data-ord></span><small>מטבח</small></label><label class="pic"><input type="checkbox" name="imgs" value="bedroom"><img src="/demo/realestate/img/bedroom-560.webp" width="560" height="373" alt="" loading="lazy"><span data-ord></span><small>חדר שינה</small></label><label class="pic"><input type="checkbox" name="imgs" value="kids"><img src="/demo/realestate/img/kids-560.webp" width="560" height="373" alt="" loading="lazy"><span data-ord></span><small>חדר ילדים</small></label><label class="pic"><input type="checkbox" name="imgs" value="bath"><img src="/demo/realestate/img/bath-560.webp" width="560" height="373" alt="" loading="lazy"><span data-ord></span><small>חדר רחצה</small></label><label class="pic"><input type="checkbox" name="imgs" value="balcony"><img src="/demo/realestate/img/balcony-560.webp" width="560" height="373" alt="" loading="lazy"><span data-ord></span><small>מרפסת</small></label><label class="pic"><input type="checkbox" name="imgs" value="house"><img src="/demo/realestate/img/house-560.webp" width="560" height="373" alt="" loading="lazy"><span data-ord></span><small>בית פרטי</small></label><label class="pic"><input type="checkbox" name="imgs" value="building"><img src="/demo/realestate/img/building-560.webp" width="560" height="373" alt="" loading="lazy"><span data-ord></span><small>בניין</small></label><label class="pic"><input type="checkbox" name="imgs" value="shop"><img src="/demo/realestate/img/shop-560.webp" width="560" height="373" alt="" loading="lazy"><span data-ord></span><small>חנות</small></label><label class="pic"><input type="checkbox" name="imgs" value="office"><img src="/demo/realestate/img/office-560.webp" width="560" height="373" alt="" loading="lazy"><span data-ord></span><small>משרד</small></label></div>
+    <p class="hint">באתר אמיתי מעלים כאן צילומים מהטלפון, והם מוקטנים לבד. באתר לדוגמה בוחרים מתוך ההדמיות.</p></fieldset>
+   <p class="err" data-ferr role="alert" hidden></p>
+   <div class="fbtns"><button class="btn btn-olive" type="submit" data-fsave>שמירה ופרסום באתר</button><button class="btn btn-line" type="button" data-fcancel>ביטול</button></div>
+  </form>
+ </section>
+
+ <section class="panel" id="p-settings" role="tabpanel" aria-labelledby="t-settings" hidden>
+  <div class="set">
+   <div class="card"><h2>הודעה בראש האתר</h2><p>למשל: "המשרד סגור ביום שישי הקרוב". שדה ריק לא מופיע באתר.</p>
+    <div class="line"><label class="sr-only" for="notice">טקסט ההודעה</label><input type="text" id="notice" data-notice maxlength="160"><button class="btn btn-olive" type="button" data-notice-save>שמירה</button><button class="btn btn-line" type="button" data-notice-clear>ניקוי</button></div></div>
+   <div class="card"><h2>איפוס הדוגמה</h2><p>מחזיר את כל הנכסים, הפניות וההודעה למצב ההתחלה. משפיע רק על הדפדפן הזה.</p><p><button class="btn btn-danger" type="button" data-reset-all>איפוס הדוגמה</button></p></div>
+  </div>
+ </section>
+</main>
+<p class="toast" data-toast role="status" aria-live="polite"></p>
+<script src="/demo/realestate/realestate.js"></script>
+<script src="/demo/realestate/admin/admin.js"></script>
+</body>
+</html>

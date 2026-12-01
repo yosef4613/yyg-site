@@ -33,6 +33,9 @@ CARDS = [
  dict(slug='zimmer', price=6190,
       he=dict(kind='אתר תדמית עם לוח זמינות', name='קורת עץ: בקתות בעמק', text='לוח תאריכים פנויים עם מחיר לכל לילה, ובקשת הזמנה ישירה בלי עמלות. מסך עדכון שבו הבעלים חוסם תאריכים ומשנה מחירים מהטלפון.', admin='למסך העדכון'),
       en=dict(kind='Business website with an availability calendar', name='Koret Etz: cabins in the valley', text='A calendar of free nights with the price of each night, and a direct booking request with no commission. An update screen where the owner blocks dates and changes prices from his phone.', admin='The update screen')),
+ dict(slug='realestate', price=10200,
+      he=dict(kind='אתר תדמית עם מאגר נכסים', name='כתובת: תיווך נדל״ן בעמק', text='מאגר דירות, בתים וחנויות עם סינון חי לפי אזור, חדרים ומחיר, עמוד לכל נכס עם גלריה ופנייה, והערכת החזר חודשי. מסך ניהול שבו המתווך מוסיף נכסים ומסמן "נמכר".', admin='לניהול הנכסים'),
+      en=dict(kind='Business website with property listings', name='Ktovet: real estate in the valley', text='Apartments, houses and shops with live filters by area, rooms and price, a page for each property with a gallery and an inquiry form, and a monthly payment estimate. An admin screen where the broker adds properties and marks them sold.', admin='The property admin')),
 
 ]
 
