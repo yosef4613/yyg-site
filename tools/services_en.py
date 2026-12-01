@@ -517,11 +517,59 @@ SPEC = {
 <li><b>Who's behind it</b>: the management, the staff and the mission.</li>
 </ul>''',
 }
+# Synagogue: a service page of its own (the competitor report found no website provider on page one for this search). Based on the "Nachalat Yitzchak" demo and the price list
+PAGES.append(dict(
+    slug='synagogue', kw='synagogue website design',
+    title='Synagogue website design: prayer times, donations and dedications | YYG Web Design',
+    desc='A synagogue website the gabbai updates from his phone: prayer and class times, credit card donations, a campaign with a goal meter, and dedications. 3 complete designs to choose from before the build.',
+    h1='Synagogue website design: prayer times the gabbai updates from his phone',
+    lead='Prayer and class times that update in a minute, credit card donations and dedications, and a campaign with a goal meter. You can see the whole process on an example synagogue, from the questionnaire to the gabbai screen.',
+    price='₪4,900', price_n=4900, service='Synagogue website design',
+    body='''<h2>What a synagogue website needs</h2>
+<ul>
+<li><b>Prayer times that are always right</b>: the gabbai updates them from his phone, on Motzaei Shabbat or midweek, and what the site says is what happens in shul. Including Mincha and Maariv as they move through the year.</li>
+<li><b>Classes and community notices</b>: a schedule of classes for every level, and what's coming up in the next few weeks.</li>
+<li><b>Credit card donations</b>: one-off or a monthly standing order, on the payment company's secure page, and anyone who asks appears anonymously on the donor list.</li>
+<li><b>A campaign with a goal meter</b>: how much was raised, how much is left, what the money is for, and a list of partners.</li>
+<li><b>Dedications and memorials</b>: a dedications price list and a memorial board, in memory of loved ones, in honor of the family, or for a simcha.</li>
+<li><b>The hall for simchas</b>: details, photos of the space and an inquiry form.</li>
+</ul>
+<h2>What suits the community</h2>
+<ul>
+<li><b>No photos of people praying</b>, and if the community asks, no photos of people at all. Instead: the building, the sanctuary, and renders I prepare.</li>
+<li><b>No holy names in the text</b> and no verses on the images.</li>
+<li><b>A clean site</b> that loads from one server, with no videos or maps loaded from other sites, so it's easy to approve on filtered internet.</li>
+</ul>
+<h2>An example: the "Nachalat Yitzchak" synagogue</h2>
+<p>A fictional example synagogue that went through the whole process like a real client: questionnaire, quote, 3 designs, feedback, the final version and the gabbai screen. The gabbai asked for two things: to update prayer times himself from his phone, and a campaign to renovate the sanctuary with donations and dedications.</p>
+<p><a class="text-link" href="/en/demo/shul/">See the whole process</a> · <a class="text-link" href="/en/demo/shul/final/">The final version</a> · <a class="text-link" href="/en/demo/shul/admin/">The gabbai screen</a></p>
+<h2>What's included</h2>
+{incl}
+<h2>Price</h2>
+<p>The base is a <a class="text-link" href="/en/services/business-website.html">business website</a> from ₪4,900, and you add only what the synagogue needs:</p>
+<div class="g-scroll"><table class="g-table">
+<thead><tr><th>Module</th><th>Price</th><th>What it gives you</th></tr></thead>
+<tbody>
+<tr><td>Prayer and class times</td><td>₪700</td><td>A schedule the gabbai updates himself from his phone</td></tr>
+<tr><td>Credit card donations</td><td>₪1,200</td><td>One-off donations and standing orders</td></tr>
+<tr><td>Campaign</td><td>₪800</td><td>A goal meter showing how much was raised, and a list of partners</td></tr>
+<tr><td>Mailing list and 3 email templates</td><td>₪900</td><td>Updates for the community, for those who signed up, with an unsubscribe link</td></tr>
+</tbody></table></div>
+<p>For example, "Nachalat Yitzchak": a business website ₪4,900, prayer times ₪700, donations ₪1,200 and a campaign ₪800, ₪7,600 in total. No VAT is added. These are starting prices, and the exact price comes in the quote by email.</p>
+{how}''',
+    faq=[('How much does a synagogue website cost?', 'A business website starts at ₪4,900, and you add modules as needed: prayer and class times ₪700, credit card donations ₪1,200 and a campaign ₪800. A synagogue with all of these, like the example, comes to ₪7,600. No VAT is added.'),
+         ('Can the gabbai update it himself?', 'Yes. There is a simple update screen that works on a phone: change the time, save, and it shows on the site. In a short training session I show exactly how.'),
+         ('Can people donate anonymously?', 'Yes. The donor chooses whether to appear on the donor list by family name, or anonymously.'),
+         ('Will the site suit a Haredi community?', 'Yes. The content and images are chosen for the community: no photos of people praying, and if you want, no photos of people at all, and no holy names in the text.')],
+    related=['institutions', 'business-website'],
+))
+next(x for x in PAGES if x['slug'] == 'institutions')['related'].insert(0, 'synagogue')
+
 for _p in PAGES:
     _p['body'] = _p['body'] + '\n' + SPEC.get(_p['slug'], '') + '\n' + (WHY if _p['slug'] != 'logo-branding' else '')
 GUIDE_LINKS = [('website-cost', 'How much does a business website cost?'), ('how-long-to-build', 'How long does it take to build a website?'), ('choose-web-designer', 'How to choose who builds your website')]
 NAMES = {p['slug']: p['h1'] for p in PAGES}
-SHORT = {'landing-page': 'Landing pages', 'business-website': 'Business websites', 'online-store': 'Online stores', 'institutions': 'Institutions and classes', 'catering': 'Catering and food', 'professionals': 'Trades and services', 'logo-branding': 'Logo and branding'}
+SHORT = {'landing-page': 'Landing pages', 'business-website': 'Business websites', 'online-store': 'Online stores', 'institutions': 'Institutions and classes', 'synagogue': 'Synagogues', 'catering': 'Catering and food', 'professionals': 'Trades and services', 'logo-branding': 'Logo and branding'}
 FOOT_SV = ' · '.join(f'<a class="foot-link" href="/en/services/{k}.html">{v}</a>' for k, v in SHORT.items())
 
 

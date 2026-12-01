@@ -1477,3 +1477,5 @@ html.motion-off::view-transition-old(root),html.motion-off::view-transition-new(
  .g-cards-sm td[data-label]::before{content:attr(data-label);color:var(--muted);font-weight:600}
  .g-cards-sm td.p{color:#fff;font-weight:700}
 }
+/* בהדפסה הכול גלוי, גם מה שעוד לא נכנס בגלילה */
+@media print{.rv,.rvw .wd,.sec-title.rvw::after{opacity:1!important;transform:none!important;transition:none!important}}

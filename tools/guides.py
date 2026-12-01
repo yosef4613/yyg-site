@@ -43,7 +43,7 @@ STYLE = '''<style>
  .g-card span{display:block;margin-top:6px;color:var(--muted)}
 </style>'''
 
-FOOT_SV = ' · '.join(f'<a class="foot-link" href="/services/{k}.html">{v}</a>' for k, v in [('landing-page', 'דף נחיתה'), ('business-website', 'אתר לעסק'), ('online-store', 'חנות אינטרנטית'), ('institutions', 'מוסדות וחוגים'), ('catering', 'קייטרינג ועסקי אוכל'), ('professionals', 'בעלי מקצוע'), ('logo-branding', 'לוגו ומיתוג')])
+FOOT_SV = ' · '.join(f'<a class="foot-link" href="/services/{k}.html">{v}</a>' for k, v in [('landing-page', 'דף נחיתה'), ('business-website', 'אתר לעסק'), ('online-store', 'חנות אינטרנטית'), ('institutions', 'מוסדות וחוגים'), ('synagogue', 'בתי כנסת'), ('catering', 'קייטרינג ועסקי אוכל'), ('professionals', 'בעלי מקצוע'), ('logo-branding', 'לוגו ומיתוג')])
 
 
 def page(slug, title, desc, h1, lead, body, faq=None, related=()):
@@ -479,7 +479,7 @@ open(f'{root}/guides/index.html', 'w').write(page('index', 'מדריכים לב�
 
 # מפת האתר
 urls = [('', '1.0'), ('guides/', '0.6')] + [(f'guides/{s}.html', '0.7') for s, *_ in G] + [('accessibility.html', '0.3'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('questionnaire/', '0.6'), ('feedback/', '0.4'), ('demo/', '0.7'), ('demo/optika/', '0.7'), ('demo/shop/', '0.7'), ('demo/basic/', '0.6'), ('demo/landing/', '0.6'), ('demo/donate/', '0.6'), ('demo/shul/', '0.6'), ('pricing/', '0.8'), ('about/', '0.6'), ('contact/', '0.6')]
-SV = ['landing-page', 'business-website', 'online-store', 'institutions', 'catering', 'professionals', 'logo-branding']
+SV = ['landing-page', 'business-website', 'online-store', 'institutions', 'synagogue', 'catering', 'professionals', 'logo-branding']
 urls += [('work/', '0.8'), ('work/hakef.html', '0.8'), ('work/pirchei-shomayim.html', '0.8'), ('en/work/', '0.6'), ('en/work/hakef.html', '0.6'), ('en/work/pirchei-shomayim.html', '0.6')]
 urls += [('services/', '0.8')] + [(f'services/{s}.html', '0.8') for s in SV] + [('en/services/', '0.6')] + [(f'en/services/{s}.html', '0.6') for s in SV]
 urls += [('en/', '0.9'), ('en/guides/', '0.5')] + [(f'en/guides/{s}.html', '0.6') for s, *_ in G] + [('en/accessibility.html', '0.2'), ('en/privacy.html', '0.2'), ('en/terms.html', '0.2'), ('en/questionnaire/', '0.4'), ('en/feedback/', '0.3'), ('en/demo/', '0.5'), ('en/demo/optika/', '0.5'), ('en/demo/shop/', '0.5'), ('en/demo/basic/', '0.4'), ('en/demo/landing/', '0.4'), ('en/demo/donate/', '0.4'), ('en/demo/shul/', '0.4'), ('en/pricing/', '0.6'), ('en/about/', '0.4'), ('en/contact/', '0.4')]
