@@ -25,7 +25,7 @@
 <link rel="preload" href="assets/fonts/karantina-700-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-700-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=60">
+<link rel="stylesheet" href="assets/site.css?v=61">
 <script>(function(){var s=null;try{s=localStorage.getItem('yyg-motion')}catch(e){}if(s==='off'||(!s&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('motion-off')})()</script>
 <script src="/assets/q.js" defer></script>
 <script defer src="assets/site.js?v=46"></script>
@@ -94,7 +94,7 @@
    <p class="lead">משלמים 30% כדי להתחיל, ומקבלים 3 עיצובים מלאים של האתר שלכם, עם התוכן שלכם. בוחרים את מה שאהבתם, ואם אף אחד לא מתאים, לא ממשיכים ולא משלמים יותר. אחר כך אני בונה, מעלה לאוויר ומלמד אתכם לעדכן לבד.</p>
    <div class="hero-cta">
     <a class="btn btn-gold" href="/questionnaire/" data-q="src=hero">להצעת מחיר אמיתית</a>
-    <a class="text-link hero-ql-btn" href="#contact" aria-controls="ql-hero" aria-expanded="false">השאירו פרטים ואחזור אליכם</a>
+    <a class="btn btn-line hero-ql-btn" href="#contact" aria-controls="ql-hero" aria-expanded="false">השאירו פרטים ואחזור אליכם</a>
     <p class="cta-note">השאלון לוקח 10 דקות, ובסופו רואים מיד הערכת מחיר. רק רוצים כיוון? <a class="text-link" href="#plan">3&nbsp;שאלות במחשבון</a></p>
    </div>
    <form class="quick-lead ql-hero" id="ql-hero" method="post" action="/send.php" novalidate aria-labelledby="ql-hero-t" data-msg="callback" hidden>
@@ -182,7 +182,7 @@
     <li>
      <h3>3 עיצובים מלאים</h3>
      <p>3 עיצובים מלאים עם התוכן שלכם. גוללים בהם בטלפון כמו באתר אמיתי.</p>
-     <a class="text-link" href="#examples">5 פרויקטים לדוגמה, מהשאלון ועד הגרסה הסופית</a>
+     <a class="text-link" href="#examples">7 פרויקטים לדוגמה, מהשאלון ועד הגרסה הסופית</a>
     </li>
     <li>
      <h3>משוב ובחירה</h3>
@@ -199,7 +199,7 @@
     </li>
    </ol>
   </div>
-  <div class="process-cta">
+  <div class="process-cta" data-nosnippet>
    <a class="btn btn-gold" href="/questionnaire/" data-q="src=process">להתחיל את השאלון (10 דקות)</a>
    <p>דף נחיתה מ־2,290&nbsp;₪, אתר תדמית מ־4,900&nbsp;₪, וההצעה המסודרת מגיעה במייל תוך יום עבודה. אתם מדברים עם אותו אדם מההתחלה ועד הסוף. <a class="text-link" href="#plan">רק רוצים כיוון? 3&nbsp;שאלות</a></p>
   </div>
@@ -364,7 +364,7 @@
 
 
 <!-- דוגמה חינם: שאלון קצר והערכת מחיר -->
-<section class="plan" id="plan" aria-labelledby="plan-title">
+<section class="plan" id="plan" aria-labelledby="plan-title" data-nosnippet>
  <div class="wrap plan-grid">
   <div class="plan-intro">
    <h2 id="plan-title" class="sec-title">כמה יעלה האתר שלכם?</h2>
@@ -455,7 +455,7 @@
 </section>
 
 <!-- מסלולים: מה מקבלים בכל הצעה -->
-<section class="pkgs-sec" id="packages" aria-labelledby="pkgs-title">
+<section class="pkgs-sec" id="packages" aria-labelledby="pkgs-title" data-nosnippet>
  <div class="wrap">
   <h2 id="pkgs-title" class="sec-title">מה מקבלים בכל מסלול</h2>
   <p class="hand-note">המחיר ידוע מראש, בלי הפתעות</p>
@@ -651,7 +651,7 @@
 </section>
 
 <!-- examples:start -->
-<section class="examples-sec" id="examples" aria-labelledby="examples-title">
+<section class="examples-sec" id="examples" aria-labelledby="examples-title" data-nosnippet>
  <div class="wrap">
   <h2 id="examples-title" class="sec-title">פרויקטים לדוגמה: כל התהליך, מההתחלה ועד הסוף</h2>
   <p class="sec-lead">7 עסקים דמיוניים שעברו בדיוק את מה שעובר לקוח אמיתי: שאלון, הצעת מחיר, 3 עיצובים שונים לגמרי, משוב, גרסה סופית ומסך ניהול. מסודרים לפי המסלול והמחיר, כדי שתראו מה מקבלים בכל אחד. אלה דוגמאות, לא אתרים חיים של עסקים.</p>
@@ -717,7 +717,7 @@
 </section>
 
 <!-- שאלות -->
-<section class="faq" id="faq" aria-labelledby="faq-title">
+<section class="faq" id="faq" aria-labelledby="faq-title" data-nosnippet>
  <div class="wrap">
   <h2 id="faq-title" class="sec-title">שאלות נפוצות</h2>
   <p class="hand-note">לא מצאתם תשובה? אפשר פשוט לשאול אותי</p>

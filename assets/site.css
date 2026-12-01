@@ -71,10 +71,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .btn{background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.5em;border-radius:999px;font:700 1.02rem/1.2 var(--font);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s,transform .15s}
 .btn-sm{min-height:40px;padding:.45em 1.05em;font-size:.95rem;font-weight:600}
 .btn-gold{position:relative;overflow:hidden;isolation:isolate;color:var(--gold-ink);background:linear-gradient(180deg,#F8DE88 0%,#E9BC4C 45%,#C99528 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(120,80,10,.35),0 16px 36px -14px rgba(227,179,65,.8),0 2px 0 rgba(0,0,0,.35)}
-.btn-gold::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;width:45%;right:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg);transition:right .55s ease}
+.btn-gold::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;width:45%;right:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(0) skewX(-18deg);transition:transform .55s ease}
 .btn-gold:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(120,80,10,.35),0 22px 44px -14px rgba(227,179,65,.9),0 2px 0 rgba(0,0,0,.35)}
-.btn-gold:focus-visible::after{right:120%}
-@media (hover:hover){.btn-gold:hover::after{right:120%}}   /* בטלפון "ריחוף" נשאר דבוק אחרי נגיעה, ואז הברק רץ בזמן גלילה */
+.btn-gold:focus-visible::after{transform:translateX(-400%) skewX(-18deg)}
+@media (hover:hover){.btn-gold:hover::after{transform:translateX(-400%) skewX(-18deg)}}   /* בטלפון "ריחוף" נשאר דבוק אחרי נגיעה, ואז הברק רץ בזמן גלילה */
 .btn-gold:active{transform:translateY(0)}
 .btn-line{border-color:rgba(227,179,65,.55);color:var(--text)}
 .btn-line:hover{border-color:var(--gold);background:rgba(227,179,65,.08)}
@@ -632,7 +632,7 @@ html:not(.motion-off) .race.is-running .race-clock{opacity:1}
 .field input[aria-invalid="true"]{border-color:#E57373}
 .hp{position:absolute!important;width:1px;height:1px;opacity:0;pointer-events:none}
 .lead-submit{width:100%;margin-top:4px}
-.lead-submit.is-cue::after{right:120%;transition:right .9s ease .2s}
+.lead-submit.is-cue::after{transform:translateX(-400%) skewX(-18deg);transition:transform .9s ease .2s}
 .lead-privacy{font-size:.8rem;color:var(--muted);line-height:1.5}
 .lead-status{min-height:1.4em;font-size:.95rem;color:#D7DDE6}
 .lead-status.is-ok{color:#fff;font-weight:600}
@@ -1321,8 +1321,8 @@ html[dir="ltr"] .ribbon-track{animation-name:ribbon-ltr}
 
 /* 5. ברק שעובר על הכפתור הראשי כל כמה שניות */
 .btn-gold::after{animation:sheen 6s ease-in-out 2.5s infinite}
-@keyframes sheen{0%,72%{right:-60%}86%,100%{right:120%}}
-.btn-gold:hover::after{animation:none;right:120%}
+@keyframes sheen{0%,72%{transform:translateX(0) skewX(-18deg)}86%,100%{transform:translateX(-400%) skewX(-18deg)}}
+.btn-gold:hover::after{animation:none;transform:translateX(-400%) skewX(-18deg)}
 
 /* 6. כניסה עדינה של תוכן כשמגיעים אליו */
 .rv{opacity:0;transform:translate3d(0,28px,0) scale(.985);transition:opacity .7s ease calc(var(--rv-i,0) * 90ms),transform .85s cubic-bezier(.2,.75,.2,1) calc(var(--rv-i,0) * 90ms)}
@@ -1376,7 +1376,11 @@ html.motion-off .faq-list details::details-content{transition:none}
 
 /* ===== v14: דוח המתחרים. פנייה בלי שאלון, ועבודות חיות כבר בפתיחה ===== */
 .hero-cta .cta-note{flex-basis:100%;max-width:46ch}
-.hero-ql-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 2px;font-weight:700;color:#fff}
+.hero-ql-btn.btn{gap:10px;padding-inline:1.1em 1.4em;color:#fff;border-color:rgba(52,211,153,.6);background:rgba(52,211,153,.06)}
+.hero-ql-btn.btn:hover,.hero-ql-btn.btn:focus-visible{border-color:var(--c-mint);background:rgba(52,211,153,.13)}
+.hero-ql-btn[aria-expanded="true"]{border-color:var(--c-sky);background:rgba(96,165,250,.1)}
+@media (min-width:701px){.hero-cta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 14px}}
+@media (max-width:560px){.hero-cta .btn{width:100%}}
 .hero-ql-btn::before{content:"";width:22px;height:22px;flex-shrink:0;border-radius:50%;background:var(--c-mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0d11' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16v10H8l-4 3z'/%3E%3C/svg%3E") center/14px no-repeat}
 .hero-ql-btn[aria-expanded="true"]::before{background-color:var(--c-sky)}
 .quick-lead[hidden]{display:none}
@@ -1407,3 +1411,5 @@ html.motion-off .faq-list details::details-content{transition:none}
 }
 html.motion-off .ql-hero{animation:none}
 html.motion-off .hl-sites a{transition:none}
+
+/* ===== v15: מהירות. הברק בכפתור זז ב־transform, בלי חישוב פריסה בכל פריים ===== */

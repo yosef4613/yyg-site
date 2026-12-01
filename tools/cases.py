@@ -370,7 +370,7 @@ for lang in ('he', 'en'):
         rel = ('<aside class="g-rel" aria-labelledby="rel-t"><h2 id="rel-t">' + T[lang]['rel'] + '</h2><ul>' +
                f'<li><a class="text-link" href="{base}work/{other["slug"]}.html">{other[lang]["name"]}</a></li>' +
                f'<li><a class="text-link" href="{base}services/{c["svc"]}.html">{d["svc_name"]}</a></li>' +
-               f'<li><a class="text-link" href="{base}demo/">{"5 פרויקטים לדוגמה, מהשאלון ועד הגרסה הסופית" if lang == "he" else "5 example projects, from questionnaire to final version"}</a></li>' +
+               f'<li><a class="text-link" href="{base}#examples">{"7 פרויקטים לדוגמה, מהשאלון ועד הגרסה הסופית" if lang == "he" else "7 example projects, from questionnaire to final version"}</a></li>' +
                '</ul></aside>')
         path = f'{base}work/{c["slug"]}.html'
         other_path = (f'/en/work/{c["slug"]}.html' if lang == 'he' else f'/work/{c["slug"]}.html')
@@ -378,9 +378,9 @@ for lang in ('he', 'en'):
                                                     [(base, home), (base + 'work/', work_n), (path, d['name'])], f'{c["card_img"]}-1200.webp', other_path))
     he = lang == 'he'
     idx_body = '<div class="cs-cards">' + ''.join(card(lang, c, base) for c in CASES) + '</div>\n' + (
-        '<h2>רוצים לראות את התהליך מקרוב?</h2><p>חמישה פרויקטים לדוגמה, לעסקים מסוגים שונים, מהשאלון ועד הגרסה הסופית: העיצובים שהוצגו, מה נבחר, ואיך זה נראה באוויר. הם מסומנים כדוגמה, כדי שיהיה ברור מה אמיתי ומה הדגמה. <a class="text-link" href="/demo/">לפרויקטים לדוגמה</a></p>'
+        '<h2>רוצים לראות את התהליך מקרוב?</h2><p>שבעה פרויקטים לדוגמה, לעסקים מסוגים שונים, מהשאלון ועד הגרסה הסופית: העיצובים שהוצגו, מה נבחר, ואיך זה נראה באוויר. הם מסומנים כדוגמה, כדי שיהיה ברור מה אמיתי ומה הדגמה. <a class="text-link" href="/#examples">לכל שבעת הפרויקטים לדוגמה</a></p>'
         if he else
-        '<h2>Want a closer look at the process?</h2><p>Five example projects for different kinds of businesses, from the questionnaire to the final version: the designs shown, what was chosen, and how it looks live. They are labeled as examples, so it is always clear what is real and what is a demo. <a class="text-link" href="/en/demo/">See the example projects</a></p>')
+        '<h2>Want a closer look at the process?</h2><p>Seven example projects for different kinds of businesses, from the questionnaire to the final version: the designs shown, what was chosen, and how it looks live. They are labeled as examples, so it is always clear what is real and what is a demo. <a class="text-link" href="/en/#examples">See all seven example projects</a></p>')
     (out / 'index.html').write_text(page(lang, base + 'work/',
         'עבודות: אתרים שבניתי לעסקים ולמוסדות | YYG Web Design' if he else 'Work: websites I built for businesses and institutions | YYG Web Design',
         'אתרים אמיתיים שבאוויר, כל אחד עם הסיפור המלא: מה היה צריך, איך עבדנו, אילו עיצובים הוצגו ומה יצא. קייטרינג בוטיק ומקהלת ילדים.' if he else
