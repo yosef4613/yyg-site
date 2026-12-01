@@ -98,7 +98,7 @@ function call_tool(string $name, array $a, array $O): string {
             $logo = (string) ($a['logo'] ?? 'none');
             if ($logo === 'basic') { $total += 590; $lines[] = ($he ? 'לוגו בסיסי: ' : 'Basic logo: ') . nis(590); }
             if ($logo === 'pro') { $total += 1500; $lines[] = ($he ? 'לוגו מקצועי: ' : 'Professional logo: ') . nis(1500); }
-            $lines[] = ($he ? 'הערכה: ' : 'Estimate: ') . ($type === 'landing_basic' ? '' : $from) . nis($total) . ($he ? ' (הערכה, בלי תוספת מע״מ)' : ' (an estimate, no VAT added)');
+            $lines[] = ($he ? 'הערכה: ' : 'Estimate: ') . ($type === 'landing_basic' ? '' : $from) . nis($total) . ($he ? ' (הערכה, לא מוסיפים מע״מ)' : ' (an estimate, no VAT added)');
             $lines[] = $he ? 'זו הערכה ראשונית. הצעת מחיר מסודרת מגיעה אחרי שאלון קצר: https://yygweb.com/questionnaire/' : 'This is a first estimate. A formal quote comes after a short questionnaire: https://yygweb.com/en/questionnaire/';
             return implode("\n", $lines);
         case 'list_examples':

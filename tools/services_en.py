@@ -36,7 +36,7 @@ COMMON_INCL = [
 ]
 HOW = '''<h2>How it works</h2>
 <ol>
-<li><b>A short call</b>: what your business does, who it serves and what the website needs to achieve. Then you get a formal quote.</li>
+<li><b>A short questionnaire</b>: what your business does, who it serves and what the website needs to achieve. At the end you see a price estimate, then a formal quote arrives by email. Prefer to talk? A call works too.</li>
 <li><b>Start with 30%</b>: and get 3 designs with your own content. You scroll through them on your phone, just like a real website.</li>
 <li><b>You choose a direction</b>: you pay another 40%, and we move on to the build.</li>
 <li><b>Build and review</b>: you review and approve everything, and pay the remaining 30% before the site goes live.</li>
@@ -74,7 +74,7 @@ PAGES = [
 <h2>Price</h2>
 <p><b>From ₪2,290</b>, no VAT is added. This is a starting price: the exact price depends on what the page needs, and it comes in a formal quote by email before we start. A second language (Hebrew or English): ₪700.</p>
 {how}''',
-        faq=[('Is there a cheaper option?', 'Yes. A basic landing page starts at ₪1,490: one page with up to 5 sections, one design, one revision round, you provide the text, and one month of support. It is ready within 4 business days: 2 for the design and 2 for the build. You pay 50% at the start and 50% before the site goes live. My next 5 clients also get a launch price of 10% off, in return for letting me show their site in my work with a written testimonial.'),
+        faq=[('Is there a cheaper option?', 'Yes. A basic landing page starts at ₪1,490: one page with up to 5 sections, one design, one revision round, you provide the text, and one month of support. It is ready within 4 business days: 2 for the design and 2 for the build. You pay 50% at the start and 50% before the site goes live. My next 5 clients also get a launch price of 10% off, in return for letting me show their site in my work.'),
              ('How long does it take to build a landing page?', 'Up to 7 business days from the day I receive all the materials: 3 for the designs and 4 for the build. Days spent waiting for your reply are not counted.'),
              ('Can I expand the landing page into a full website later?', "Yes. The landing page becomes the home page or one of the pages of the website, so we don't start from scratch."),
              ('Does a landing page show up on Google?', "Yes. It's built ready for Google, but it usually shows up for fewer searches than a full website, because it has fewer pages."),
@@ -134,9 +134,9 @@ PAGES = [
     ),
     dict(
         slug='institutions', kw='Website for institutions, nonprofits and classes',
-        title='Websites for institutions, nonprofits and classes | YYG Web Design',
+        title='Websites for nonprofits and institutions: donations, registration, updates | YYG Web Design',
         desc='Websites for institutions, nonprofits, synagogues and classes, with what you need: sign-ups, schedules, card donations and a mailing list. 3 designs first.',
-        h1='Website for institutions, nonprofits and classes', lead='A website that showcases your activities and takes organized sign-ups: parents and participants find what suits them and sign up right from their phones.',
+        h1='Website for nonprofits and institutions: donations, registration and updates in one place', lead='A website that showcases your activities and takes organized sign-ups: parents and participants find what suits them and sign up right from their phones.',
         price='4,900', price_n=4900, service='Website for institutions, nonprofits and classes',
         body='''<h2>What an institution's website needs</h2>
 <ul>

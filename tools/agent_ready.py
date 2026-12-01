@@ -150,10 +150,11 @@ def offers_ld(lang):
 def pricing(lang):
     he = lang == 'he'; base = '/' if he else '/en/'
     days = lambda d: (f'עד {d} ימי עבודה' if he else f'up to {d} business days')
-    rows = ''.join(f'<tr><td><b>{E(p["name"][lang])}</b><br>{E(p["summary"][lang])}</td><td class="p">{E(price_txt(p, he))}</td><td>{E(p["days_text"][lang]) if p.get("days_text") else days(p["days"])}</td></tr>' for p in O['packages'])
+    L1, L2 = ('מחיר', 'זמן אספקה') if he else ('Price', 'Delivery')
+    rows = ''.join(f'<tr><td><b>{E(p["name"][lang])}</b><br>{E(p["summary"][lang])}</td><td class="p" data-label="{L1}">{E(price_txt(p, he))}</td><td data-label="{L2}">{E(p["days_text"][lang]) if p.get("days_text") else days(p["days"])}</td></tr>' for p in O['packages'])
     adds = ''.join(f'<li>{E(a["name"][lang])}: <b>{E(price_txt(a, he))}</b></li>' for a in O['addons'])
     rec = ''.join(f'<li>{E(r["name"][lang])}: <b>{nis(r["price"], he)} {("לשנה" if he else "a year") if r["per"] == "year" else ("לחודש" if he else "a month")}</b></li>' for r in O['recurring'])
-    body = f'''  <div class="g-scroll"><table class="g-table">
+    body = f'''  <div class="g-scroll"><table class="g-table g-cards-sm">
    <thead><tr><th>{'מסלול' if he else 'Package'}</th><th>{'מחיר' if he else 'Price'}</th><th>{'זמן אספקה' if he else 'Delivery'}</th></tr></thead>
    <tbody>{rows}</tbody></table></div>
   <p>{E(O['vat_note'][lang])} {E(O['included_everywhere'][lang])}</p>
@@ -169,12 +170,13 @@ def pricing(lang):
    <p>{'המחירים כאן הם מחירי התחלה. המחיר הסופי נקבע לפי מה שאתם צריכים, ומגיע בהצעה מסודרת לפני שמתחילים.' if he else 'These are starting prices. The final price depends on what you need, and comes in a formal quote before we start.'}</p>
    <div class="acts"><a class="btn btn-gold" href="{base}#plan">{'למחשבון המחיר' if he else 'To the price calculator'}</a><a class="btn btn-line" href="{base}questionnaire/">{'לשאלון האפיון' if he else 'To the questionnaire'}</a></div>
   </section>'''
-    t = 'מחירון: כמה עולה דף נחיתה, אתר וחנות | YYG Web Design' if he else 'Pricing: landing pages, websites and stores | YYG Web Design'
-    d = 'המחירים של YYG Web Design: דף נחיתה מ־2,290 ₪, אתר תדמית מ־4,900 ₪, אתר תדמית מורחב מ־6,900 ₪, חנות מ־7,900 ₪, יכולות שמוסיפים, תוספות ותשלומים קבועים. בלי מע״מ.' if he else 'YYG Web Design prices: landing page from 2,290, business website from 4,900, extended business website from 6,900, online store from 7,900 (ILS), features you can add, add-ons and recurring. No VAT added.'
+    t = 'מחיר בניית אתר: דף נחיתה, אתר תדמית וחנות | YYG Web Design' if he else 'Website design prices: landing pages, websites and stores | YYG Web Design'
+    d = 'המחירים של YYG Web Design: דף נחיתה מ־2,290 ₪, אתר תדמית מ־4,900 ₪, אתר תדמית מורחב מ־6,900 ₪, חנות מ־7,900 ₪, יכולות שמוסיפים, תוספות ותשלומים קבועים. לא מוסיפים מע״מ.' if he else 'YYG Web Design prices: landing page from 2,290, business website from 4,900, extended business website from 6,900, online store from 7,900 (ILS), features you can add, add-ons and recurring. No VAT added.'
     h = 'מחירון' if he else 'Pricing'
-    lead = 'כל המסלולים, היכולות, התוספות והתשלומים הקבועים, במקום אחד. אלה מחירי התחלה בשקלים, בלי תוספת מע״מ. המחיר הסופי מגיע בהצעה במייל.' if he else 'Every package, feature, add-on and recurring cost in one place. These are starting prices in shekels (ILS), with no VAT added. The final price comes in the emailed quote.'
+    h1 = 'מחיר בניית אתר: המחירון המלא' if he else 'Website design prices: the full price list'
+    lead = 'כל המסלולים, היכולות, התוספות והתשלומים הקבועים, במקום אחד. אלה מחירי התחלה בשקלים, לא מוסיפים מע״מ. המחיר הסופי מגיע בהצעה במייל.' if he else 'Every package, feature, add-on and recurring cost in one place. These are starting prices in shekels (ILS), with no VAT added. The final price comes in the emailed quote.'
     ld = [offers_ld(lang), crumbs(lang, 'pricing', h)]
-    return page(lang, 'pricing', t, d, h, lead, body, ld, h), md_pricing(lang)
+    return page(lang, 'pricing', t, d, h1, lead, body, ld, h), md_pricing(lang)
 
 def md_pricing(lang):
     he = lang == 'he'
@@ -241,7 +243,7 @@ def contact(lang):
     body = f'  <div class="c-grid">{cg}</div>\n{form}'
     h = 'יצירת קשר' if he else 'Contact'
     t = 'יצירת קשר | YYG Web Design, עיצוב ובניית אתרים' if he else 'Contact | YYG Web Design web design and development'
-    lead = lbl('משאירים שם ומייל, ומקבלים מיד מייל אישי עם הצעד הבא. אפשר גם למלא ישר את שאלון האפיון, או להתקשר. תשובה אישית תוך יום עבודה.', 'Leave your name and email, and get a personal email with the next step right away. You can also go straight to the discovery questionnaire, or call. A personal reply within one business day.')
+    lead = lbl('משאירים שם ומייל, ומקבלים מיד מייל עם הצעד הבא. אפשר גם למלא ישר את שאלון האפיון, או להתקשר. תשובה אישית תוך יום עבודה.', 'Leave your name and email, and get an email with the next step right away. You can also go straight to the discovery questionnaire, or call. A personal reply within one business day.')
     ld = [{'@context': 'https://schema.org', '@type': 'ContactPage', 'name': h, 'url': f'{SITE}{base}contact/', 'inLanguage': lang,
            'about': dict(ORG, contactPoint={'@type': 'ContactPoint', 'telephone': '+972-54-854-0700', 'contactType': 'customer service', 'areaServed': 'IL', 'availableLanguage': ['he', 'en']})}, crumbs(lang, 'contact', h)]
     md = '\n'.join([f'# {h}: YYG Web Design', '', lead, '', f'- {"טלפון, לשיחות בלבד" if he else "Phone, calls only"}: {B["phone"]}', f'- {"זמינות" if he else "Availability"}: {B["hours"][lang]}',

@@ -7,7 +7,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # גרסת ה־CSS כמו בעמוד הבית, כדי שהשאלונים יקבלו תמיד את אותו קובץ עיצוב
 CSS_V = re.search(r'site\.css\?v=(\d+)', (ROOT / 'index.html').read_text(encoding='utf-8')).group(1)
-JS_V = "13"
+JS_V = "14"
 PAGES = {
  ('intake', 'he'): dict(path='questionnaire/index.html', alt='en/questionnaire/', title='שאלון אפיון לבניית אתר: מה חשוב לדעת לפני שמתחילים | YYG Web Design',
    desc='שאלון אפיון מלא לבניית אתר לעסק: העסק, הלקוחות, מטרת האתר, עמודים ויכולות, תוכן, עיצוב, זמנים ותקציב. כ־10 דקות, והתשובות נשמרות תוך כדי.',

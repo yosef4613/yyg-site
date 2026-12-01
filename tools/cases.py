@@ -95,9 +95,9 @@ def media(lang, d_base, d_alt, m_base, m_alt):
 </div>'''
 
 
-def dirs(items, label):
+def dirs(items, label, owner=''):
     return f'<ul class="cs-dirs" style="--n:{len(items)}" aria-label="{html.escape(label)}">' + ''.join(
-        f'<li>{img(src, w, h, "")}{name}</li>' for src, w, h, name in items) + '</ul>'
+        f'<li>{img(src, w, h, (name + " · " + owner) if owner else name)}<span aria-hidden="true">{name}</span></li>' for src, w, h, name in items) + '</ul>'
 
 
 def quote(text, who, where):
@@ -135,7 +135,7 @@ def hk(lang):
 <li><b>בנייה.</b> הכיוון שנבחר הפך לאתר קל ומהיר, עם אותן כתובות עמודים כמו באתר הקודם.</li>
 </ol>
 <figure class="cs-bp">''' + img('/assets/img/hk-bp-1200.webp', 1200, 750, 'השרטוט של דף הבית: מיקום הכותרת, הכפתור, התמונה ושורת האמון, עם הערות של מעצב', '/assets/img/hk-bp-720.webp 720w, /assets/img/hk-bp-1200.webp 1200w', '(min-width: 1000px) 920px, 92vw') + '''<figcaption>השרטוט של דף הבית, לפני שבחרנו צבעים</figcaption></figure>
-''' + dirs([(s, w, h, n[L]) for s, w, h, n in HK_DIRS], 'ארבעה מתוך ששת העיצובים שהכנתי') + '''
+''' + dirs([(s, w, h, n[L]) for s, w, h, n in HK_DIRS], 'ארבעה מתוך ששת העיצובים שהכנתי', 'עיצוב לאתר של הכיף שבאפיה') + '''
 <p>ארבעה מתוך ששת העיצובים. אותו תוכן ואותו שרטוט, ובכל אחד אווירה אחרת. ''' + ext('https://yosef4613.github.io/hakef-boutique/', 'לכל כיווני העיצוב', lang) + '''</p>
 <h2>התוצאה</h2>
 <div class="cs-stat"><div><span>האתר הקודם</span><b>8.5</b><span>שניות</span></div><i aria-hidden="true">←</i><div class="is-new"><span>האתר החי</span><b>2.9</b><span>שניות</span></div><p>פי שלושה מהר יותר, בטלפון בקליטה חלשה.</p></div>
@@ -164,7 +164,7 @@ def hk(lang):
 <li><b>Build.</b> The chosen direction became a light, fast site, with the same page addresses as the previous one.</li>
 </ol>
 <figure class="cs-bp">''' + img('/assets/img/hk-bp-1200.webp', 1200, 750, "Home page blueprint: placement of the headline, the button, the photo and the trust bar, with designer's notes", '/assets/img/hk-bp-720.webp 720w, /assets/img/hk-bp-1200.webp 1200w', '(min-width: 1000px) 920px, 92vw') + '''<figcaption>The home page blueprint, before choosing colors</figcaption></figure>
-''' + dirs([(s, w, h, n[L]) for s, w, h, n in HK_DIRS], 'Four of the six designs I made') + '''
+''' + dirs([(s, w, h, n[L]) for s, w, h, n in HK_DIRS], 'Four of the six designs I made', 'a design for the HaKef SheBaAfiya site') + '''
 <p>Four of the six designs. Same content, same blueprint, a different mood in each. ''' + ext('https://yosef4613.github.io/hakef-boutique/', 'See all the design directions', lang) + '''</p>
 <h2>The result</h2>
 <div class="cs-stat"><div><span>Previous site</span><b>8.5</b><span>seconds</span></div><i aria-hidden="true">→</i><div class="is-new"><span>Live site</span><b>2.9</b><span>seconds</span></div><p>Three times faster, on a phone with weak reception.</p></div>
@@ -209,7 +209,7 @@ def ps(lang):
 <li><b>בחירה.</b> המקהלה בחרה עיצוב ומסלול, בלי הפתעות במחיר.</li>
 <li><b>בנייה.</b> על העיצוב שנבחר בניתי את האתר שבאוויר היום, עם חיפוש חוגים, הרשמה וספריית שירים.</li>
 </ol>
-''' + dirs([(s, w, h, n[L]) for s, w, h, n in PS_DIRS], 'חמשת העיצובים שהצגתי למקהלה') + '''
+''' + dirs([(s, w, h, n[L]) for s, w, h, n in PS_DIRS], 'חמשת העיצובים שהצגתי למקהלה', 'עיצוב לאתר של פרחי שמיים') + '''
 <p>חמשת העיצובים שהמקהלה בחרה מתוכם. ''' + ext('https://yosef4613.github.io/pirchei-shomayim-designs/', 'לחמשת העיצובים', lang) + '''</p>
 <h2>התוצאה</h2>
 <ul>
@@ -235,7 +235,7 @@ def ps(lang):
 <li><b>Choosing.</b> The choir picked a design and a package, with no surprises in the price.</li>
 <li><b>Build.</b> On the chosen design I built the site that's live today, with class search, registration and a song library.</li>
 </ol>
-''' + dirs([(s, w, h, n[L]) for s, w, h, n in PS_DIRS], 'The five designs I showed the choir') + '''
+''' + dirs([(s, w, h, n[L]) for s, w, h, n in PS_DIRS], 'The five designs I showed the choir', 'a design for the Pirchei Shomayim site') + '''
 <p>The five designs the choir chose from. ''' + ext('https://yosef4613.github.io/pirchei-shomayim-designs/', 'See all five designs', lang) + '''</p>
 <h2>The result</h2>
 <ul>
@@ -355,7 +355,7 @@ def page(lang, path, title, desc, h1, lead, body, crumbs, og_img, other_path):
 def card(lang, c, base):
     d = c[lang]
     more = 'לסיפור המלא' if lang == 'he' else 'Read the full story'
-    return (f'<a class="cs-card" href="{base}work/{c["slug"]}.html">' + img(f'/assets/img/{c["card_img"]}-720.webp', 720, 450, '') +
+    return (f'<a class="cs-card" href="{base}work/{c["slug"]}.html">' + img(f'/assets/img/{c["card_img"]}-720.webp', 720, 450, ('דף הבית של ' if lang == 'he' else 'The home page of ') + d['name']) +
             f'<div><b>{d["name"]}</b><span>{d["card"]}</span><em>{more}</em></div></a>')
 
 

@@ -19,8 +19,8 @@ CARDS = [
       he=dict(kind='דף נחיתה עם מסך עדכון', name='צלול: חנות משקפיים', text='דף נחיתה, ומסך קטן שבו בעל החנות מעדכן לבד את שעות הפתיחה והמבצע מהטלפון. הדף מראה "פתוח עכשיו" לפי השעון.', admin='למסך השעות'),
       en=dict(kind='Landing page with an update screen', name='Tzalul: an eyewear shop', text='A landing page, plus a small screen where the owner updates the opening hours and the promotion himself from his phone. The page shows "open now" by the clock.', admin='The hours screen')),
  dict(slug='', price=4900,
-      he=dict(kind='אתר תדמית', name='ענף: נגריה לרהיטים בהתאמה', text='שאלון של 60 תשובות, שלושה כיוונים שונים, גרסה סופית לפי המשוב, ומסך שבו בעל הנגריה מוסיף עבודות לגלריה.', admin='למסך הניהול'),
-      en=dict(kind='Business website', name='Anaf: a custom furniture carpentry shop', text='A 60-answer questionnaire, three different directions, a final version based on the feedback, and a screen where the owner adds projects to the gallery.', admin='The admin screen')),
+      he=dict(kind='אתר תדמית', name='ענף: נגריה לרהיטים בהתאמה', text='שאלון אפיון מלא, שלושה כיוונים שונים, גרסה סופית לפי המשוב, ומסך שבו בעל הנגריה מוסיף עבודות לגלריה.', admin='למסך הניהול'),
+      en=dict(kind='Business website', name='Anaf: a custom furniture carpentry shop', text='A full project questionnaire, three different directions, a final version based on the feedback, and a screen where the owner adds projects to the gallery.', admin='The admin screen')),
  dict(slug='donate', price=6900,
       he=dict(kind='אתר לעמותה עם תרומות', name='סל ברכה: סלי מזון לשבת ולחג', text='תרומות באשראי, חד־פעמי או בהוראת קבע, וקמפיין עם מד יעד ורשימת תורמים שמתעדכנים לבד. מסך ניהול לקמפיין ולתרומות במזומן.', admin='לניהול הקמפיין'),
       en=dict(kind='Nonprofit site with donations', name='Sal Bracha: Shabbat and holiday food baskets', text='Card donations, one-time or monthly, and a campaign with a goal meter and a donor list that update themselves. An admin screen for the campaign and cash donations.', admin='The campaign admin')),
@@ -50,7 +50,7 @@ def block(he):
         case = ('/' if he else '/en/') + pfx
         price = f'{c["price"]:,} ₪' if he else f'₪{c["price"]:,}'
         out.append(f'''    <article class="ex-card">
-     <a class="ex-img" href="{case}" tabindex="-1" aria-hidden="true"><img src="/{pfx}shots/final-d-480.webp" srcset="/{pfx}shots/final-d-480.webp 480w, /{pfx}shots/final-d-720.webp 720w, /{pfx}shots/final-d.webp 960w" sizes="(min-width: 1000px) 33vw, (min-width: 700px) 50vw, 92vw" width="960" height="660" alt="" loading="lazy"><span class="ex-flag">{E(T['flag'])}</span></a>
+     <a class="ex-img" href="{case}" tabindex="-1" aria-hidden="true"><img src="/{pfx}shots/final-d-480.webp" srcset="/{pfx}shots/final-d-480.webp 480w, /{pfx}shots/final-d-720.webp 720w, /{pfx}shots/final-d.webp 960w" sizes="(min-width: 1000px) 33vw, (min-width: 700px) 50vw, 92vw" width="960" height="660" alt="{E(('הגרסה הסופית: ' if he else 'The final version: ') + t['name'])}" loading="lazy"><span class="ex-flag">{E(T['flag'])}</span></a>
      <div class="ex-body"><p class="ex-kind">{E(t['kind'])} · {E(T['price'])} {price}</p><h3 class="ex-name"><a href="{case}">{E(t['name'])}</a></h3><p class="ex-text">{E(t['text'])}</p>
       <p class="ex-links"><a class="btn btn-line" href="{case}">{E(T['all'])}</a> <a class="text-link" href="/{pfx}final/">{E(T['final'])}</a> {f' <a class="text-link" href="/{pfx}admin/">{E(t["admin"])}</a>' if c.get('admin', True) else ''}</p></div>
     </article>''')

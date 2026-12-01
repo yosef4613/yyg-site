@@ -29,13 +29,13 @@ Full pricing: https://yygweb.com/en/pricing/
 
 30% to start and get 3 designs of your site, 40% after you choose a design, and 30% at the end, after your approval and before going live. For the basic landing page: 50% upfront and 50% at the end.
 
-For the next 5 clients: 10% off, in return for showing the site in my work with a written testimonial.
+For the next 5 clients: 10% off, in return for showing the site in my work.
 
 ## FAQ
 
 ### How much does a website cost?
 
-A landing page starts at ₪2,290, a business website at ₪4,900, an extended business website at ₪6,900, and an online store at ₪7,900. Features like sign-ups, donations or a mailing list are added as needed, each with its own price. These are starting prices, and no VAT is added to them. The final price depends on your needs and requirements. The price calculator gives you an estimate. At the end of the discovery questionnaire you see an estimate from your answers right away, and within one business day you get a formal, fixed quote by email, before we start. There is also a basic landing page for ₪1,490, with one design and one revision round. And my next 5 clients get a launch price: 10% off, in return for letting me show their site in my work with a written testimonial.
+A landing page starts at ₪2,290, a business website at ₪4,900, an extended business website at ₪6,900, and an online store at ₪7,900. Features like sign-ups, donations or a mailing list are added as needed, each with its own price. These are starting prices, and no VAT is added to them. The final price depends on your needs and requirements. The price calculator gives you an estimate. At the end of the discovery questionnaire you see an estimate from your answers right away, and within one business day you get a formal, fixed quote by email, before we start. There is also a basic landing page for ₪1,490, with one design and one revision round. And my next 5 clients get a launch price: 10% off, in return for letting me show their site in my work.
 
 ### How does payment work?
 
@@ -48,6 +48,10 @@ Every package except the basic landing page includes 3 design directions and 3 r
 ### What isn't included in the price?
 
 Professional photography and payment processing fees for online stores. Domain, hosting and business email are included for the first year. From the second year, it's ₪590 per year with "All-in Care" (₪890 for a store), or you move to a hosting company of your own. All of this is spelled out up front in the quote, so there are no surprises.
+
+### Why is no VAT added?
+
+I'm a VAT-exempt business (osek patur), so I don't charge VAT: the price you see is what you pay. For a private client, a nonprofit or another VAT-exempt business, that's about 18% less than a price with VAT added. A VAT-registered business reclaims VAT anyway, so for them the difference is small.
 
 ### I don't have a logo. What now?
 

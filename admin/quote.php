@@ -351,7 +351,7 @@ const BASES_EN = {
 };
 const ADDONS_EN = { page: 'An extra page', en: 'A second language version', design: 'An extra design direction', rev: 'An extra revision round or hour of work', products: '10 more products in the store', m_upd: 'An update screen for a landing page (opening hours, a promotion)', m_reg: 'An advanced sign-up form: custom fields, email confirmation and Excel export', m_sched: 'An updatable schedule or events', m_mail: 'A mailing list and 3 email templates', m_acc: 'User accounts: login, profile and history', m_don: 'Card donations, one-time and monthly', m_camp: 'A campaign with a goal meter and donor list', logo1: 'Basic logo: one sketch and one revision round', logo2: 'Professional logo: 3 directions and 3 revision rounds', brand: 'Basic branding: logo, colors, fonts, a style guide and a business card' };
 const RECURRING_EN = { care: { label: '"All-in Care": domain, hosting, business email, security, backups and fixes', note: 'from the second year' }, maint: { label: 'Maintenance: updates and small changes, up to half an hour a month', note: 'optional' }, seo: { label: 'Google promotion: monthly content and tracking', note: 'by separate quote' } };
-const LAUNCH = ['מחיר השקה (תמורת הצגת האתר בעבודות והמלצה כתובה)', 'Launch price (in return for showing the site in my work and a written testimonial)'];
+const LAUNCH = ['מחיר השקה (תמורת הצגת האתר בעבודות)', 'Launch price (in return for showing the site in my work)'];
 
 const $ = (id) => document.getElementById(id);
 const isEn = () => $('q-lang').value === 'en';

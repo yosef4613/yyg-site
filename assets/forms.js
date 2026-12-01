@@ -24,6 +24,19 @@
   def.steps.forEach((s) => s.qs.forEach((q) => { if (q.retiredOptions && Array.isArray(state[q.id])) state[q.id] = state[q.id].filter((o) => !q.retiredOptions.includes(o)); }));
   const params = new URLSearchParams(location.search);
   ['name', 'phone', 'email', 'business', 'quote'].forEach((k) => { if (params.get(k) && !state[k]) state[k] = params.get(k).slice(0, 120); });
+  /* פרטים שהגיעו אחרי #pf= (מהאתר או מהמייל): ממלאים, ומוחקים מהכתובת ומההיסטוריה של הדפדפן. כך גם עם קישורים ישנים עם פרטים בשאילתה */
+  const pf = (location.hash.match(/[#&]pf=([\w-]+)/) || [])[1];
+  if (pf) {
+    try {
+      const d = JSON.parse(decodeURIComponent(escape(atob(pf.replace(/-/g, '+').replace(/_/g, '/')))));
+      ['name', 'phone', 'email', 'business'].forEach((k) => { if (typeof d[k] === 'string' && d[k] && !state[k]) state[k] = d[k].slice(0, 120); });
+    } catch (e) { /* קישור פגום: פשוט לא ממלאים */ }
+  }
+  if (pf || ['name', 'phone', 'email', 'business'].some((k) => params.has(k))) {
+    ['name', 'phone', 'email', 'business'].forEach((k) => params.delete(k));
+    const rest = params.toString();
+    try { history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '')); } catch (e) { /* בלי היסטוריה */ }
+  }
   /* מסלול שנבחר במחשבון או בכרטיס המסלול (?package=landing|site|club|store|basic|brand): מסומן מראש בשאלה על המסלול */
   const PKG_INDEX = { basic: 0, landing: 1, site: 2, club: 3, store: 4, brand: 5 };
   const pkgQ = QS.package;
@@ -354,7 +367,7 @@
         <ul class="qf-est-lines">${e.lines.map(([l, p]) => `<li><span>${esc(l)}</span><b>${nis(p)}</b></li>`).join('')}</ul>
         ${e.todo && e.todo.length ? `<p class="qf-est-h">${t('יתומחר אישית בהצעה:', 'Priced personally in the quote:')}</p><ul class="qf-est-todo">${e.todo.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
         <p class="qf-est-h">${t('אחרי ההשקה:', 'After launch:')}</p><ul class="qf-est-todo">${(e.yearly || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-        <p class="qf-est-fine">${t('בלי תוספת מע״מ. זו הערכה אוטומטית: אני עובר על התשובות, ותוך יום עבודה מגיעה אליכם במייל הצעה מסודרת עם אישור בלחיצה. מתחילים ב־30%, ורואים 3 עיצובים לפני שממשיכים.', 'No VAT added. This is an automatic estimate: I go over your answers, and within one business day you get a formal quote by email with one-click approval. You start with 30% and see 3 designs before going ahead.')}</p>
+        <p class="qf-est-fine">${t('לא מוסיפים מע״מ. זו הערכה אוטומטית: אני עובר על התשובות, ותוך יום עבודה מגיעה אליכם במייל הצעה מסודרת עם אישור בלחיצה. מתחילים ב־30%, ורואים 3 עיצובים לפני שממשיכים.', 'No VAT added. This is an automatic estimate: I go over your answers, and within one business day you get a formal quote by email with one-click approval. You start with 30% and see 3 designs before going ahead.')}</p>
       </div>` : '';
       root.innerHTML = `<div class="qf-step qf-done"><h2 class="qf-title" tabindex="-1">${t('נשלח', 'Sent')}</h2><p class="qf-intro">${esc(def.done)}</p>${filesNote}${est}<p><a class="btn btn-line" href="${t('/', '/en/')}">${t('חזרה לאתר', 'Back to the site')}</a></p></div>`;
       root.querySelector('.qf-title').focus();

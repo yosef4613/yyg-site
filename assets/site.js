@@ -433,7 +433,7 @@ const Selection = (() => {
     const p = PKG[s.track];
     return [
       `${s.source === 'planner' ? T('התכנית מהמתכנן', 'Plan from the calculator') : T('המסלול שנבחר', 'Chosen package')}: ${p.name}`,
-      T(`מחיר: ${s.source === 'planner' ? 'משוער ' : 'החל מ־'}${nis(priceOf())}, בלי תוספת מע״מ`, `Price: ${s.source === 'planner' ? 'estimated ' : 'from '}${nis(priceOf())}, no VAT added`) + (en.checked ? T(' (כולל גרסה באנגלית)', ' (including an English version)') : ''),
+      T(`מחיר: ${s.source === 'planner' ? 'משוער ' : 'החל מ־'}${nis(priceOf())}, לא מוסיפים מע״מ`, `Price: ${s.source === 'planner' ? 'estimated ' : 'from '}${nis(priceOf())}, no VAT added`) + (en.checked ? T(' (כולל גרסה באנגלית)', ' (including an English version)') : ''),
       s.extraPages ? extraText(s.extraPages) : null,
       ...p.incl.map((r) => `${r.label}: ${r.value}`),
       s.answers ? T(`\nתשובות במתכנן:\n${s.answers}`, `\nCalculator answers:\n${s.answers}`) : null,
@@ -449,7 +449,7 @@ const Selection = (() => {
     const pq = $('picked-q');
     if (pq) pq.href = T('/questionnaire/', '/en/questionnaire/') + '?package=' + s.track + '&src=' + (s.source === 'planner' ? 'calc' : 'pkg');
     $('picked-name').textContent = p.name;
-    $('picked-price').textContent = T(`${s.source === 'planner' ? 'מחיר משוער ' : 'החל מ־'}${nis(priceOf())}, בלי תוספת מע״מ`, `${s.source === 'planner' ? 'Estimated ' : 'From '}${nis(priceOf())}, no VAT added`) + (en.checked ? T(', כולל אנגלית', ', with English') : '') + (s.extraPages ? `, ${extraText(s.extraPages)}` : '');
+    $('picked-price').textContent = T(`${s.source === 'planner' ? 'מחיר משוער ' : 'החל מ־'}${nis(priceOf())}, לא מוסיפים מע״מ`, `${s.source === 'planner' ? 'Estimated ' : 'From '}${nis(priceOf())}, no VAT added`) + (en.checked ? T(', כולל אנגלית', ', with English') : '') + (s.extraPages ? `, ${extraText(s.extraPages)}` : '');
     $('picked-incl').replaceChildren(...p.incl.map((r) => {
       const li = document.createElement('li');
       const sp = document.createElement('span'); sp.textContent = r.label;
@@ -727,7 +727,7 @@ const Planner = (() => {
   const launch = $('launch-cta');
   if (launch) launch.addEventListener('click', () => {
     const notes = document.querySelector('#lead-form [name=notes]');
-    const line = T('אני מעוניין/ת במחיר ההשקה (10% הנחה תמורת הצגת האתר בעבודות והמלצה כתובה). ', 'I’m interested in the launch price (10% off in return for showing the site in your work with a written testimonial). ');
+    const line = T('אני מעוניין/ת במחיר ההשקה (10% הנחה תמורת הצגת האתר בעבודות). ', 'I’m interested in the launch price (10% off in return for showing the site in your work). ');
     if (notes && !notes.value.includes(line.trim())) notes.value = line + notes.value;
   });
 })();
@@ -771,7 +771,9 @@ const Planner = (() => {
 /* ===== פנייה מהירה: שם ומייל (טלפון לא חובה), למי שכבר השתכנע ולא רוצה לגלול עד הסוף =====
    אחרי השליחה הלקוח מקבל מיד מייל אישי עם קישור לשאלון, ואת הטלפון שלי רק אחרי שאישר את המייל */
 const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-const qLink = (d) => (EN ? '/en/questionnaire/?' : '/questionnaire/?') + new URLSearchParams({ name: d.name, email: d.email, phone: d.phone || '', business: d.business || '' }).toString();
+/* הפרטים עוברים לשאלון אחרי # (לא נשלח לשרת ולא נרשם ביומנים), והשאלון מוחק אותם מהכתובת מיד אחרי שקרא */
+const b64url = (s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const qLink = (d) => (EN ? '/en/questionnaire/' : '/questionnaire/') + '#pf=' + b64url(JSON.stringify({ name: d.name, email: d.email, phone: d.phone || '', business: d.business || '' }));
 const sentMsg = (status, d, kind) => {
   status.textContent = kind === 'callback'
     ? T(`תודה, ${d.name}. קיבלתי את הפרטים ואחזור אליכם בהקדם. בינתיים שלחתי לכם מייל, ואם תרצו כבר הערכת מחיר: `, `Thank you, ${d.name}. I got your details and will get back to you soon. Meanwhile I've emailed you, and if you'd like a price estimate now: `)

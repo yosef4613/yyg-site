@@ -112,8 +112,8 @@ def extra_optika(lang, pfx):
 
 OPTIKA = dict(prefix='demo/optika/', data=json.loads((ROOT / 'tools/demo-optika.json').read_text()), designs=DESIGNS_OPT, T=T_OPT, quote=QUOTE_OPT, hi=hi_optika, files=files_optika, extra=extra_optika,
               card={'he': ('דף נחיתה לחנות משקפיים', 'שעות פתיחה ומבצע שבעל העסק מעדכן בעצמו'), 'en': ('A landing page for an eyewear shop', 'Opening hours and a promotion the owner updates himself')},
-              other={'he': ('/demo/', 'דוגמה נוספת', 'אתר מלא לנגריה, עם 3 כיוונים שונים לגמרי', 'שאלון של 60 תשובות, 3 עיצובים, הגרסה הסופית ומסך ניהול התוכן'),
-                     'en': ('/en/demo/', 'Another example', 'A full website for a carpentry shop, with 3 completely different directions', 'A 60-answer questionnaire, 3 designs, the final version and the content admin screen')})
+              other={'he': ('/demo/', 'דוגמה נוספת', 'אתר מלא לנגריה, עם 3 כיוונים שונים לגמרי', 'שאלון אפיון מלא, 3 עיצובים, הגרסה הסופית ומסך ניהול התוכן'),
+                     'en': ('/en/demo/', 'Another example', 'A full website for a carpentry shop, with 3 completely different directions', 'A full project questionnaire, 3 designs, the final version and the content admin screen')})
 
 exec(open(ROOT / 'tools/demo_projects_more.py').read())
 
