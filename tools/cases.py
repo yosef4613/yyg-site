@@ -346,6 +346,7 @@ def page(lang, path, title, desc, h1, lead, body, crumbs, og_img, other_path):
 </footer>
 <script src="/assets/q.js" defer></script>
 <script src="/assets/fx.js?v=1" defer></script>
+<script src="/assets/mbar.js?v=1" defer></script>
 <script>if(location.hostname==="yygweb.com"&&navigator.sendBeacon){{try{{var q=new URLSearchParams(location.search);navigator.sendBeacon("/hit.php",new Blob([JSON.stringify({{e:"view",p:location.pathname,r:document.referrer,s:q.get("src")||""}})],{{type:"application/json"}}))}}catch(e){{}}}}</script>
 </body>
 </html>

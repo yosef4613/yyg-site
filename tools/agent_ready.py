@@ -120,6 +120,7 @@ def page(lang, slug, title, desc, h1, lead, body, ld, crumb):
  </div>
 </footer>
 <script src="/assets/fx.js?v=1" defer></script>
+<script src="/assets/mbar.js?v=1" defer></script>
 <script>if(location.hostname==="yygweb.com"&&navigator.sendBeacon){{try{{var q=new URLSearchParams(location.search);navigator.sendBeacon("/hit.php",new Blob([JSON.stringify({{e:"view",p:location.pathname,r:document.referrer,s:q.get("src")||""}})],{{type:"application/json"}}))}}catch(e){{}}}}</script>
 </body>
 </html>
@@ -224,7 +225,7 @@ ABOUT = {
 def about(lang):
     he = lang == 'he'; A = ABOUT[lang]
     body = ''.join(f'  <h2>{E(h)}</h2>\n  <ul>{"".join(f"<li>{E(x)}</li>" for x in items)}</ul>\n' for h, items in A['parts'])
-    body += '  <p><b>' + ('זמינות' if he else 'Availability') + ':</b> ' + E(O['business']['hours'][lang]) + '. ' + ('טלפון: ' if he else 'Phone: ') + f'<a class="text-link" href="tel:0548540700" dir="ltr">{O["business"]["phone"]}</a></p>\n'
+    body += '  <p><b>' + ('זמינות' if he else 'Availability') + ':</b> ' + E(O['business']['hours'][lang]) + '. ' + ('טלפון: ' if he else 'Phone: ') + f'<a class="text-link" href="tel:0548540700" dir="ltr">{O["business"]["phone"]}</a> · <a class="text-link" href="{"/" if he else "/en/"}contact/" data-cb="zoom">' + ('לקביעת שיחת זום' if he else 'Book a Zoom call') + '</a></p>\n'
     body += '  <p>' + ' · '.join(f'<a class="text-link" href="{h}">{E(t)}</a>' for h, t in A['links']) + '</p>'
     h = 'אודות' if he else 'About'
     h1 = 'נעים מאוד, יהודה גורדון' if he else "Nice to meet you, I'm Yehuda Gordon"
@@ -242,13 +243,15 @@ def contact(lang):
     he = lang == 'he'; B = O['business']; base = '/' if he else '/en/'
     cards = [(('טלפון' if he else 'Phone'), f'<a class="text-link" href="tel:0548540700" dir="ltr">{B["phone"]}</a>'),
              (('זמינות' if he else 'Availability'), E(B['hours'][lang])),
+             (('חזרה בטלפון' if he else 'A call back'), '<a class="text-link" href="#c-form" data-cb="call">' + ('השאירו מספר ואחזור אליכם' if he else "Leave your number, and I'll call you back") + '</a>'),
+             (('פגישת זום' if he else 'Zoom call'), '<a class="text-link" href="#c-form" data-cb="zoom">' + ('לקביעת שיחת זום' if he else 'Book a Zoom call') + '</a>'),
              (('מייל' if he else 'Email'), '<a class="text-link" data-mail href="#">' + ('המייל יופיע כאן' if he else 'The email appears here') + '</a>'),
              (('הדרך המהירה להצעת מחיר' if he else 'The fastest way to a quote'), f'<a class="text-link" href="{base}questionnaire/">' + ('שאלון אפיון, כ־10 דקות' if he else 'The discovery questionnaire, about 10 minutes') + '</a>')]
     cg = ''.join(f'<div class="c-card"><small>{k}</small><p>{v}</p></div>' for k, v in cards)
     lbl = (lambda a, b: a if he else b)
     form = f'''  <h2>{lbl('השאירו פרטים', 'Leave your details')}</h2>
-  <p>{lbl('תקבלו מיד במייל את הצעד הבא: שאלון קצר, ואחריו הצעת מחיר מסודרת. בלי שיחות חובה.', "You'll get the next step by email right away: a short questionnaire, then a formal quote. No required calls.")}</p>
-  <form class="c-form" method="post" action="/send.php" toolname="contact_yyg" tooldescription="{lbl('שליחת פנייה ליהודה גורדון מ־YYG Web Design לבניית אתר. חובה: שם ומייל.', 'Send an inquiry to Yehuda Gordon at YYG Web Design about building a website. Required: name and email.')}">
+  <p>{lbl('תקבלו מיד במייל את הצעד הבא: שאלון קצר, ואחריו הצעת מחיר מסודרת. לכל פנייה אני חוזר תוך יום עבודה.', "You'll get the next step by email right away: a short questionnaire, then a formal quote. I reply to every inquiry within one business day.")}</p>
+  <form class="c-form" id="c-form" method="post" action="/send.php" toolname="contact_yyg" tooldescription="{lbl('שליחת פנייה ליהודה גורדון מ־YYG Web Design לבניית אתר. חובה: שם ומייל.', 'Send an inquiry to Yehuda Gordon at YYG Web Design about building a website. Required: name and email.')}">
    <div class="row"><label class="field"><span>{lbl('שם', 'Name')}</span><input name="name" autocomplete="name" required toolparamdescription="{lbl('שם הפונה', 'Your name')}"></label>
    <label class="field"><span>{lbl('מייל', 'Email')}</span><input name="email" type="email" autocomplete="email" dir="ltr" required toolparamdescription="{lbl('כתובת מייל לחזרה', 'Email address for the reply')}"></label></div>
    <label class="field"><span>{lbl('טלפון', 'Phone')} <small>{lbl('לא חובה', 'Optional')}</small></span><input name="phone" type="tel" autocomplete="tel" dir="ltr" toolparamdescription="{lbl('טלפון, לא חובה', 'Phone, optional')}"></label>

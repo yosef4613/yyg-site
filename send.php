@@ -20,8 +20,9 @@ function out(bool $ok, string $msg = '', int $code = 200): void {
         $en = strpos($_SERVER['HTTP_REFERER'] ?? '', '/en/') !== false;
         header('Content-Type: text/html; charset=utf-8');
         $t = $ok ? ($en ? 'Thank you, got it. I just emailed you the next step: a short questionnaire, then a formal quote.' : 'תודה, הפרטים התקבלו. שלחתי לכם עכשיו מייל עם הצעד הבא: שאלון קצר, ואחריו הצעת מחיר מסודרת.')
-                 : (in_array($msg, ['missing', 'email', 'phone'], true) ? ($en ? 'Some details are missing. Please go back and fill in your name and email.' : 'חסרים פרטים. נא לחזור ולמלא שם ומייל.')
-                 : ($en ? 'Something went wrong, and the details were not sent. Please email yehuda@yygweb.com.' : 'משהו השתבש, והפרטים לא נשלחו. אפשר לכתוב ל־yehuda@yygweb.com.'));
+                 : ($msg === 'phone' ? ($en ? 'The phone number is incomplete. Please go back and enter the full number.' : 'מספר הטלפון חסר. נא לחזור ולכתוב את המספר המלא.')
+                 : (in_array($msg, ['missing', 'email'], true) ? ($en ? 'Some details are missing. Please go back and fill in your name and email.' : 'חסרים פרטים. נא לחזור ולמלא שם ומייל.')
+                 : ($en ? 'Something went wrong, and the details were not sent. Please email yehuda@yygweb.com.' : 'משהו השתבש, והפרטים לא נשלחו. אפשר לכתוב ל־yehuda@yygweb.com.')));
         echo '<!doctype html><html lang="' . ($en ? 'en' : 'he') . '" dir="' . ($en ? 'ltr' : 'rtl') . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/assets/img/yyg-icon-96.png" type="image/png"><title>YYG Web Design</title></head>'
            . '<body style="margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#151920;color:#E9EDF3;font:18px/1.6 Arial,sans-serif;text-align:center"><main><p>' . $t . '</p>'
            . '<p><a style="color:#F2C95A" href="' . ($en ? '/en/' : '/') . '">' . ($en ? 'Back to the site' : 'חזרה לאתר') . '</a></p></main></body></html>';
@@ -95,9 +96,12 @@ $f = [
     'ready'    => $clean($in['ready'] ?? '', 1500),
     'plan'     => $clean($in['plan'] ?? '', 4000),
 ];
-/* חובה: שם ומייל. הטלפון רשות, אבל אם נכתב, צריך מספר מלא */
+/* חובה: שם, ומייל או טלפון. "השאירו מספר ואחזור אליכם" שולח בלי מייל, ואז הטלפון חובה.
+   טלפון שנכתב צריך להיות מספר מלא */
 if ($f['name'] === '') out(false, 'missing', 422);
-if (!filter_var($f['email'], FILTER_VALIDATE_EMAIL)) out(false, 'email', 422);
+$cb = $f['email'] === '';   // בקשה לחזרה בטלפון, בלי מייל
+if ($cb && $f['phone'] === '') out(false, 'email', 422);
+if (!$cb && !filter_var($f['email'], FILTER_VALIDATE_EMAIL)) out(false, 'email', 422);
 if ($f['phone'] !== '' && strlen(preg_replace('/\D/', '', $f['phone'])) < 9) out(false, 'phone', 422);
 /* פנייה מהאתר באנגלית: הסקריפט מוסיף "(Sent from the English site)", ובטופס בלי סקריפט מזהים לפי הדף שממנו נשלח */
 $fromEn = strpos($f['plan'], 'English site') !== false || ($in['lang'] ?? '') === 'en' || (bool) preg_match('~^https?://[^/]+/en/~', (string) ($_SERVER['HTTP_REFERER'] ?? ''));
@@ -167,27 +171,36 @@ foreach ($labels as $k => $label) {
            . '<td style="padding:10px 12px;border-bottom:1px solid #e5e7eb">' . $val . '</td></tr>';
     $text .= $label . ": " . $v . "\n";
 }
+/* בקשה לחזרה בטלפון (בלי מייל): כפתור להתקשר במקום כפתור להשיב במייל, ובלי מייל אוטומטי ללקוח */
+$zoomReq = (bool) preg_match('/זום|Zoom/u', $f['notes'] . ' ' . $f['plan']);
+$banner = '<div dir="rtl" style="direction:rtl;text-align:right;padding:14px 20px;background:#FBF0DE;font-size:15px;line-height:1.5">'
+        . ($cb ? 'בקשה לחזרה בטלפון: הלקוח השאיר רק שם ומספר, בלי מייל, ומחכה שתתקשר אליו תוך יום עבודה' . ($f['when'] !== '' ? ' (נוח לו: ' . $e($f['when']) . ')' : '') . '.'
+               : ($zoomReq ? 'הלקוח מבקש לקבוע פגישת זום. כדאי לחזור אליו תוך יום עבודה עם מועד וקישור. ' : '') . 'הלקוח קיבל מייל אוטומטי עם קישור לשאלון האפיון. כשיפתח אותו (וזה גם מאשר שהמייל אמיתי), תקבל מייל קצר. הטלפון שלך נשלח אליו רק אם יבקש לדבר.')
+        . '</div>';
+$action = '<div dir="rtl" style="direction:rtl;text-align:right;padding:14px 20px">'
+        . ($cb ? '<a href="tel:' . htmlspecialchars($tel, ENT_QUOTES) . '" style="display:inline-block;background:#E3B341;color:#1A1404;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:10px">להתקשר ל־' . $e($f['phone']) . '</a>'
+               : '<a href="mailto:' . htmlspecialchars($f['email'], ENT_QUOTES) . '?subject=' . rawurlencode('הפנייה שלך ל־YYG Web Design') . '" style="display:inline-block;background:#E3B341;color:#1A1404;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:10px">השבה ללקוח במייל</a>')
+        . '</div>';
 $html = '<!doctype html><html lang="he" dir="rtl"><body dir="rtl" style="direction:rtl;text-align:right;margin:0;padding:24px;background:#f9fafb;font-family:Arial,sans-serif;color:#111827">'
       . '<div dir="rtl" style="direction:rtl;text-align:right;max-width:640px;margin:0 auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden">'
       . '<div dir="rtl" style="direction:rtl;text-align:right;padding:12px 20px;background:#151920;color:#fff;font-size:18px;font-weight:700"><img src="https://yygweb.com/assets/img/yyg-logo-mail.png" width="62" height="48" alt="YYG Web Design" style="display:inline-block;vertical-align:middle;border:0;margin:0 0 0 12px"><span style="vertical-align:middle">פנייה חדשה מהאתר yygweb.com</span></div>'
-      . '<div dir="rtl" style="direction:rtl;text-align:right;padding:14px 20px;background:#FBF0DE;font-size:15px;line-height:1.5">הלקוח קיבל מייל אוטומטי עם קישור לשאלון האפיון. כשיפתח אותו (וזה גם מאשר שהמייל אמיתי), תקבל מייל קצר. הטלפון שלך נשלח אליו רק אם יבקש לדבר.</div>'
-      . '<div dir="rtl" style="direction:rtl;text-align:right;padding:14px 20px"><a href="mailto:' . htmlspecialchars($f['email'], ENT_QUOTES) . '?subject=' . rawurlencode('הפנייה שלך ל־YYG Web Design') . '" style="display:inline-block;background:#E3B341;color:#1A1404;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:10px">השבה ללקוח במייל</a></div>'
+      . $banner . $action
       . '<table dir="rtl" style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.5">' . $rows . '</table>'
       . '<div dir="rtl" style="direction:rtl;text-align:right;padding:14px 20px;color:#6b7280;font-size:13px">נשלח מהטופס באתר, ' . date('d/m/Y H:i') . '. כל הפניות, עם סטטוס לכל אחת: <a href="https://yygweb.com/admin/#leads" style="color:#1a56db">דף הניהול</a></div></div></body></html>';
-$subject = ($score > 0 ? '[לבדיקה: ' . implode(', ', $why) . '] ' : '') . 'פנייה חדשה מהאתר: ' . preg_replace('/[\r\n]+/', ' ', $f['name']);
+$subject = ($score > 0 ? '[לבדיקה: ' . implode(', ', $why) . '] ' : '') . ($cb ? 'להתקשר: בקשה לחזרה בטלפון מ־' : ($zoomReq ? 'בקשה לפגישת זום: ' : 'פנייה חדשה מהאתר: ')) . preg_replace('/[\r\n]+/', ' ', $f['name']);
 
 $sent = send_mail($cfg, $subject, $html, $text);
 /* כל פנייה נשמרת גם בשרת, מחוץ לתיקיית האתר, כדי שאף פנייה לא תלך לאיבוד גם אם המייל נכשל. רואים אותן בדף הניהול */
 /* אסימון לאישור המייל של הלקוח: נשמר רק הגיבוב שלו */
 $ctok = bin2hex(random_bytes(16));
 $lead = ['id' => bin2hex(random_bytes(6)), 't' => time(), 'sent' => $sent, 'score' => $score, 'why' => $why,
-         'lang' => $fromEn ? 'en' : 'he', 'ctok' => hash('sha256', $ctok)] + $f;
+         'lang' => $fromEn ? 'en' : 'he', 'ctok' => $cb ? '' : hash('sha256', $ctok), 'callback' => $cb] + $f;
 @file_put_contents(data_dir() . '/leads.jsonl', json_encode($lead, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
 if (!$sent) out(false, 'send', 502);
 @file_put_contents(data_dir() . '/leads.log', time() . "\n", FILE_APPEND | LOCK_EX);
 /* המייל האוטומטי ללקוח: עד 2 ביום לאותה כתובת ועד 60 ביום בסך הכול. כך אי אפשר להשתמש בטופס כדי לשלוח מיילים
    מהתיבה העסקית לכתובות זרות. הפנייה עצמו נשמרת ומגיעה אליי בכל מקרה */
-if (rate_ok('lead-to-' . $lead['email'], 2, 86400) && rate_ok('lead-to-all', 60, 86400)) lead_confirm_request($lead, $ctok);
+if (!$cb && rate_ok('lead-to-' . $lead['email'], 2, 86400) && rate_ok('lead-to-all', 60, 86400)) lead_confirm_request($lead, $ctok);
 out(true);
 
 /* ---------- מייל ללקוח מיד אחרי הפנייה: הצעד הבא, שאלון האפיון ----------
@@ -206,11 +219,11 @@ function lead_confirm_request(array $lead, string $ctok): bool {
     $body = $en
         ? '<p>Thank you for reaching out through yygweb.com. So I can send you a precise quote, the next step is a short discovery questionnaire: about 10 minutes, you can stop and continue later, and the details you already gave are filled in.</p>'
           . mail_button($q, 'To the questionnaire')
-          . '<p>After the questionnaire you get a formal quote by email, and you can approve it with one click. No required calls.</p>'
+          . '<p>After the questionnaire you get a formal quote by email, and you can approve it with one click.</p>'
           . '<p style="color:#5A6472;font-size:14px">Prefer to talk first? <a href="' . h($talk) . '" style="color:#1a56db">Confirm your inquiry and get my phone number</a>. Didn\'t leave your details on the site? Just ignore this email.</p>'
         : '<p>תודה שפניתם דרך האתר yygweb.com. כדי שאוכל לשלוח לכם הצעת מחיר מדויקת, הצעד הבא הוא שאלון אפיון קצר: כ־10 דקות, אפשר לעצור ולהמשיך אחר כך, והפרטים שכבר נתתם ממולאים בו.</p>'
           . mail_button($q, 'לשאלון האפיון')
-          . '<p>אחרי השאלון תקבלו במייל הצעת מחיר מסודרת, ותוכלו לאשר אותה בלחיצה. בלי שיחות חובה.</p>'
+          . '<p>אחרי השאלון תקבלו במייל הצעת מחיר מסודרת, ותוכלו לאשר אותה בלחיצה.</p>'
           . '<p style="color:#5A6472;font-size:14px">מעדיפים לדבר קודם? <a href="' . h($talk) . '" style="color:#1a56db">לאישור הפנייה ולקבלת מספר הטלפון שלי</a>. לא אתם השארתם פרטים באתר? פשוט התעלמו מהמייל הזה.</p>';
     return mail_send((string) $lead['email'], $en ? "The next step for your website | YYG Web Design" : "הצעד הבא לאתר שלכם | YYG Web Design",
         mail_wrap($hi, $body, '', $en, false),
