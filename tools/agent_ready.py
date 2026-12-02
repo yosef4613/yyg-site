@@ -224,7 +224,10 @@ ABOUT = {
 
 def about(lang):
     he = lang == 'he'; A = ABOUT[lang]
-    body = ''.join(f'  <h2>{E(h)}</h2>\n  <ul>{"".join(f"<li>{E(x)}</li>" for x in items)}</ul>\n' for h, items in A['parts'])
+    nm = 'יהודה גורדון' if he else 'Yehuda Gordon'
+    body = (f'  <figure class="ab-photo"><span class="ph"><img src="/assets/img/yehuda-cut-300.webp" srcset="/assets/img/yehuda-cut-300.webp 300w, /assets/img/yehuda-cut-600.webp 600w" sizes="240px" width="300" height="375" alt="{nm}" decoding="async"></span>'
+            f'<figcaption>{nm} · {"עפולה" if he else "Afula"}</figcaption></figure>\n')
+    body += ''.join(f'  <h2>{E(h)}</h2>\n  <ul>{"".join(f"<li>{E(x)}</li>" for x in items)}</ul>\n' for h, items in A['parts'])
     body += '  <p><b>' + ('זמינות' if he else 'Availability') + ':</b> ' + E(O['business']['hours'][lang]) + '. ' + ('טלפון: ' if he else 'Phone: ') + f'<a class="text-link" href="tel:0548540700" dir="ltr">{O["business"]["phone"]}</a> · <a class="text-link" href="{"/" if he else "/en/"}contact/" data-cb="zoom">' + ('לקביעת שיחת זום' if he else 'Book a Zoom call') + '</a></p>\n'
     body += '  <p>' + ' · '.join(f'<a class="text-link" href="{h}">{E(t)}</a>' for h, t in A['links']) + '</p>'
     h = 'אודות' if he else 'About'
@@ -232,7 +235,7 @@ def about(lang):
     t = 'אודות: יהודה גורדון, עיצוב ובניית אתרים | YYG Web Design' if he else 'About: Yehuda Gordon, web design and development | YYG Web Design'
     d = A['lead']
     ld = [{'@context': 'https://schema.org', '@type': 'AboutPage', 'name': h, 'url': f'{SITE}{"/" if he else "/en/"}about/', 'inLanguage': lang, 'about': ORG,
-           'mainEntity': {'@type': 'Person', 'name': O['business']['owner'][lang], 'jobTitle': 'מעצב ובונה אתרים' if he else 'Web designer and developer', 'worksFor': ORG, 'url': f'{SITE}/'}}, crumbs(lang, 'about', h)]
+           'mainEntity': {'@type': 'Person', 'name': O['business']['owner'][lang], 'jobTitle': 'מעצב ובונה אתרים' if he else 'Web designer and developer', 'worksFor': ORG, 'url': f'{SITE}/', 'image': f'{SITE}/assets/img/yehuda-cut-600.webp'}}, crumbs(lang, 'about', h)]
     md = '\n'.join([f'# {h}: YYG Web Design', '', A['lead'], ''] + sum([[f'## {hh}', ''] + [f'- {x}' for x in items] + [''] for hh, items in A['parts']], []) +
                    [f'{"זמינות" if he else "Availability"}: {O["business"]["hours"][lang]}. {"טלפון" if he else "Phone"}: {O["business"]["phone"]}', ''] +
                    [f'- [{tt}]({SITE}{hh})' for hh, tt in A['links']] + [''])

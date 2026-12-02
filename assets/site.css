@@ -1557,3 +1557,16 @@ html.motion-off .mbar,html.motion-off .mbar.is-off{transition:none}
 html.motion-off .cb-sheet[open]{animation:none}
 @media (prefers-reduced-motion:reduce){.cb-sheet[open]{animation:none}}
 @media print{.mbar,.cb-sheet{display:none!important}}
+/* "נעים מאוד": יהודה, חתוך מהרקע, על כרטיס כהה עם אור כסוף רך (זהב רק על מה שלוחצים) */
+.about-photo{margin:0;justify-self:center;width:min(300px,100%)}
+.about-photo .ph{position:relative;display:block;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid var(--line-2);background:radial-gradient(120% 70% at 50% 30%,rgba(201,209,221,.17),rgba(201,209,221,0) 62%),linear-gradient(180deg,#2B3342 0%,#1B2029 100%);box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 34px 60px -30px rgba(0,0,0,.95)}
+.about-photo .ph::after{content:"";position:absolute;inset-inline:0;bottom:0;height:16%;background:linear-gradient(180deg,rgba(27,32,41,0),rgba(27,32,41,.55));pointer-events:none}
+.about-photo img{position:absolute;inset:auto 0 0 0;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;object-position:bottom}
+.about-photo figcaption{margin-top:12px;text-align:center;color:var(--muted);font-size:.92rem;font-weight:600}
+@media (max-width:860px){.about-photo{width:min(240px,100%);order:-1}}
+/* עמוד האודות: התמונה ליד הטקסט */
+.g-main .ab-photo{float:inline-end;width:240px;margin:6px 0 20px;margin-inline-start:32px}
+.g-main .ab-photo .ph{position:relative;display:block;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:1px solid var(--line-2);background:radial-gradient(120% 70% at 50% 30%,rgba(201,209,221,.17),rgba(201,209,221,0) 62%),linear-gradient(180deg,#2B3342 0%,#1B2029 100%);box-shadow:0 30px 50px -28px rgba(0,0,0,.9)}
+.g-main .ab-photo img{position:absolute;inset:auto 0 0 0;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;object-position:bottom}
+.g-main .ab-photo figcaption{margin-top:10px;text-align:center;color:var(--muted);font-size:.9rem;font-weight:600}
+@media (max-width:640px){.g-main .ab-photo{float:none;width:200px;margin:4px auto 24px}}
