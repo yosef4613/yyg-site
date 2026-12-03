@@ -982,6 +982,8 @@ html[dir="ltr"] .phone{left:auto;right:-6px}
 html[dir="ltr"] .case-flip .phone{right:auto;left:-6px}
 @media (max-width:560px){html[dir="ltr"] .phone{left:auto;right:0}html[dir="ltr"] .case-flip .phone{right:auto;left:0}}
 html[dir="ltr"] .steps-pulse{right:auto;left:calc(var(--p) * 100%);margin-right:0;margin-left:-6px}
+/* באנגלית הקו מתמלא משמאל לימין, כמו סדר השלבים */
+@media (min-width:901px){html[dir="ltr"] .steps::after{transform-origin:left;background:linear-gradient(90deg,#fff,var(--cyan))}}
 @media (max-width:900px){
  html[dir="ltr"] .steps::before,html[dir="ltr"] .steps::after{right:auto;left:0}
  html[dir="ltr"] .steps-pulse{left:0;right:auto;margin:-6px 0 0 -5px}

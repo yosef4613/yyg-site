@@ -371,7 +371,8 @@ document.querySelectorAll('.case .shot').forEach((shot) => {
         const y = r.top + (parseFloat(getComputedStyle(li).fontSize) || 16) * 0.45 + 7;
         return { at: clamp01((y - sr.top) / Math.max(sr.height, 1)), y };
       }
-      return { at: clamp01((sr.right - r.right + 7) / Math.max(sr.width, 1)), y: sr.top };   // מימין לשמאל
+      const from = getComputedStyle(steps).direction === 'rtl' ? sr.right - r.right : r.left - sr.left;   // בעברית מימין, באנגלית משמאל
+      return { at: clamp01((from + 7) / Math.max(sr.width, 1)), y: sr.top };
     });
   };
   let p = 0, lit = 0, timer = 0, raf = 0, running = false;
